@@ -22,6 +22,7 @@
       --text-dim: #c4bdd6;
       --border-subtle: rgba(238, 245, 255, 0.22);
       --gold-baroque: #eccb8d;
+      --custom-bg-url: url('971ee68bc729f0a3eafda236ea0abd87.jpg');
     }
 
     body.ted-illuminated {
@@ -42,8 +43,8 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 18%, rgba(210, 240, 255, 0.15) 0%, rgba(255, 145, 188, 0.1) 36%, rgba(120, 12, 42, 0.14) 64%, rgba(7, 5, 13, 0.56) 100%),
-        url('971ee68bc729f0a3eafda236ea0abd87.jpg') center/cover no-repeat fixed,
+        radial-gradient(circle at 50% 18%, rgba(215, 244, 255, 0.18) 0%, rgba(255, 155, 198, 0.12) 36%, rgba(120, 12, 42, 0.14) 64%, rgba(7, 5, 13, 0.52) 100%),
+        var(--custom-bg-url) center/cover no-repeat fixed,
         var(--bg);
       color: var(--text-main);
       font-family: 'Be Vietnam Pro', sans-serif;
@@ -59,7 +60,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 26;
-      box-shadow: inset 0 0 65px rgba(215, 242, 255, 0.22), inset 0 0 24px rgba(255, 175, 208, 0.16);
+      box-shadow: inset 0 0 72px rgba(220, 246, 255, 0.26), inset 0 0 28px rgba(255, 185, 218, 0.18);
     }
 
     .top-velvet-drapery {
@@ -70,9 +71,9 @@
       height: 40px;
       z-index: 37;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(12, 7, 18, 0.84) 0%, rgba(52, 14, 32, 0.46) 65%, transparent 100%);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
-      border-bottom: 1px solid rgba(225, 240, 255, 0.26);
+      background: linear-gradient(180deg, rgba(12, 7, 18, 0.82) 0%, rgba(52, 14, 32, 0.42) 65%, transparent 100%);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.62);
+      border-bottom: 1px solid rgba(225, 240, 255, 0.28);
     }
 
     /* ================= ĐÈN TRẦN & ÁNH SÁNG PHÒNG MỀM MẠI ================= */
@@ -158,7 +159,7 @@
       --bg: #222636;
       background:
         radial-gradient(circle at 50% 30%, rgba(240, 248, 255, 0.16) 0%, rgba(255, 185, 210, 0.08) 50%, rgba(16, 18, 28, 0.34) 100%),
-        url('971ee68bc729f0a3eafda236ea0abd87.jpg') center/cover no-repeat fixed,
+        var(--custom-bg-url) center/cover no-repeat fixed,
         #222636 !important;
     }
 
@@ -234,7 +235,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 35;
-      background: radial-gradient(circle 350px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(225, 244, 255, 0.08) 0%, rgba(14, 14, 26, 0.14) 60%, rgba(5, 4, 12, 0.58) 100%);
+      background: radial-gradient(circle 360px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(225, 244, 255, 0.08) 0%, rgba(14, 14, 26, 0.12) 60%, rgba(5, 4, 12, 0.52) 100%);
       transition: background 0.08s linear, opacity 0.5s ease;
       will-change: background, opacity;
     }
@@ -247,7 +248,7 @@
       pointer-events: none;
       transform: translate3d(0, 0, 0);
     }
-    #fog-canvas { z-index: 28; opacity: 0.42; }
+    #fog-canvas { z-index: 28; opacity: 0.44; }
     #ember-canvas { z-index: 31; }
 
     /* ================= BẢNG CÔNG TẮC ĐIỀU KHIỂN TRONG SUỐT LUNG LINH ================= */
@@ -265,10 +266,10 @@
 
     .tactical-btn {
       background:
-        linear-gradient(135deg, rgba(28, 22, 48, 0.34), rgba(16, 12, 30, 0.42));
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(235, 248, 255, 0.38);
+        linear-gradient(135deg, rgba(28, 22, 48, 0.28), rgba(16, 12, 30, 0.36));
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border: 1px solid rgba(240, 248, 255, 0.42);
       padding: 6px 12px;
       display: flex;
       align-items: center;
@@ -279,22 +280,22 @@
       letter-spacing: 0.6px;
       color: #fff8fc;
       box-shadow:
-        0 4px 16px rgba(0,0,0,0.38),
-        0 0 14px rgba(215, 242, 255, 0.16),
-        inset 0 1px 0 rgba(255,255,255,0.32);
+        0 4px 16px rgba(0,0,0,0.34),
+        0 0 16px rgba(215, 244, 255, 0.2),
+        inset 0 1px 0 rgba(255,255,255,0.36);
       border-radius: 999px;
-      transition: transform 0.2s cubic-bezier(0.2, 0.85, 0.3, 1.2), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      transition: transform 0.16s cubic-bezier(0.2, 0.85, 0.3, 1.2), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .tactical-btn:hover {
       transform: translate3d(0, -1px, 0) scale(1.03);
       border-color: #ffffff;
       color: #fff;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45), 0 0 18px rgba(225, 245, 255, 0.45), 0 0 12px rgba(255, 145, 190, 0.32);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.42), 0 0 20px rgba(225, 246, 255, 0.48), 0 0 12px rgba(255, 145, 190, 0.34);
     }
     .tactical-btn:active { transform: scale3d(0.95, 0.95, 1); }
     .tactical-btn.active {
       border-color: #ffe2ee !important;
-      background: linear-gradient(135deg, rgba(195, 22, 62, 0.48), rgba(120, 14, 46, 0.56)) !important;
+      background: linear-gradient(135deg, rgba(195, 22, 62, 0.45), rgba(120, 14, 46, 0.52)) !important;
       color: #fff !important;
       box-shadow: 0 0 18px rgba(255, 70, 115, 0.55), 0 0 12px rgba(225, 245, 255, 0.32) !important;
     }
@@ -453,7 +454,7 @@
       inset: 0;
       background:
         radial-gradient(circle at 50% 22%, rgba(205, 236, 255, 0.16) 0%, rgba(255, 130, 175, 0.14) 38%, rgba(120, 12, 42, 0.22) 65%, rgba(6, 5, 12, 0.78) 100%),
-        url('971ee68bc729f0a3eafda236ea0abd87.jpg') center/cover no-repeat;
+        var(--custom-bg-url) center/cover no-repeat;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 150;
@@ -746,32 +747,32 @@
     .brand-eyebrow {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1rem;
+      font-size: 1.05rem;
       letter-spacing: 2.5px;
       color: #fff6fa;
       margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 16px rgba(220, 246, 255, 0.8), 0 0 14px rgba(255, 110, 160, 0.55);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 16px rgba(220, 246, 255, 0.85), 0 0 14px rgba(255, 110, 160, 0.55);
     }
 
     .brand-headline {
-      font-family: 'Playfair Display', serif;
-      font-weight: 900;
-      font-size: clamp(1.7rem, 4.2vw, 2.5rem);
-      letter-spacing: 1.4px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 52%, #ffd0e2 100%);
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.8vw, 2.9rem);
+      letter-spacing: 1.5px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 52%, #ffd4e6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 5px;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(215, 242, 255, 0.45));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 22px rgba(215, 244, 255, 0.5));
     }
 
     .brand-sub {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.69rem;
-      color: #e6f0ff;
+      color: #eaf2ff;
       letter-spacing: 1.5px;
       margin-bottom: 14px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78);
     }
 
     /* ================= 4. KHUNG 3 NÚT ĐIỀU HƯỚNG SIÊU TRONG & LUNG LINH ================= */
@@ -781,7 +782,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
       position: relative;
       z-index: 15;
     }
@@ -804,20 +805,20 @@
       background:
         radial-gradient(circle at 50% 10%, rgba(225, 248, 255, 0.16), transparent 64%),
         radial-gradient(circle at 50% 74%, rgba(255, 135, 185, 0.11), transparent 76%),
-        linear-gradient(160deg, rgba(22, 18, 38, 0.14), rgba(12, 9, 24, 0.22));
+        linear-gradient(160deg, rgba(22, 18, 38, 0.12), rgba(12, 9, 24, 0.2));
       backdrop-filter: blur(5px) saturate(1.18);
       -webkit-backdrop-filter: blur(5px) saturate(1.18);
 
-      border: 1px solid rgba(240, 248, 255, 0.36);
+      border: 1px solid rgba(240, 248, 255, 0.38);
       border-radius: 74px 74px 20px 20px;
 
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
         inset 0 0 22px rgba(205, 238, 255, 0.12),
         0 8px 26px rgba(0, 0, 0, 0.34),
         0 0 22px rgba(255, 175, 210, 0.14);
 
-      transition: transform .3s cubic-bezier(0.2, 0.85, 0.25, 1.15), border-color .3s, box-shadow .3s, background .3s;
+      transition: transform .26s cubic-bezier(0.2, 0.85, 0.25, 1.15), border-color .28s, box-shadow .28s, background .28s;
       will-change: transform;
     }
 
@@ -826,7 +827,7 @@
       position: absolute;
       inset: 5px;
       z-index: -1;
-      border: 1px solid rgba(255, 236, 246, 0.2);
+      border: 1px solid rgba(255, 236, 246, 0.22);
       border-radius: 69px 69px 15px 15px;
       pointer-events: none;
     }
@@ -912,10 +913,10 @@
 
     .card-content h3 {
       margin: 0;
-      font-size: clamp(11.5px, 1.25vw, 15.5px);
+      font-size: clamp(13px, 1.45vw, 17.5px);
       font-weight: 700;
       letter-spacing: 0.7px;
-      line-height: 1.3;
+      line-height: 1.25;
       color: #ffffff;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82), 0 0 14px rgba(255, 175, 210, 0.6);
     }
@@ -961,7 +962,7 @@
       .archive-card::before { inset: 4px; border-radius: 48px 48px 10px 10px; }
       .card-decoration { height: 64px; }
       .custom-card-art-frame { width: 54px; height: 54px; }
-      .card-content h3 { font-size: 9.5px; }
+      .card-content h3 { font-size: 11px; }
       .card-subtitle { font-size: 6px; letter-spacing: 0.5px; }
       .card-enter { font-size: 6.5px; padding: 3px 2px; }
     }
@@ -976,8 +977,8 @@
     }
     .search-input-field {
       width: 100%;
-      background: rgba(18, 16, 32, 0.36);
-      border: 1px solid rgba(235, 248, 255, 0.38);
+      background: rgba(18, 16, 32, 0.34);
+      border: 1px solid rgba(235, 248, 255, 0.4);
       color: #fff;
       padding: 11px 16px 11px 40px;
       border-radius: 999px;
@@ -985,12 +986,12 @@
       font-size: 0.76rem;
       letter-spacing: 0.4px;
       outline: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.22), 0 0 14px rgba(215, 242, 255, 0.12);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.36), inset 0 1px 0 rgba(255,255,255,0.24), 0 0 14px rgba(215, 242, 255, 0.14);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .search-input-field::placeholder { color: #d8e2f6; }
+    .search-input-field::placeholder { color: #dce6fa; }
     .search-input-field:focus {
       border-color: #ffe2ee;
       box-shadow: 0 0 22px rgba(255, 85, 130, 0.42), 0 0 16px rgba(215, 242, 255, 0.28);
@@ -1016,17 +1017,17 @@
       z-index: 15;
     }
     .page-nav-btn {
-      background: linear-gradient(135deg, rgba(28, 22, 48, 0.36), rgba(16, 12, 30, 0.44));
-      border: 1px solid rgba(235, 248, 255, 0.4);
+      background: linear-gradient(135deg, rgba(28, 22, 48, 0.34), rgba(16, 12, 30, 0.42));
+      border: 1px solid rgba(235, 248, 255, 0.42);
       color: #fff8fc;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
       padding: 6px 15px;
       cursor: pointer;
       border-radius: 999px;
-      transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       backdrop-filter: blur(7px);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.26);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.28);
     }
     .page-nav-btn:hover:not(:disabled) {
       transform: translate3d(0, -1px, 0);
@@ -1046,7 +1047,7 @@
     }
     .page-indicator-text span { color: #ff94be; }
 
-    /* ================= KHUNG PAGE MƠ MỘNG CÓ ẢNH NỀN 'media_1795839373 (1).png' (ĐÃ BỎ DẤU '?') & NÚT FONT MỀM 'page' ================= */
+    /* ================= KHUNG PAGE MƠ MỘNG CÓ ẢNH NỀN 'media_1795839373 (1).png' & NÚT FONT MỀM 'page' ================= */
     .ted-page-intro-card {
       text-align: center;
       margin: 14px auto 28px;
@@ -1066,14 +1067,14 @@
       background:
         radial-gradient(circle at 50% 15%, rgba(235, 248, 255, 0.16), transparent 62%),
         radial-gradient(circle at 50% 85%, rgba(255, 175, 212, 0.14), transparent 72%),
-        linear-gradient(160deg, rgba(20, 14, 34, 0.24), rgba(10, 8, 22, 0.34));
+        linear-gradient(160deg, rgba(20, 14, 34, 0.22), rgba(10, 8, 22, 0.32));
 
-      border: 1px solid rgba(255, 238, 246, 0.46);
+      border: 1px solid rgba(255, 238, 246, 0.48);
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.42),
-        0 0 28px rgba(215, 242, 255, 0.2),
+        0 14px 36px rgba(0, 0, 0, 0.4),
+        0 0 28px rgba(215, 242, 255, 0.22),
         0 0 20px rgba(255, 165, 208, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        inset 0 1px 0 rgba(255, 255, 255, 0.44);
       backdrop-filter: blur(6px) saturate(1.16);
       -webkit-backdrop-filter: blur(6px) saturate(1.16);
       animation: introCardGentleFloat 4.6s ease-in-out infinite alternate;
@@ -1142,7 +1143,7 @@
     .intro-title {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.48rem;
+      font-size: 1.52rem;
       color: #ffffff;
       margin-bottom: 7px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 16px rgba(255, 185, 218, 0.6);
@@ -1156,7 +1157,6 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
-    /* Nút dẫn Page font mềm chỉ ghi 'page' - trong trẻo lung linh */
     .ted-fb-page-btn {
       display: inline-flex;
       align-items: center;
@@ -1168,11 +1168,11 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       letter-spacing: 1.5px;
       color: #fff8fc;
       background:
-        linear-gradient(135deg, rgba(255, 125, 175, 0.28), rgba(205, 232, 255, 0.22));
+        linear-gradient(135deg, rgba(255, 125, 175, 0.26), rgba(205, 232, 255, 0.2));
       border: 1px solid rgba(255, 240, 248, 0.68);
       box-shadow:
         0 6px 20px rgba(0, 0, 0, 0.35),
@@ -1180,7 +1180,7 @@
         0 0 14px rgba(215, 244, 255, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.52);
       backdrop-filter: blur(6px);
-      transition: transform 0.24s cubic-bezier(0.2, 0.85, 0.3, 1.2), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+      transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1.2), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
     }
 
     .ted-fb-page-btn:hover {
@@ -1215,7 +1215,7 @@
     .char-frost-card {
       position: relative;
       height: 100%;
-      min-height: 334px;
+      min-height: 338px;
       border-radius: 22px;
       padding: 12px;
       display: flex;
@@ -1225,17 +1225,17 @@
       overflow: hidden;
       isolation: isolate;
       background:
-        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.16), transparent 58%),
-        radial-gradient(circle at 85% 95%, rgba(255, 145, 190, 0.12), transparent 65%),
-        linear-gradient(165deg, rgba(24, 20, 42, 0.28), rgba(12, 10, 24, 0.38));
-      backdrop-filter: blur(7px) saturate(1.16);
-      -webkit-backdrop-filter: blur(7px) saturate(1.16);
-      border: 1px solid rgba(240, 248, 255, 0.36);
+        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.15), transparent 58%),
+        radial-gradient(circle at 85% 95%, rgba(255, 145, 190, 0.11), transparent 65%),
+        linear-gradient(165deg, rgba(24, 20, 42, 0.24), rgba(12, 10, 24, 0.34));
+      backdrop-filter: blur(6px) saturate(1.16);
+      -webkit-backdrop-filter: blur(6px) saturate(1.16);
+      border: 1px solid rgba(240, 248, 255, 0.38);
       box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.42),
+        0 12px 28px rgba(0, 0, 0, 0.4),
         0 0 20px rgba(210, 240, 255, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.34);
-      transition: transform 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.15), border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.24s cubic-bezier(0.2, 0.85, 0.3, 1.15), border-color 0.25s ease, box-shadow 0.25s ease;
       contain: layout style paint;
       will-change: transform;
     }
@@ -1273,7 +1273,7 @@
       z-index: 40 !important;
       border-color: rgba(255, 255, 255, 0.88) !important;
       box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.56),
+        0 18px 40px rgba(0, 0, 0, 0.54),
         0 0 28px rgba(215, 244, 255, 0.38),
         0 0 20px rgba(255, 125, 175, 0.32) !important;
     }
@@ -1281,7 +1281,7 @@
     .char-frost-card.wanted-evidence-card {
       border-color: rgba(255, 105, 145, 0.82) !important;
       box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.45),
+        0 12px 28px rgba(0, 0, 0, 0.44),
         0 0 22px rgba(255, 85, 130, 0.32);
     }
 
@@ -1354,10 +1354,10 @@
     }
 
     .polaroid-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 0.98rem;
-      line-height: 1.28;
+      font-size: 1.18rem;
+      line-height: 1.22;
       color: #ffffff;
       margin-bottom: 4px;
       white-space: nowrap;
@@ -1407,48 +1407,52 @@
     .stamp-like-btn {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 245, 250, 0.08);
+      border: 1px solid rgba(240, 248, 255, 0.24);
       cursor: pointer;
-      color: #e4dcf8;
+      color: #ece6fc;
       font-size: 0.66rem;
       font-family: 'JetBrains Mono', monospace;
-      transition: transform 0.18s ease, color 0.2s ease;
+      transition: transform 0.15s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .stamp-like-btn:active { transform: scale3d(0.86, 0.86, 1); }
-    .stamp-like-btn.liked { color: #ff85b3; font-weight: 700; }
+    .stamp-like-btn.liked { color: #ff85b3; border-color: rgba(255, 133, 179, 0.65); font-weight: 700; }
     .stamp-like-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
     .stamp-like-btn.liked svg { fill: #ff85b3; stroke: #ff85b3; filter: drop-shadow(0 0 6px rgba(255, 133, 179, 0.75)); }
 
     .card-links {
       display: flex;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid rgba(235,246,255,0.16);
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
     .link-tag {
       flex: 1;
       text-align: center;
       background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(235,248,255,0.32);
+      border: 1px solid rgba(235,248,255,0.34);
       color: #f6f8ff;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
       font-weight: 700;
-      padding: 6px 0;
+      padding: 6px 4px;
       text-decoration: none;
       border-radius: 999px;
       backdrop-filter: blur(4px);
-      transition: transform 0.18s ease, background 0.2s, color 0.2s, box-shadow 0.2s;
+      transition: transform 0.16s ease, background 0.18s, color 0.18s, box-shadow 0.18s;
       cursor: pointer;
     }
     .link-tag:hover { transform: translate3d(0, -1px, 0); background: #fff; color: #120c1c; }
     .link-tag.plot-btn {
-      border-color: rgba(255, 228, 175, 0.62);
+      border-color: rgba(255, 228, 175, 0.68);
       color: #fff4da;
-      background: rgba(236, 203, 141, 0.14);
+      background: rgba(236, 203, 141, 0.16);
     }
     .link-tag.plot-btn:hover {
       background: #f5deb0;
@@ -1456,9 +1460,9 @@
       box-shadow: 0 0 14px rgba(245, 222, 176, 0.55);
     }
     .link-tag.ggai {
-      border-color: rgba(255, 145, 188, 0.58);
+      border-color: rgba(255, 145, 188, 0.62);
       color: #ffd0e2;
-      background: rgba(255, 85, 140, 0.14);
+      background: rgba(255, 85, 140, 0.16);
     }
     .link-tag.ggai:hover {
       background: #ff85b3;
@@ -1474,7 +1478,7 @@
       gap: 4px;
       flex-wrap: wrap;
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
     body.ted-illuminated .ted-card-controls { display: flex; }
     .btn-card-edit, .btn-card-del, .btn-card-order {
@@ -1494,13 +1498,13 @@
     .btn-card-order:hover { background: #eccb8d; color: #000; }
     .btn-card-del { background: rgba(140, 0, 24, 0.68); border-color: rgba(255, 120, 150, 0.4); }
 
-    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) TRONG SUỐT PHA LÊ & GIÓ LỐC TUYẾT ================= */
+    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) PHA LÊ TRONG SUỐT & CHỮ RÕ NỔI BẬT ================= */
     #husband-rank-modal {
       position: fixed;
       inset: 0;
-      background: rgba(8, 6, 18, 0.48);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(8, 6, 18, 0.42);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
       z-index: 335;
       display: none;
       justify-content: center;
@@ -1520,22 +1524,22 @@
       isolation: isolate;
 
       background:
-        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.24), transparent 58%),
-        radial-gradient(circle at 15% 85%, rgba(255, 175, 212, 0.18), transparent 60%),
-        radial-gradient(circle at 88% 82%, rgba(190, 228, 255, 0.16), transparent 60%),
-        linear-gradient(165deg, rgba(24, 20, 44, 0.36), rgba(12, 10, 24, 0.48));
-      backdrop-filter: blur(12px) saturate(1.22);
-      -webkit-backdrop-filter: blur(12px) saturate(1.22);
+        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.22), transparent 58%),
+        radial-gradient(circle at 15% 85%, rgba(255, 175, 212, 0.16), transparent 60%),
+        radial-gradient(circle at 88% 82%, rgba(190, 228, 255, 0.15), transparent 60%),
+        linear-gradient(165deg, rgba(20, 16, 36, 0.34), rgba(10, 8, 20, 0.44));
+      backdrop-filter: blur(10px) saturate(1.22);
+      -webkit-backdrop-filter: blur(10px) saturate(1.22);
 
-      border: 1px solid rgba(248, 252, 255, 0.58);
+      border: 1px solid rgba(248, 252, 255, 0.62);
       box-shadow:
-        0 24px 68px rgba(0, 0, 0, 0.56),
-        0 0 42px rgba(215, 244, 255, 0.28),
-        0 0 26px rgba(255, 175, 212, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.52),
-        inset 0 0 32px rgba(215, 244, 255, 0.12);
-      color: #fff8fc;
-      animation: rankModalReveal 0.3s cubic-bezier(0.2, 0.85, 0.3, 1.18) forwards;
+        0 24px 68px rgba(0, 0, 0, 0.52),
+        0 0 42px rgba(215, 244, 255, 0.3),
+        0 0 26px rgba(255, 175, 212, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 0 32px rgba(215, 244, 255, 0.14);
+      color: #ffffff;
+      animation: rankModalReveal 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.18) forwards;
     }
 
     #rank-snow-vortex-canvas {
@@ -1563,33 +1567,41 @@
       text-align: center;
       margin-bottom: 18px;
       padding-bottom: 14px;
-      border-bottom: 1px solid rgba(240, 248, 255, 0.28);
+      border-bottom: 1px solid rgba(245, 250, 255, 0.32);
     }
 
     .winter-rank-badge {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
+      font-size: 0.6rem;
       letter-spacing: 2px;
-      color: #f0f9ff;
+      color: #ffffff;
       padding: 4px 14px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(220, 246, 255, 0.16), rgba(255, 175, 212, 0.14));
-      border: 1px solid rgba(245, 250, 255, 0.45);
-      box-shadow: 0 0 16px rgba(215, 244, 255, 0.24);
+      background: linear-gradient(135deg, rgba(220, 246, 255, 0.22), rgba(255, 175, 212, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 0 16px rgba(215, 244, 255, 0.28), 0 2px 8px rgba(0,0,0,0.45);
       margin-bottom: 7px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     .winter-rank-header h3 {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 2.05rem;
-      letter-spacing: 1.2px;
-      background: linear-gradient(180deg, #ffffff 0%, #ebf8ff 52%, #ffd6e8 100%);
+      font-size: 2.15rem;
+      letter-spacing: 1.4px;
+      background: linear-gradient(180deg, #ffffff 0%, #eef9ff 52%, #ffd8e8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 4px;
-      filter: drop-shadow(0 0 16px rgba(220, 246, 255, 0.42));
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 16px rgba(220, 246, 255, 0.45));
+    }
+
+    .winter-rank-sub-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: #f4f9ff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.88);
     }
 
     .winter-rank-list {
@@ -1605,27 +1617,27 @@
       padding: 10px 14px;
       border-radius: 24px;
       background:
-        radial-gradient(circle at 80% 15%, rgba(255, 232, 244, 0.12), transparent 55%),
-        linear-gradient(135deg, rgba(255, 248, 252, 0.09), rgba(210, 240, 255, 0.05));
+        radial-gradient(circle at 80% 15%, rgba(255, 236, 246, 0.14), transparent 55%),
+        linear-gradient(135deg, rgba(22, 18, 38, 0.42), rgba(14, 10, 26, 0.5));
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(240, 248, 255, 0.32);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(245, 250, 255, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px rgba(0, 0, 0, 0.34);
       cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .winter-rank-card:hover {
       transform: translate3d(0, -3px, 0);
-      border-color: rgba(255, 235, 245, 0.9);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38), 0 0 24px rgba(215, 244, 255, 0.36), 0 0 16px rgba(255, 175, 212, 0.28);
+      border-color: rgba(255, 240, 248, 0.94);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 24px rgba(215, 244, 255, 0.38), 0 0 16px rgba(255, 175, 212, 0.28);
     }
 
     .winter-rank-card.rank-crown-1 {
-      border-color: rgba(255, 236, 185, 0.92);
+      border-color: rgba(255, 240, 195, 0.95);
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 248, 220, 0.18), transparent 65%),
-        linear-gradient(135deg, rgba(255, 222, 145, 0.18), rgba(255, 145, 190, 0.14));
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 28px rgba(255, 228, 165, 0.38), 0 0 18px rgba(255, 185, 218, 0.26);
+        radial-gradient(circle at 50% 0%, rgba(255, 248, 220, 0.2), transparent 65%),
+        linear-gradient(135deg, rgba(68, 48, 24, 0.52), rgba(52, 18, 36, 0.56));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 228, 165, 0.4), 0 0 18px rgba(255, 185, 218, 0.28);
     }
 
     .winter-pos-pill {
@@ -1640,15 +1652,16 @@
       font-size: 0.78rem;
       flex-shrink: 0;
       color: #ffffff;
-      background: rgba(215, 244, 255, 0.14);
-      border: 1px solid rgba(240, 248, 255, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 0 10px rgba(215, 244, 255, 0.16);
+      background: rgba(215, 244, 255, 0.18);
+      border: 1px solid rgba(245, 250, 255, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 2px 8px rgba(0,0,0,0.45);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     .winter-rank-card.rank-crown-1 .winter-pos-pill {
-      background: linear-gradient(145deg, rgba(255, 226, 148, 0.36), rgba(255, 125, 175, 0.28));
-      border-color: rgba(255, 244, 205, 0.92);
-      box-shadow: 0 0 16px rgba(255, 226, 155, 0.45);
+      background: linear-gradient(145deg, rgba(255, 226, 148, 0.45), rgba(255, 125, 175, 0.36));
+      border-color: rgba(255, 246, 210, 0.95);
+      box-shadow: 0 0 16px rgba(255, 226, 155, 0.48);
     }
 
     .winter-rank-avatar {
@@ -1657,8 +1670,8 @@
       border-radius: 16px;
       object-fit: cover;
       object-position: center 20%;
-      border: 1.5px solid rgba(250, 252, 255, 0.82);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 14px rgba(215, 244, 255, 0.25);
+      border: 1.5px solid rgba(250, 252, 255, 0.86);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48), 0 0 14px rgba(215, 244, 255, 0.26);
       flex-shrink: 0;
       background: rgba(10, 6, 18, 0.6);
     }
@@ -1671,22 +1684,23 @@
     .winter-rank-name {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.24rem;
+      font-size: 1.32rem;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 12px rgba(255, 232, 244, 0.4);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.88), 0 0 12px rgba(255, 236, 246, 0.45);
     }
 
     .winter-rank-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
-      color: #e4f0ff;
+      font-size: 0.64rem;
+      color: #f0f8ff;
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
     }
 
     .winter-heart-vote-btn {
@@ -1695,22 +1709,23 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(255, 120, 168, 0.18);
-      border: 1px solid rgba(255, 215, 232, 0.65);
-      color: #fff4f9;
+      background: rgba(255, 120, 168, 0.24);
+      border: 1px solid rgba(255, 224, 238, 0.72);
+      color: #ffffff;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       font-size: 0.76rem;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(255, 145, 190, 0.22);
-      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 14px rgba(255, 145, 190, 0.26), 0 2px 8px rgba(0,0,0,0.45);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .winter-heart-vote-btn:hover {
       transform: scale3d(1.06, 1.06, 1);
       border-color: #ffffff;
-      box-shadow: 0 0 18px rgba(220, 246, 255, 0.4);
+      box-shadow: 0 0 18px rgba(220, 246, 255, 0.42);
     }
 
     .winter-heart-vote-btn:active {
@@ -1718,38 +1733,38 @@
     }
 
     .winter-heart-vote-btn.liked {
-      background: linear-gradient(135deg, rgba(255, 95, 148, 0.46), rgba(185, 24, 66, 0.52));
-      border-color: #ffe0ec;
+      background: linear-gradient(135deg, rgba(255, 95, 148, 0.55), rgba(185, 24, 66, 0.62));
+      border-color: #ffe6f0;
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(255, 105, 155, 0.55), 0 0 10px rgba(220, 246, 255, 0.28);
+      box-shadow: 0 0 18px rgba(255, 105, 155, 0.58), 0 0 10px rgba(220, 246, 255, 0.3);
     }
 
-    /* ================= DIỄN ĐÀN PHẢN HỒI & REPLY THU GỌN VỪA PHẢI, TRONG TRẺO, KÈM NGÀY/THÁNG/NĂM ================= */
+    /* ================= DIỄN ĐÀN PHẢN HỒI & REPLY (MỚI NHẤT Ở TRÊN, KHÔNG ICON TRANG TRÍ) ================= */
     .forum-winter-salon {
       width: min(100%, 760px);
       margin: 28px auto 0;
       background:
         radial-gradient(circle at 50% 0%, rgba(220, 246, 255, 0.16), transparent 55%),
         radial-gradient(circle at 90% 95%, rgba(255, 165, 208, 0.12), transparent 58%),
-        linear-gradient(165deg, rgba(22, 18, 38, 0.28), rgba(12, 10, 24, 0.38));
-      border: 1px solid rgba(240, 248, 255, 0.38);
+        linear-gradient(165deg, rgba(22, 18, 38, 0.26), rgba(12, 10, 24, 0.36));
+      border: 1px solid rgba(240, 248, 255, 0.4);
       padding: 18px 16px;
       border-radius: 26px;
       position: relative;
       z-index: 15;
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.42),
-        0 0 24px rgba(210, 240, 255, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      backdrop-filter: blur(8px) saturate(1.16);
-      -webkit-backdrop-filter: blur(8px) saturate(1.16);
+        0 14px 36px rgba(0, 0, 0, 0.4),
+        0 0 24px rgba(210, 240, 255, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(7px) saturate(1.16);
+      -webkit-backdrop-filter: blur(7px) saturate(1.16);
     }
 
     .forum-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(240, 248, 255, 0.2);
+      border-bottom: 1px solid rgba(240, 248, 255, 0.22);
       padding-bottom: 10px;
       margin-bottom: 10px;
       gap: 10px;
@@ -1758,19 +1773,14 @@
 
     .forum-heading {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
-      font-size: 1.24rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: #fff;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       display: flex;
       align-items: center;
       gap: 7px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78);
-    }
-    .forum-heading span {
-      color: #ffd0e4;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.32rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82);
     }
 
     .user-identity-bar {
@@ -1780,24 +1790,24 @@
       gap: 8px;
       flex-wrap: wrap;
       background: rgba(255, 245, 250, 0.06);
-      border: 1px solid rgba(235, 248, 255, 0.22);
+      border: 1px solid rgba(235, 248, 255, 0.24);
       border-radius: 999px;
       padding: 6px 14px;
       margin-bottom: 12px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.6rem;
-      color: #e6f0ff;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+      color: #e8f2ff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
     .identity-pill {
-      color: #ffe0ec;
+      color: #ffe2ee;
       font-weight: 700;
     }
 
     .btn-open-feedback-modal {
-      background: linear-gradient(135deg, rgba(255, 110, 160, 0.36), rgba(165, 22, 60, 0.46));
-      border: 1px solid rgba(255, 232, 242, 0.68);
+      background: linear-gradient(135deg, rgba(255, 110, 160, 0.34), rgba(165, 22, 60, 0.44));
+      border: 1px solid rgba(255, 232, 242, 0.7);
       color: #fff;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
@@ -1807,7 +1817,7 @@
       border-radius: 999px;
       letter-spacing: 0.6px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 16px rgba(255, 130, 175, 0.32);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .btn-open-feedback-modal:hover {
       transform: translate3d(0, -1px, 0) scale(1.02);
@@ -1833,7 +1843,7 @@
         linear-gradient(145deg, rgba(255, 248, 252, 0.07), rgba(210, 240, 255, 0.03));
       padding: 10px 13px;
       border-radius: 18px;
-      border: 1px solid rgba(240, 248, 255, 0.22);
+      border: 1px solid rgba(240, 248, 255, 0.24);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255,255,255,0.14);
     }
 
@@ -1901,7 +1911,7 @@
       word-break: break-word;
       padding: 6px 10px;
       border-radius: 12px;
-      background: rgba(12, 9, 24, 0.26);
+      background: rgba(12, 9, 24, 0.24);
       border: 1px solid rgba(235, 248, 255, 0.1);
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     }
@@ -2011,13 +2021,13 @@
       padding: 20px;
     }
 
-    /* ================= TẬP HỒ SƠ PHÓNG TO CHI TIẾT ================= */
+    /* ================= TẬP HỒ SƠ ĐỌC CHAR THIẾT KẾ LẠI HOÀN TOÀN & NÚT DỄ BẤM ================= */
     .dossier-inspect-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 12, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(5, 3, 12, 0.68);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
       z-index: 300;
       display: none;
       justify-content: center;
@@ -2027,119 +2037,126 @@
 
     .dossier-inspect-card {
       width: 100%;
-      max-width: 490px;
-      background: radial-gradient(circle at 50% 0%, rgba(36, 24, 52, 0.78) 0%, rgba(12, 10, 22, 0.86) 100%);
-      border: 1px solid rgba(240, 248, 255, 0.52);
-      padding: 26px 22px;
+      max-width: 500px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.16), transparent 58%),
+        linear-gradient(165deg, rgba(28, 20, 44, 0.72) 0%, rgba(12, 10, 22, 0.82) 100%);
+      border: 1px solid rgba(245, 250, 255, 0.56);
+      padding: 26px 22px 24px;
       position: relative;
-      box-shadow: 0 0 55px rgba(0, 0, 0, 0.72), inset 0 0 38px rgba(255, 130, 175, 0.16);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.68), 0 0 32px rgba(215, 244, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 24px;
-      animation: inspectCardOpen 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
+      border-radius: 28px;
+      animation: inspectCardOpen 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
     }
     @keyframes inspectCardOpen {
       0% { opacity: 0; transform: scale3d(0.92, 0.92, 1) translate3d(0, 14px, 0); }
       100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
     }
 
+    .inspect-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-right: 44px;
+    }
+
     .inspect-classified-stamp {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.64rem;
-      color: #ff8cb2;
-      border: 1.5px solid #ff8cb2;
-      padding: 2px 10px;
+      font-size: 0.6rem;
+      color: #ffe2ee;
+      background: rgba(255, 110, 160, 0.16);
+      border: 1px solid rgba(255, 175, 212, 0.7);
+      padding: 4px 12px;
       border-radius: 999px;
-      letter-spacing: 2px;
+      letter-spacing: 1.6px;
       font-weight: 700;
       display: inline-block;
-      transform: rotate(-2deg);
-      margin-bottom: 8px;
     }
 
     .close-inspect-btn {
       position: absolute;
       top: 14px;
-      right: 16px;
-      background: none;
-      border: none;
-      color: var(--text-dim);
-      font-size: 1.6rem;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 245, 250, 0.12);
+      border: 1px solid rgba(245, 250, 255, 0.45);
+      color: #ffffff;
+      font-size: 1.4rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
     }
-    .close-inspect-btn:hover { color: #fff; }
+    .close-inspect-btn:hover { transform: scale(1.06); background: rgba(255, 110, 160, 0.32); border-color: #fff; }
+    .close-inspect-btn:active { transform: scale(0.94); }
+
+    .inspect-name-heading {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 4px 0 10px;
+      line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.75), 0 0 14px rgba(255, 185, 218, 0.45);
+    }
 
     .ted-memo-note-box {
-      background: rgba(248, 245, 255, 0.86);
-      border: 1px solid rgba(255,255,255,0.78);
-      padding: 12px 14px;
-      margin: 12px 0 16px;
+      background: rgba(248, 245, 255, 0.88);
+      border: 1px solid rgba(255,255,255,0.82);
+      padding: 14px 16px;
+      margin: 14px 0 16px;
       position: relative;
       color: #1a1618;
-      box-shadow: 3px 5px 15px rgba(0,0,0,0.45);
-      transform: rotate(-0.8deg);
-      border-radius: 16px;
-    }
-    .ted-memo-note-box::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 20px;
-      width: 32px;
-      height: 12px;
-      background: rgba(215, 240, 255, 0.88);
-      transform: rotate(-5deg);
-      border-radius: 4px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.42);
+      border-radius: 18px;
     }
     .memo-note-header {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #821022;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      border-bottom: 1px dashed rgba(130, 16, 34, 0.25);
+      padding-bottom: 5px;
     }
     .memo-note-body {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      line-height: 1.55;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.65;
       color: #1e1919;
     }
 
     .inspect-mugshot {
       width: 100%;
-      height: 235px;
+      height: 245px;
       background: rgba(6, 4, 11, 0.65);
-      border: 1px solid rgba(240, 248, 255, 0.34);
-      border-radius: 18px;
+      border: 1px solid rgba(240, 248, 255, 0.36);
+      border-radius: 20px;
       margin: 10px 0 14px;
       overflow: hidden;
       position: relative;
       box-shadow: inset 0 0 20px rgba(0,0,0,0.65);
     }
     .inspect-mugshot img { width: 100%; height: 100%; object-fit: cover; }
-    .inspect-mugshot::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 35px;
-      height: 100%;
-      background: repeating-linear-gradient(180deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 1px, transparent 1px, transparent 14px);
-      pointer-events: none;
-      z-index: 2;
-    }
 
     .hazard-meter-line {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 12px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      color: #ff99bc;
+      color: #ffb2ce;
     }
     .hazard-bar { flex: 1; height: 5px; background: rgba(38, 10, 20, 0.65); border-radius: 999px; overflow: hidden; }
     .hazard-fill {
@@ -2152,24 +2169,28 @@
     .inspect-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(240, 248, 255, 0.18);
     }
     .inspect-actions a, .inspect-actions button {
       text-align: center;
-      padding: 10px 4px;
+      padding: 12px 10px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       text-decoration: none;
       font-weight: 700;
       letter-spacing: 1px;
       cursor: pointer;
       border-radius: 999px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .btn-act-plot { background: rgba(236, 203, 141, 0.18); border: 1px solid #eccb8d; color: #fff2d6; transition: 0.2s; }
-    .btn-act-plot:hover { background: #eccb8d; color: #000; }
-    .btn-act-ggai { background: rgba(255, 110, 160, 0.18); border: 1px solid #ff94be; color: #ffd4e6; transition: 0.2s; }
-    .btn-act-ggai:hover { background: #ff85b3; color: #140812; }
+    .inspect-actions a:active, .inspect-actions button:active { transform: scale(0.95); }
+    .btn-act-plot { background: rgba(236, 203, 141, 0.2); border: 1px solid #eccb8d; color: #fff4da; }
+    .btn-act-plot:hover { transform: translate3d(0, -2px, 0); background: #eccb8d; color: #120b18; box-shadow: 0 0 16px rgba(236, 203, 141, 0.5); }
+    .btn-act-ggai { background: rgba(255, 110, 160, 0.2); border: 1px solid #ff94be; color: #ffd6e8; }
+    .btn-act-ggai:hover { transform: translate3d(0, -2px, 0); background: #ff85b3; color: #140812; box-shadow: 0 0 16px rgba(255, 133, 179, 0.55); }
 
     /* ================= BẢN GIẤY ĐIỀU TRA / PLOT VĂN ÁN CUỘN DỌC ================= */
     #plot-dossier-modal {
@@ -2223,7 +2244,7 @@
       align-items: flex-end;
       gap: 10px;
     }
-    .plot-scroll-header h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: #141013; }
+    .plot-scroll-header h3 { font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: #141013; }
     .plot-scroll-header span { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--crimson); font-weight: 700; }
 
     .plot-body-scroll-area {
@@ -2269,7 +2290,7 @@
       max-width: 450px;
       max-height: 90vh;
       overflow-y: auto;
-      background: linear-gradient(165deg, rgba(28, 18, 42, 0.84) 0%, rgba(12, 10, 22, 0.9) 100%);
+      background: linear-gradient(165deg, rgba(28, 18, 42, 0.86) 0%, rgba(12, 10, 22, 0.92) 100%);
       border: 1px solid rgba(240, 248, 255, 0.5);
       border-radius: 24px;
       padding: 28px 22px;
@@ -2350,7 +2371,7 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36), 0 0 18px rgba(255, 110, 160, 0.35);
-      transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
     .btn-terminal-submit:hover {
       transform: translate3d(0, -1px, 0);
@@ -2360,7 +2381,7 @@
 
     #ted-active-desk {
       display: none;
-      background: rgba(24, 20, 38, 0.58);
+      background: rgba(24, 20, 38, 0.62);
       border: 1px solid rgba(240, 248, 255, 0.48);
       border-radius: 26px;
       padding: 22px 18px;
@@ -2556,9 +2577,9 @@
       </div>
     </div>
 
-    <!-- KHU VỰC ĐĂNG HỒ SƠ & QUẢN LÝ LINK DISCORD CỦA TED -->
+    <!-- KHU VỰC ĐĂNG HỒ SƠ, ĐỔI BACKGROUND & QUẢN LÝ LINK DISCORD CỦA TED -->
     <section id="ted-active-desk">
-      <h4 style="font-family:'Playfair Display', serif; color:var(--crimson-bright); font-size:1.25rem; margin-bottom:12px;">// ĐÍNH HỒ SƠ MỚI [QUYỀN CHỦ: TED]</h4>
+      <h4 style="font-family:'Cormorant Garamond', 'Playfair Display', serif; color:#ff94be; font-size:1.5rem; margin-bottom:12px;">// ĐÍNH HỒ SƠ MỚI [QUYỀN CHỦ: TED]</h4>
       <form id="create-dossier-form">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="field-wrap">
@@ -2607,9 +2628,19 @@
         <button type="submit" class="btn-terminal-submit" id="btn-upload-submit">+ GHIM HỒ SƠ LÊN BẢNG (LƯU FIREBASE VĨNH VIỄN)</button>
       </form>
 
+      <!-- KHU CHỌN BACKGROUND WEB CHO ADMIN TED (GHI ĐÈ LƯU MỚI LÊN FIREBASE) -->
+      <div class="admin-links-manager-box">
+        <h5 style="font-family:'Cormorant Garamond', 'Playfair Display', serif; color:#ffe0ec; font-size:1.32rem; margin-bottom:10px;">// CHỌN BACKGROUND CHO WEB (GHI ĐÈ LƯU FIREBASE)</h5>
+        <div class="field-wrap">
+          <label>Tải ảnh Background mới cho toàn bộ web:</label>
+          <input type="file" id="admin-bg-file" accept="image/*">
+        </div>
+        <button type="button" class="btn-terminal-submit" id="btn-save-bg-firebase" style="padding:10px; font-size:0.76rem;">CẬP NHẬT BACKGROUND (GHI ĐÈ FIREBASE)</button>
+      </div>
+
       <!-- KHU RIÊNG CHO ADMIN TED TẢI LÊN / CẬP NHẬT LINK SEVER DISCORD & DISCORD TED -->
       <div class="admin-links-manager-box">
-        <h5 style="font-family:'Playfair Display', serif; color:#ffd6e6; font-size:1.05rem; margin-bottom:10px;">// KHU QUẢN LÝ LINK SEVER DISCORD &amp; DISCORD TED</h5>
+        <h5 style="font-family:'Cormorant Garamond', 'Playfair Display', serif; color:#ffe0ec; font-size:1.32rem; margin-bottom:10px;">// KHU QUẢN LÝ LINK SEVER DISCORD &amp; DISCORD TED</h5>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="field-wrap">
             <label>Link SEVER DISCORD:</label>
@@ -2624,7 +2655,7 @@
       </div>
     </section>
 
-    <!-- KHUNG PAGE MƠ MỘNG CÓ ẢNH NỀN 'media_1795839373 (1).png' (ĐÃ BỎ DẤU '?') & NÚT FONT MỀM 'page' -->
+    <!-- KHUNG PAGE MƠ MỘNG CÓ ẢNH NỀN 'media_1795839373 (1).png' & NÚT FONT MỀM 'page' -->
     <div class="ted-page-intro-card">
       <img src="media_1795839373 (1).png" alt="Ted Page Background" class="ted-page-bg-art" loading="lazy" decoding="async">
       <div class="hub-pin-node" id="hub-pin"></div>
@@ -2641,12 +2672,10 @@
     <!-- BẢNG HỒ SƠ NHÂN VẬT ĐỒNG ĐỀU & LUNG LINH -->
     <div class="conspiracy-board-wall" id="cases-wall"></div>
 
-    <!-- DIỄN ĐÀN PHẢN HỒI & REPLY THU GỌN VỪA PHẢI -->
+    <!-- DIỄN ĐÀN PHẢN HỒI & REPLY (MỚI NHẤT Ở TRÊN, KHÔNG ICON TRANG TRÍ) -->
     <section class="forum-winter-salon">
       <div class="forum-top-bar">
-        <div class="forum-heading">
-          <span>✦</span> DIỄN ĐÀN MANH MỐI &amp; PHẢN HỒI
-        </div>
+        <div class="forum-heading">DIỄN ĐÀN MANH MỐI &amp; PHẢN HỒI</div>
         <button class="btn-open-feedback-modal" id="btn-trigger-feedback">+ GỬI MANH MỐI</button>
       </div>
 
@@ -2659,15 +2688,15 @@
     </section>
   </main>
 
-  <!-- MODAL HUSBAND(RANK) TRONG SUỐT PHA LÊ & GIÓ LỐC TUYẾT -->
+  <!-- MODAL HUSBAND(RANK) TRONG SUỐT PHA LÊ & CHỮ NỔI BẬT -->
   <div id="husband-rank-modal">
     <div class="winter-rank-atelier">
       <canvas id="rank-snow-vortex-canvas"></canvas>
-      <button style="position:absolute; top:16px; right:20px; background:none; border:none; color:#f0f9ff; font-size:1.7rem; cursor:pointer;" id="btn-close-husband-rank">&times;</button>
+      <button style="position:absolute; top:16px; right:20px; background:none; border:none; color:#ffffff; font-size:1.7rem; cursor:pointer;" id="btn-close-husband-rank">&times;</button>
       <div class="winter-rank-header">
-        <div class="winter-rank-badge">❄ CRYSTAL FROST LEADERBOARD // SNOW VORTEX ❄</div>
+        <div class="winter-rank-badge">CRYSTAL FROST LEADERBOARD // SNOW VORTEX</div>
         <h3>HUSBAND(RANK)</h3>
-        <p style="font-family:'JetBrains Mono', monospace; font-size:0.66rem; color:#e6f2ff;">Bảng xếp hạng nhân vật được yêu thích nhất dựa trên số lượng tim • Chạm trái tim để bầu chọn</p>
+        <p class="winter-rank-sub-hint">Bảng xếp hạng nhân vật được yêu thích nhất dựa trên số lượng tim • Chạm trái tim để bầu chọn</p>
       </div>
       <div class="winter-rank-list" id="husband-rank-list"></div>
     </div>
@@ -2691,7 +2720,7 @@
   <div id="feedback-modal">
     <div class="terminal-window">
       <button style="position:absolute; top:12px; right:15px; background:none; border:none; color:#999; font-size:1.5rem; cursor:pointer;" id="btn-close-feedback">&times;</button>
-      <h4 style="font-family:'Playfair Display', serif; font-size:1.25rem; color:#fff; margin-bottom:14px;">// GỬI MANH MỐI</h4>
+      <h4 style="font-family:'Cormorant Garamond', 'Playfair Display', serif; font-size:1.55rem; color:#fff; margin-bottom:14px;">// GỬI MANH MỐI</h4>
 
       <div class="field-wrap" id="fb-name-field-wrap">
         <label id="fb-name-label">Tạo tên của bạn (mỗi máy &amp; IP chỉ tạo tên 1 lần, tự gán AVT Coquette định danh):</label>
@@ -2706,13 +2735,16 @@
     </div>
   </div>
 
-  <!-- MODAL XEM CHI TIẾT HỒ SƠ PHÓNG TO -->
+  <!-- MODAL XEM CHI TIẾT HỒ SƠ PHÓNG TO (THIẾT KẾ LẠI HOÀN TOÀN) -->
   <div class="dossier-inspect-overlay" id="inspect-modal">
     <div class="dossier-inspect-card">
-      <button class="close-inspect-btn" id="btn-close-inspect">&times;</button>
-      <div class="inspect-classified-stamp">CONFIDENTIAL // BUREAU LEVEL 4</div>
-      <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:#ff94be; font-weight:700;" id="ins-code">CA-XXXX</div>
-      <h3 style="font-family:'Playfair Display', serif; font-size:1.55rem; color:#fff; margin:4px 0 8px;" id="ins-name">NAME</h3>
+      <button class="close-inspect-btn" id="btn-close-inspect" aria-label="Đóng hồ sơ">&times;</button>
+      <div class="inspect-top-row">
+        <div class="inspect-classified-stamp">CONFIDENTIAL // BUREAU LEVEL 4</div>
+        <div style="font-family:'JetBrains Mono', monospace; font-size:0.74rem; color:#ff9ec0; font-weight:700;" id="ins-code">CA-XXXX</div>
+      </div>
+
+      <h3 class="inspect-name-heading" id="ins-name">NAME</h3>
 
       <div class="hazard-meter-line">
         <span>THREAT LEVEL:</span>
@@ -2745,7 +2777,7 @@
   <div id="edit-dossier-modal">
     <div class="terminal-window">
       <button style="position:absolute; top:12px; right:15px; background:none; border:none; color:#999; font-size:1.5rem; cursor:pointer;" id="btn-close-edit">&times;</button>
-      <h4 style="font-family:'Playfair Display', serif; font-size:1.3rem; color:#fff; margin-bottom:14px;">// CHỈNH SỬA HỒ SƠ</h4>
+      <h4 style="font-family:'Cormorant Garamond', 'Playfair Display', serif; font-size:1.55rem; color:#fff; margin-bottom:14px;">// CHỈNH SỬA HỒ SƠ</h4>
       <input type="hidden" id="edit-idx">
       <div class="field-wrap">
         <label>Mã hồ sơ:</label>
@@ -2791,7 +2823,7 @@
   <div class="modal-overlay" id="auth-overlay">
     <div class="terminal-window">
       <button style="position:absolute; top:12px; right:15px; background:none; border:none; color:#999; font-size:1.5rem; cursor:pointer;" id="btn-close-auth">&times;</button>
-      <h4 style="font-family:'Playfair Display', serif; font-size:1.3rem; color:#fff;">XÁC THỰC DANH TÍNH</h4>
+      <h4 style="font-family:'Cormorant Garamond', 'Playfair Display', serif; font-size:1.55rem; color:#fff;">XÁC THỰC DANH TÍNH</h4>
       <span style="font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#ff94be; margin-bottom:18px; display:block; font-weight:700;">// TED - CUSTODIAN OF RECORDS ONLY</span>
 
       <div id="auth-alert-box">THÔNG TIN KHÔNG CHÍNH XÁC</div>
@@ -2839,36 +2871,36 @@
 
       const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 0.48);
       halo.addColorStop(0, 'rgba(255, 252, 255, 0.99)');
-      halo.addColorStop(0.42, 'rgba(202, 240, 255, 0.62)');
-      halo.addColorStop(0.76, 'rgba(255, 185, 218, 0.28)');
+      halo.addColorStop(0.42, 'rgba(202, 240, 255, 0.65)');
+      halo.addColorStop(0.76, 'rgba(255, 185, 218, 0.3)');
       halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, size, size);
 
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.99)';
-      ctx.lineWidth = 1.35;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(cx - size * 0.29, cy);
-      ctx.lineTo(cx + size * 0.29, cy);
-      ctx.moveTo(cx, cy - size * 0.29);
-      ctx.lineTo(cx, cy + size * 0.29);
-      ctx.moveTo(cx - size * 0.16, cy - size * 0.16);
-      ctx.lineTo(cx + size * 0.16, cy + size * 0.16);
-      ctx.moveTo(cx + size * 0.16, cy - size * 0.16);
-      ctx.lineTo(cx - size * 0.16, cy + size * 0.16);
+      ctx.moveTo(cx - size * 0.31, cy);
+      ctx.lineTo(cx + size * 0.31, cy);
+      ctx.moveTo(cx, cy - size * 0.31);
+      ctx.lineTo(cx, cy + size * 0.31);
+      ctx.moveTo(cx - size * 0.18, cy - size * 0.18);
+      ctx.lineTo(cx + size * 0.18, cy + size * 0.18);
+      ctx.moveTo(cx + size * 0.18, cy - size * 0.18);
+      ctx.lineTo(cx - size * 0.18, cy + size * 0.18);
       ctx.stroke();
 
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(cx, cy, 2.3, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
       ctx.fill();
       return c;
     }
 
-    const SNOW_SPRITE = createSoftGlowSprite(24, 'rgba(255,254,255,0.98)', 'rgba(220,242,255,0.52)');
-    const CRIMSON_SPRITE = createSoftGlowSprite(24, 'rgba(255,120,164,0.95)', 'rgba(215,32,74,0.38)');
+    const SNOW_SPRITE = createSoftGlowSprite(24, 'rgba(255,254,255,0.98)', 'rgba(220,242,255,0.54)');
+    const CRIMSON_SPRITE = createSoftGlowSprite(24, 'rgba(255,120,164,0.96)', 'rgba(215,32,74,0.38)');
     const MIST_SPRITE = createSoftGlowSprite(96, 'rgba(224,242,255,0.14)', 'rgba(255,190,218,0.06)');
-    const SPIRIT_SPRITE = createSnowSpiritSprite(40);
+    const SPIRIT_SPRITE = createSnowSpiritSprite(42);
 
     const gateBlizzardCanvas = document.getElementById('gate-blizzard-canvas');
     const gateCtx = gateBlizzardCanvas.getContext('2d');
@@ -2883,30 +2915,30 @@
     }
     resizeGateBlizzard();
 
-    const GATE_FLAKE_COUNT = IS_MOBILE ? 64 : 104;
+    const GATE_FLAKE_COUNT = IS_MOBILE ? 72 : 116;
     for (let i = 0; i < GATE_FLAKE_COUNT; i++) {
       const depth = Math.random();
       gateFlakes.push({
         x: Math.random() * gateBlizzardCanvas.width,
         y: Math.random() * gateBlizzardCanvas.height,
         size: 3 + depth * 11,
-        vx: 1.6 + depth * 4.2,
+        vx: 1.7 + depth * 4.4,
         vy: 0.8 + depth * 2.5,
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.025 + Math.random() * 0.04,
-        alpha: 0.34 + depth * 0.65,
+        alpha: 0.36 + depth * 0.64,
         isCrimson: Math.random() < 0.16
       });
     }
 
-    const GATE_STREAK_COUNT = IS_MOBILE ? 16 : 28;
+    const GATE_STREAK_COUNT = IS_MOBILE ? 20 : 34;
     for (let i = 0; i < GATE_STREAK_COUNT; i++) {
       gateStreaks.push({
         x: Math.random() * gateBlizzardCanvas.width,
         y: Math.random() * gateBlizzardCanvas.height,
-        len: 30 + Math.random() * 72,
-        speed: 7.5 + Math.random() * 9.5,
-        alpha: 0.08 + Math.random() * 0.18
+        len: 32 + Math.random() * 76,
+        speed: 8 + Math.random() * 10,
+        alpha: 0.1 + Math.random() * 0.2
       });
     }
 
@@ -2916,12 +2948,12 @@
       const h = gateBlizzardCanvas.height;
       gateCtx.clearRect(0, 0, w, h);
 
-      windPhase += 0.016;
-      const gustBoost = 1 + Math.sin(windPhase) * 0.6 + Math.cos(windPhase * 2.1) * 0.25;
+      windPhase += 0.017;
+      const gustBoost = 1 + Math.sin(windPhase) * 0.65 + Math.cos(windPhase * 2.1) * 0.25;
       const vortexX = w * 0.62;
       const vortexY = h * 0.44;
 
-      gateCtx.lineWidth = 1.25;
+      gateCtx.lineWidth = 1.3;
       gateCtx.lineCap = 'round';
       for (let i = 0; i < gateStreaks.length; i++) {
         const s = gateStreaks[i];
@@ -2931,7 +2963,7 @@
           s.x = -s.len - Math.random() * w * 0.35;
           s.y = Math.random() * h * 0.9;
         }
-        gateCtx.strokeStyle = `rgba(255, 244, 250, ${s.alpha})`;
+        gateCtx.strokeStyle = `rgba(255, 246, 252, ${s.alpha})`;
         gateCtx.beginPath();
         gateCtx.moveTo(s.x, s.y);
         gateCtx.lineTo(s.x + s.len, s.y + s.len * 0.32);
@@ -2944,10 +2976,10 @@
         const dx = f.x - vortexX;
         const dy = f.y - vortexY;
         const dist = Math.hypot(dx, dy) || 1;
-        const swirlForce = dist < 240 ? (1 - dist / 240) * 1.45 : 0.25;
+        const swirlForce = dist < 250 ? (1 - dist / 250) * 1.55 : 0.28;
 
-        f.x += f.vx * gustBoost + Math.cos(f.sway) * 0.85 - (dy / dist) * swirlForce;
-        f.y += f.vy + Math.sin(f.sway) * 0.55 + (dx / dist) * swirlForce * 0.65;
+        f.x += f.vx * gustBoost + Math.cos(f.sway) * 0.88 - (dy / dist) * swirlForce;
+        f.y += f.vy + Math.sin(f.sway) * 0.56 + (dx / dist) * swirlForce * 0.68;
 
         if (f.x > w + f.size) f.x = -f.size;
         if (f.x < -f.size * 2) f.x = w + f.size;
@@ -2957,7 +2989,7 @@
         }
         if (f.y < -f.size * 2) f.y = h + f.size;
 
-        const sparkle = 0.72 + 0.28 * Math.sin(f.sway * 2.2);
+        const sparkle = 0.7 + 0.3 * Math.sin(f.sway * 2.3);
         gateCtx.globalAlpha = Math.min(1, f.alpha * sparkle);
         const sprite = f.isCrimson ? CRIMSON_SPRITE : SNOW_SPRITE;
         gateCtx.drawImage(sprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
@@ -2982,7 +3014,7 @@
     window.addEventListener('scroll', () => {
       isScrollingFast = true;
       clearTimeout(scrollStopTimer);
-      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 110);
+      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 90);
     }, { passive: true });
 
     function resizeAmbientCanvases() {
@@ -3001,39 +3033,39 @@
         x: Math.random() * fogCanvas.width,
         y: Math.random() * fogCanvas.height,
         r: 130 + Math.random() * 140,
-        dx: 0.28 + Math.random() * 0.42,
+        dx: 0.3 + Math.random() * 0.45,
         dy: (Math.random() - 0.5) * 0.22,
         alpha: 0.34 + Math.random() * 0.42
       });
     }
 
-    const AMBIENT_COUNT = IS_MOBILE ? 56 : 92;
+    const AMBIENT_COUNT = IS_MOBILE ? 64 : 106;
     for (let i = 0; i < AMBIENT_COUNT; i++) {
       const isEmber = i < (IS_MOBILE ? 8 : 12);
       const depth = Math.random();
       ambientParticles.push({
         x: Math.random() * emberCanvas.width,
         y: Math.random() * emberCanvas.height,
-        size: isEmber ? (4 + depth * 5.5) : (3.5 + depth * 10),
-        vx: isEmber ? (Math.random() - 0.5) * 0.5 : (0.68 + depth * 1.85),
+        size: isEmber ? (4 + depth * 5.5) : (3.5 + depth * 10.5),
+        vx: isEmber ? (Math.random() - 0.5) * 0.5 : (0.72 + depth * 1.95),
         vy: isEmber ? -(0.45 + depth * 0.75) : (0.52 + depth * 1.55),
         sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.02 + Math.random() * 0.03,
-        alpha: 0.36 + depth * 0.62,
+        swaySpeed: 0.02 + Math.random() * 0.032,
+        alpha: 0.38 + depth * 0.62,
         isEmber
       });
     }
 
-    const SPIRIT_COUNT = IS_MOBILE ? 12 : 20;
+    const SPIRIT_COUNT = IS_MOBILE ? 14 : 24;
     for (let i = 0; i < SPIRIT_COUNT; i++) {
       snowSpirits.push({
         x: Math.random() * emberCanvas.width,
         y: Math.random() * emberCanvas.height,
-        size: 15 + Math.random() * 16,
-        vx: (Math.random() - 0.5) * 0.85,
-        vy: -0.25 - Math.random() * 0.45,
+        size: 16 + Math.random() * 17,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -0.25 - Math.random() * 0.48,
         phase: Math.random() * Math.PI * 2,
-        phaseSpeed: 0.028 + Math.random() * 0.028
+        phaseSpeed: 0.03 + Math.random() * 0.028
       });
     }
 
@@ -3041,8 +3073,8 @@
       const fw = fogCanvas.width;
       const fh = fogCanvas.height;
       fogCtx.clearRect(0, 0, fw, fh);
-      ambientWind += 0.013;
-      const breeze = 1 + Math.sin(ambientWind) * 0.65;
+      ambientWind += 0.014;
+      const breeze = 1 + Math.sin(ambientWind) * 0.72;
       const swirlCenterX = fw * 0.5;
       const swirlCenterY = fh * 0.48;
 
@@ -3078,9 +3110,9 @@
           const dx = p.x - swirlCenterX;
           const dy = p.y - swirlCenterY;
           const dist = Math.hypot(dx, dy) || 1;
-          const vortexPull = dist < 270 ? (1 - dist / 270) * 1.15 : 0.22;
-          p.x += p.vx * breeze + Math.cos(p.sway) * 0.72 - (dy / dist) * vortexPull;
-          p.y += p.vy + Math.sin(p.sway) * 0.48 + (dx / dist) * vortexPull * 0.6;
+          const vortexPull = dist < 280 ? (1 - dist / 280) * 1.25 : 0.25;
+          p.x += p.vx * breeze + Math.cos(p.sway) * 0.76 - (dy / dist) * vortexPull;
+          p.y += p.vy + Math.sin(p.sway) * 0.5 + (dx / dist) * vortexPull * 0.65;
           if (p.x > ew + p.size) p.x = -p.size;
           if (p.x < -p.size * 2) p.x = ew + p.size;
           if (p.y > eh + p.size) {
@@ -3088,7 +3120,7 @@
             p.x = Math.random() * ew;
           }
         }
-        const shimmer = 0.68 + 0.32 * Math.sin(p.sway * 2.4);
+        const shimmer = 0.66 + 0.34 * Math.sin(p.sway * 2.5);
         emberCtx.globalAlpha = Math.min(1, p.alpha * shimmer);
         const sprite = p.isEmber ? CRIMSON_SPRITE : SNOW_SPRITE;
         emberCtx.drawImage(sprite, p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
@@ -3097,8 +3129,8 @@
       for (let i = 0; i < snowSpirits.length; i++) {
         const sp = snowSpirits[i];
         sp.phase += sp.phaseSpeed;
-        sp.x += sp.vx * breeze + Math.sin(sp.phase) * 0.65;
-        sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.35;
+        sp.x += sp.vx * breeze + Math.sin(sp.phase) * 0.68;
+        sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.36;
         if (sp.y < -sp.size) {
           sp.y = eh + sp.size;
           sp.x = Math.random() * ew;
@@ -3106,7 +3138,7 @@
         if (sp.x < -sp.size) sp.x = ew + sp.size;
         if (sp.x > ew + sp.size) sp.x = -sp.size;
 
-        const twinkle = 0.48 + 0.52 * Math.sin(sp.phase * 2.1);
+        const twinkle = 0.45 + 0.55 * Math.sin(sp.phase * 2.2);
         emberCtx.globalAlpha = twinkle;
         emberCtx.drawImage(SPIRIT_SPRITE, sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
       }
@@ -3128,15 +3160,15 @@
       rankSnowCanvas.width = parent ? parent.clientWidth || 620 : 620;
       rankSnowCanvas.height = parent ? parent.clientHeight || 520 : 520;
       rankVortexParticles = [];
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 48; i++) {
         rankVortexParticles.push({
           x: Math.random() * rankSnowCanvas.width,
           y: Math.random() * rankSnowCanvas.height,
-          size: 3 + Math.random() * 9,
-          vx: 1.4 + Math.random() * 2.8,
+          size: 3 + Math.random() * 9.5,
+          vx: 1.5 + Math.random() * 3.0,
           vy: 0.4 + Math.random() * 1.4,
           phase: Math.random() * Math.PI * 2,
-          spirit: i % 6 === 0
+          spirit: i % 5 === 0
         });
       }
     }
@@ -3148,30 +3180,30 @@
         const w = rankSnowCanvas.width;
         const h = rankSnowCanvas.height;
         rankSnowCtx.clearRect(0, 0, w, h);
-        rankVortexPhase += 0.024;
+        rankVortexPhase += 0.025;
         const cx = w * 0.5;
         const cy = h * 0.46;
 
         for (let i = 0; i < rankVortexParticles.length; i++) {
           const p = rankVortexParticles[i];
-          p.phase += 0.035;
+          p.phase += 0.036;
           const dx = p.x - cx;
           const dy = p.y - cy;
           const dist = Math.hypot(dx, dy) || 1;
-          const swirl = dist < 240 ? (1 - dist / 240) * 1.7 : 0.45;
-          const gust = 1 + Math.sin(rankVortexPhase) * 0.45;
+          const swirl = dist < 250 ? (1 - dist / 250) * 1.85 : 0.48;
+          const gust = 1 + Math.sin(rankVortexPhase) * 0.5;
 
-          p.x += p.vx * gust + Math.cos(p.phase) * 0.8 - (dy / dist) * swirl;
-          p.y += p.vy + Math.sin(p.phase) * 0.55 + (dx / dist) * swirl * 0.7;
+          p.x += p.vx * gust + Math.cos(p.phase) * 0.85 - (dy / dist) * swirl;
+          p.y += p.vy + Math.sin(p.phase) * 0.58 + (dx / dist) * swirl * 0.72;
 
           if (p.x > w + p.size) p.x = -p.size;
           if (p.x < -p.size) p.x = w + p.size;
           if (p.y > h + p.size) { p.y = -p.size; p.x = Math.random() * w; }
           if (p.y < -p.size) p.y = h + p.size;
 
-          rankSnowCtx.globalAlpha = 0.55 + 0.45 * Math.sin(p.phase * 2);
+          rankSnowCtx.globalAlpha = 0.55 + 0.45 * Math.sin(p.phase * 2.1);
           const spr = p.spirit ? SPIRIT_SPRITE : SNOW_SPRITE;
-          const sz = p.spirit ? p.size * 2.1 : p.size;
+          const sz = p.spirit ? p.size * 2.2 : p.size;
           rankSnowCtx.drawImage(spr, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
         }
         rankSnowCtx.globalAlpha = 1;
@@ -3205,15 +3237,17 @@
       if (e.touches[0]) scheduleSpotlight(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
-    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP ================= */
+    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP (KHÔNG BAO GIỜ BỊ ĐƠ) ================= */
     let audioCtx = null;
     function initAudioContext() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
     }
 
     const TRACK_PLAYLIST = [
@@ -3230,6 +3264,7 @@
     noirAudio.loop = false;
     let isMusicPlaying = false;
     let isUserExplicitlyPaused = false;
+    let audioWatchdogTimer = null;
     const btnToggleAudio = document.getElementById('btn-toggle-audio');
     const tapeStateLabel = document.getElementById('tape-state-label');
 
@@ -3237,7 +3272,12 @@
       if (isUserExplicitlyPaused) return;
       initAudioContext();
       if (!TRACK_PLAYLIST || TRACK_PLAYLIST.length === 0) return;
-      noirAudio.src = encodeURI(TRACK_PLAYLIST[currentTrackIdx]);
+      const targetSrc = encodeURI(TRACK_PLAYLIST[currentTrackIdx]);
+      if (noirAudio.getAttribute('data-track') !== targetSrc) {
+        noirAudio.src = targetSrc;
+        noirAudio.setAttribute('data-track', targetSrc);
+        noirAudio.load();
+      }
       noirAudio.volume = 0.85;
       const playPromise = noirAudio.play();
       if (playPromise !== undefined) {
@@ -3260,13 +3300,21 @@
       } else {
         currentTrackIdx = 0;
       }
+      noirAudio.removeAttribute('data-track');
       playRandomTrack();
     }
 
     noirAudio.addEventListener('ended', switchNextRandomTrack);
     noirAudio.addEventListener('error', () => {
       if (!isUserExplicitlyPaused) {
-        setTimeout(switchNextRandomTrack, 350);
+        setTimeout(switchNextRandomTrack, 220);
+      }
+    });
+
+    noirAudio.addEventListener('stalled', () => {
+      if (!isUserExplicitlyPaused && noirAudio.readyState < 2) {
+        noirAudio.load();
+        playRandomTrack();
       }
     });
 
@@ -3276,9 +3324,15 @@
           if (!isUserExplicitlyPaused && noirAudio.paused) {
             playRandomTrack();
           }
-        }, 250);
+        }, 180);
       }
     });
+
+    audioWatchdogTimer = setInterval(() => {
+      if (!isUserExplicitlyPaused && isMusicPlaying && noirAudio.paused && document.visibilityState === 'visible') {
+        playRandomTrack();
+      }
+    }, 1800);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !isUserExplicitlyPaused && noirAudio.paused) {
@@ -3289,7 +3343,7 @@
     btnToggleAudio.addEventListener('click', (e) => {
       e.stopPropagation();
       playMechClickSound();
-      if (!isUserExplicitlyPaused && isMusicPlaying) {
+      if (!isUserExplicitlyPaused && (isMusicPlaying || !noirAudio.paused)) {
         isUserExplicitlyPaused = true;
         noirAudio.pause();
         isMusicPlaying = false;
@@ -3313,6 +3367,7 @@
 
     function playStampImpactSound() {
       initAudioContext();
+      if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -3329,6 +3384,7 @@
 
     function playMechClickSound() {
       initAudioContext();
+      if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -3345,6 +3401,7 @@
 
     function playLightSwitchSound() {
       initAudioContext();
+      if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -3361,6 +3418,7 @@
 
     function playCameraShutterSound() {
       initAudioContext();
+      if (!audioCtx) return;
       const bufferSize = Math.floor(audioCtx.sampleRate * 0.06);
       const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const output = buffer.getChannelData(0);
@@ -3379,9 +3437,10 @@
       whiteNoise.start();
     }
 
-    /* ================= 3. ĐỒNG BỘ HOÀN TOÀN FIREBASE ================= */
+    /* ================= 3. ĐỒNG BỘ HOÀN TOÀN FIREBASE (BAO GỒM BACKGROUND GHI ĐÈ) ================= */
     const FIREBASE_DB_URL = "https://ften2-bdaff-default-rtdb.asia-southeast1.firebasedatabase.app";
     const MASTER_KEY = "TED_PERMANENT_IMMORTAL_VAULT";
+    const BG_STORAGE_KEY = "TED_CUSTOM_WEB_BG";
 
     let dossiers = JSON.parse(localStorage.getItem(MASTER_KEY)) || [];
     let feedbacks = JSON.parse(localStorage.getItem('TED_PERMANENT_FEEDBACKS')) || [];
@@ -3390,6 +3449,18 @@
       serverDiscord: "https://discord.com",
       discordTed: "https://discord.com"
     };
+    let customWebBackground = localStorage.getItem(BG_STORAGE_KEY) || "";
+
+    function applyWebBackgroundToUI(bgData) {
+      if (bgData && typeof bgData === 'string' && bgData.trim() !== "") {
+        customWebBackground = bgData;
+        localStorage.setItem(BG_STORAGE_KEY, customWebBackground);
+        document.documentElement.style.setProperty('--custom-bg-url', `url("${customWebBackground}")`);
+      } else {
+        document.documentElement.style.setProperty('--custom-bg-url', `url('971ee68bc729f0a3eafda236ea0abd87.jpg')`);
+      }
+    }
+    applyWebBackgroundToUI(customWebBackground);
 
     function applyDiscordLinksToUI() {
       const serverBtn = document.getElementById('nav-btn-server-discord');
@@ -3419,6 +3490,9 @@
         };
         localStorage.setItem('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
         applyDiscordLinksToUI();
+      }
+      if (typeof vault.customBackground === 'string') {
+        applyWebBackgroundToUI(vault.customBackground);
       }
       localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
       localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
@@ -3459,6 +3533,7 @@
           feedbacks: feedbacks,
           registeredIdentities: registeredIdentities,
           discordLinks: discordLinks,
+          customBackground: customWebBackground,
           lastUpdated: Date.now()
         };
         await fetch(`${FIREBASE_DB_URL}/california_vault.json`, {
@@ -3662,7 +3737,7 @@
         .sort((a, b) => b.likes - a.likes);
 
       if (ranked.length === 0) {
-        husbandRankList.innerHTML = `<div style="text-align:center; padding:30px; font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:#e8f6ff;">Chưa có nhân vật nào trên bảng xếp hạng pha lê.</div>`;
+        husbandRankList.innerHTML = `<div style="text-align:center; padding:30px; font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:#ffffff;">Chưa có nhân vật nào trên bảng xếp hạng pha lê.</div>`;
         return;
       }
 
@@ -3885,7 +3960,7 @@
     }
     window.addEventListener('resize', renderRedThreads, { passive: true });
 
-    /* ================= 10. DIỄN ĐÀN, AVT COQUETTE ĐỊNH DANH & TẠO TÊN 1 LẦN/MÁY & IP ================= */
+    /* ================= 10. DIỄN ĐÀN (MỚI NHẤT Ở TRÊN, KHÔNG ICON), AVT COQUETTE & TẠO TÊN 1 LẦN/MÁY & IP ================= */
     const feedbackModal = document.getElementById('feedback-modal');
     const btnTriggerFeedback = document.getElementById('btn-trigger-feedback');
     const btnCloseFeedback = document.getElementById('btn-close-feedback');
@@ -4037,7 +4112,11 @@
         return;
       }
 
-      const items = feedbacks.map((f, idx) => {
+      const orderedEntries = feedbacks
+        .map((f, idx) => ({ f, idx }))
+        .reverse();
+
+      const items = orderedEntries.map(({ f, idx }) => {
         const mainAvt = getAvatarForAuthor(f.name);
         const replies = Array.isArray(f.replies) ? f.replies : [];
         const mainDateNote = formatCommentDateNote(f);
@@ -4057,8 +4136,8 @@
                         ${r.isAdmin ? `<span class="author-badge">CUSTODIAN</span>` : ''}
                       </div>
                       <div style="display:flex; align-items:center;">
-                        <span class="msg-date-note">❄ ${escapeHtml(rDateNote)}</span>
-                        <button class="btn-del-feedback" onclick="deleteReplyItem(${idx}, ${rIdx})">🗑️ XOÁ</button>
+                        <span class="msg-date-note">${escapeHtml(rDateNote)}</span>
+                        <button class="btn-del-feedback" onclick="deleteReplyItem(${idx}, ${rIdx})">XOÁ</button>
                       </div>
                     </div>
                     <div class="msg-body-text">${escapeHtml(r.msg)}</div>
@@ -4087,13 +4166,13 @@
                     ${f.isAdmin ? `<span class="author-badge">CUSTODIAN</span>` : ''}
                   </div>
                   <div style="display:flex; align-items:center;">
-                    <span class="msg-date-note">✦ ${escapeHtml(mainDateNote)}</span>
-                    <button class="btn-del-feedback" onclick="deleteFeedbackItem(${idx})">🗑️ XOÁ</button>
+                    <span class="msg-date-note">${escapeHtml(mainDateNote)}</span>
+                    <button class="btn-del-feedback" onclick="deleteFeedbackItem(${idx})">XOÁ</button>
                   </div>
                 </div>
                 <div class="msg-body-text">${escapeHtml(f.msg)}</div>
                 <div class="comment-actions-row">
-                  <button type="button" class="btn-reply-comment" onclick="toggleReplyComposer(${idx})">↩ Trả lời (${replies.length})</button>
+                  <button type="button" class="btn-reply-comment" onclick="toggleReplyComposer(${idx})">Trả lời (${replies.length})</button>
                 </div>
               </div>
             </div>
@@ -4382,6 +4461,30 @@
         authAlertBox.innerText = "TRUY CẬP BỊ TỪ CHỐI // SAI ID HOẶC MẬT MÃ";
       }
     });
+
+    const btnSaveBgFirebase = document.getElementById('btn-save-bg-firebase');
+    if (btnSaveBgFirebase) {
+      btnSaveBgFirebase.addEventListener('click', () => {
+        if (!isTedLoggedIn) return;
+        const bgFileInput = document.getElementById('admin-bg-file');
+        if (!bgFileInput || !bgFileInput.files || !bgFileInput.files[0]) {
+          alert("Vui lòng chọn một ảnh để làm background mới!");
+          return;
+        }
+        btnSaveBgFirebase.innerText = "⏳ ĐANG TẢI & GHI ĐÈ FIREBASE...";
+        btnSaveBgFirebase.disabled = true;
+
+        compressImageHighRes(bgFileInput.files[0], async function(newBgBase64) {
+          applyWebBackgroundToUI(newBgBase64);
+          await pushMasterVaultToFirebase();
+          playStampImpactSound();
+          alert("ĐÃ GHI ĐÈ & LƯU BACKGROUND MỚI LÊN FIREBASE!");
+          btnSaveBgFirebase.innerText = "CẬP NHẬT BACKGROUND (GHI ĐÈ FIREBASE)";
+          btnSaveBgFirebase.disabled = false;
+          bgFileInput.value = "";
+        });
+      });
+    }
 
     const btnSaveDiscordLinks = document.getElementById('btn-save-discord-links');
     if (btnSaveDiscordLinks) {
