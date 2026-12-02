@@ -58,7 +58,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Viền băng tuyết mơ mộng quanh khung nhìn */
     body::after {
       content: "";
       position: fixed;
@@ -68,7 +67,6 @@
       box-shadow: inset 0 0 65px rgba(205, 236, 255, 0.2), inset 0 0 24px rgba(255, 165, 198, 0.16);
     }
 
-    /* RÈM NHUNG PHỦ SƯƠNG TRÊN ĐẦU */
     .top-velvet-drapery {
       position: fixed;
       top: 0;
@@ -87,7 +85,7 @@
       position: fixed;
       top: -260px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       width: 120px;
       z-index: 38;
       pointer-events: none;
@@ -147,11 +145,11 @@
       animation: lampDropSway 1.1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
     @keyframes lampDropSway {
-      0% { top: -260px; transform: translateX(-50%) rotate(0deg); }
-      60% { top: -8px; transform: translateX(-50%) rotate(3deg); }
-      75% { top: -14px; transform: translateX(-50%) rotate(-1.5deg); }
-      90% { top: -11px; transform: translateX(-50%) rotate(0.8deg); }
-      100% { top: -12px; transform: translateX(-50%) rotate(0deg); }
+      0% { top: -260px; transform: translate3d(-50%, 0, 0) rotate(0deg); }
+      60% { top: -8px; transform: translate3d(-50%, 0, 0) rotate(3deg); }
+      75% { top: -14px; transform: translate3d(-50%, 0, 0) rotate(-1.5deg); }
+      90% { top: -11px; transform: translate3d(-50%, 0, 0) rotate(0.8deg); }
+      100% { top: -12px; transform: translate3d(-50%, 0, 0) rotate(0deg); }
     }
 
     body.room-light-on .ceiling-lamp-img {
@@ -194,7 +192,7 @@
     .uv-trace-2 { top: 35%; right: 4%; font-size: 0.72rem; color: #ff3c7e; letter-spacing: 2px; transform: rotate(14deg); }
     .uv-trace-3 { bottom: 28%; left: 8%; font-size: 0.7rem; color: #c468ff; letter-spacing: 2.5px; transform: rotate(-6deg); }
 
-    /* ================= 3. JUMPSCARE 18+ PHONG CÁCH BĂNG HUYẾT GOTHIC ================= */
+    /* ================= 3. JUMPSCARE 18+ CHÂN THỰC - TRỌN VẸN - KHÔNG GIỰT LAG ================= */
     #jumpscare-overlay {
       position: fixed;
       inset: 0;
@@ -205,64 +203,82 @@
       align-items: center;
       background: #020003;
       overflow: hidden;
-    }
-    #jumpscare-overlay::before {
-      content: "";
-      position: absolute;
-      inset: -15%;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255, 20, 60, 0.45) 0%, rgba(120, 0, 22, 0.35) 38%, rgba(0, 0, 0, 0.96) 76%),
-        repeating-linear-gradient(115deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 2px, transparent 2px, transparent 14px);
-      mix-blend-mode: screen;
-      animation: frostFlashPulse 0.55s steps(4, end) forwards;
-    }
-    .ghost-face-svg {
-      position: relative;
-      z-index: 2;
-      width: min(94vw, 520px);
-      height: auto;
-      filter: drop-shadow(0 0 45px #ff002e) drop-shadow(0 0 18px rgba(255, 225, 235, 0.75));
-      animation: violentWinterLunge 0.56s cubic-bezier(0.08, 0.92, 0.14, 1) forwards;
-      will-change: transform, opacity, filter;
-    }
-    @keyframes violentWinterLunge {
-      0%   { transform: scale(0.18) rotate(-14deg) translateY(30px); opacity: 0; }
-      18%  { transform: scale(1.22) rotate(7deg) translateY(-6px); opacity: 1; filter: invert(1) contrast(2) drop-shadow(0 0 70px #ff002e); }
-      38%  { transform: scale(1.08) rotate(-5deg) translateY(4px); opacity: 1; filter: contrast(1.6) drop-shadow(0 0 90px #ff002e); }
-      62%  { transform: scale(1.38) rotate(3deg) translateY(-8px); opacity: 1; filter: invert(0.95) saturate(2.5) drop-shadow(0 0 80px #fff); }
-      82%  { transform: scale(1.28) rotate(-2deg); opacity: 0.92; filter: drop-shadow(0 0 65px #ff002e); }
-      100% { transform: scale(1.65) rotate(0deg); opacity: 0; }
-    }
-    @keyframes frostFlashPulse {
-      0% { opacity: 1; }
-      30% { opacity: 0.2; }
-      55% { opacity: 1; }
-      80% { opacity: 0.35; }
-      100% { opacity: 0; }
-    }
-    .strobe-violent-active {
-      display: flex !important;
-      animation: violentHorrorStrobe 0.56s steps(4, start) forwards, screenShake 0.56s ease-in-out forwards;
-    }
-    @keyframes violentHorrorStrobe {
-      0%   { background: #ffeef4; }
-      18%  { background: #960016; }
-      35%  { background: #040106; }
-      52%  { background: #ff0d38; }
-      72%  { background: #eef6ff; }
-      88%  { background: #160006; }
-      100% { background: transparent; }
-    }
-    @keyframes screenShake {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      15% { transform: translate(-15px, 10px) rotate(-1.5deg) scale(1.03); }
-      30% { transform: translate(16px, -11px) rotate(1.5deg) scale(1.04); }
-      50% { transform: translate(-12px, -9px) rotate(-1deg) scale(1.02); }
-      70% { transform: translate(11px, 10px) rotate(1deg); }
-      88% { transform: translate(-5px, 4px); }
+      will-change: transform, opacity, background;
     }
 
-    /* SPOTLIGHT MƠ MỘNG TRONG VEO + CANVASES 60FPS */
+    #jumpscare-overlay .js-grain-layer {
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 22, 62, 0.42) 0%, rgba(110, 0, 20, 0.34) 40%, rgba(0, 0, 0, 0.97) 78%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px);
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+
+    .ghost-realistic-wrap {
+      position: relative;
+      z-index: 3;
+      width: min(96vw, 560px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      will-change: transform, opacity, filter;
+    }
+
+    .ghost-face-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter:
+        drop-shadow(0 0 38px rgba(255, 10, 48, 0.92))
+        drop-shadow(0 0 14px rgba(235, 246, 255, 0.65))
+        contrast(1.22);
+    }
+
+    .jumpscare-active {
+      display: flex !important;
+      animation: jsBackdropStrobe 1.15s linear forwards, jsCameraViolentShake 1.15s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+    }
+
+    .jumpscare-active .ghost-realistic-wrap {
+      animation: jsRealisticLungeFull 1.15s cubic-bezier(0.07, 0.92, 0.16, 1) forwards;
+    }
+
+    @keyframes jsRealisticLungeFull {
+      0%   { transform: scale(0.22) translate3d(0, 28px, 0) rotate(-9deg); opacity: 0; filter: brightness(0.4) contrast(1.4); }
+      14%  { transform: scale(1.18) translate3d(-6px, -6px, 0) rotate(4deg); opacity: 1; filter: brightness(1.35) contrast(1.55) drop-shadow(0 0 55px #ff0028); }
+      32%  { transform: scale(1.06) translate3d(6px, 4px, 0) rotate(-3deg); opacity: 1; filter: brightness(0.95) contrast(1.35) drop-shadow(0 0 42px #ff0028); }
+      54%  { transform: scale(1.32) translate3d(-4px, -8px, 0) rotate(2.5deg); opacity: 1; filter: brightness(1.45) contrast(1.65) drop-shadow(0 0 75px #ff1a45); }
+      78%  { transform: scale(1.24) translate3d(3px, 2px, 0) rotate(-1.5deg); opacity: 0.96; filter: brightness(1.1) contrast(1.3) drop-shadow(0 0 50px #ff0028); }
+      92%  { transform: scale(1.42) translate3d(0, -4px, 0) rotate(0deg); opacity: 0.65; filter: brightness(0.85) contrast(1.2); }
+      100% { transform: scale(1.55) translate3d(0, 0, 0) rotate(0deg); opacity: 0; filter: brightness(0.4); }
+    }
+
+    @keyframes jsBackdropStrobe {
+      0%   { background: #260108; }
+      12%  { background: #e8eef8; }
+      24%  { background: #140005; }
+      38%  { background: #6e0014; }
+      52%  { background: #040007; }
+      68%  { background: #8c041c; }
+      84%  { background: #120208; }
+      100% { background: rgba(2, 0, 3, 0); }
+    }
+
+    @keyframes jsCameraViolentShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      10% { transform: translate3d(-12px, 8px, 0); }
+      20% { transform: translate3d(13px, -9px, 0); }
+      30% { transform: translate3d(-11px, -7px, 0); }
+      40% { transform: translate3d(12px, 8px, 0); }
+      52% { transform: translate3d(-10px, 6px, 0); }
+      64% { transform: translate3d(9px, -7px, 0); }
+      76% { transform: translate3d(-6px, 4px, 0); }
+      88% { transform: translate3d(4px, -3px, 0); }
+    }
+
+    /* SPOTLIGHT & CANVASES 60FPS */
     .spotlight-layer {
       position: fixed;
       inset: 0;
@@ -273,26 +289,16 @@
       will-change: background, opacity;
     }
 
-    #fog-canvas {
+    #fog-canvas, #ember-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 28;
-      opacity: 0.48;
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0);
     }
-
-    #ember-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 31;
-      transform: translateZ(0);
-    }
+    #fog-canvas { z-index: 28; opacity: 0.48; }
+    #ember-canvas { z-index: 31; }
 
     /* ================= BẢNG CÔNG TẮC ĐIỀU KHIỂN ================= */
     .top-switchboard {
@@ -323,13 +329,14 @@
       color: #f4f0fc;
       box-shadow: 0 4px 16px rgba(0,0,0,0.55);
       border-radius: 999px;
-      transition: all 0.25s ease;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
     .tactical-btn:hover {
       border-color: #ffd6e6;
       color: #fff;
       box-shadow: 0 0 14px rgba(215, 238, 255, 0.4);
     }
+    .tactical-btn:active { transform: scale(0.96); }
     .tactical-btn.active {
       border-color: var(--crimson-bright) !important;
       background: rgba(155, 10, 38, 0.58) !important;
@@ -364,7 +371,7 @@
     }
 
     #gate-18.curtain-opening {
-      transform: translateY(-104%) scale(1.04);
+      transform: translate3d(0, -104%, 0) scale(1.04);
       opacity: 0;
       pointer-events: none;
     }
@@ -389,10 +396,10 @@
     }
 
     @keyframes gatePortraitBreathe {
-      0%   { transform: scale(1.01) translate3d(0px, 0px, 0); filter: contrast(1.04) brightness(0.98); }
-      35%  { transform: scale(1.045) translate3d(-0.9%, -0.6%, 0); filter: contrast(1.08) brightness(1.04); }
-      70%  { transform: scale(1.06) translate3d(0.8%, -1.1%, 0); filter: contrast(1.06) brightness(1.02); }
-      100% { transform: scale(1.03) translate3d(-0.4%, 0.5%, 0); filter: contrast(1.09) brightness(1.05); }
+      0%   { transform: scale3d(1.01, 1.01, 1) translate3d(0px, 0px, 0); filter: contrast(1.04) brightness(0.98); }
+      35%  { transform: scale3d(1.045, 1.045, 1) translate3d(-0.9%, -0.6%, 0); filter: contrast(1.08) brightness(1.04); }
+      70%  { transform: scale3d(1.06, 1.06, 1) translate3d(0.8%, -1.1%, 0); filter: contrast(1.06) brightness(1.02); }
+      100% { transform: scale3d(1.03, 1.03, 1) translate3d(-0.4%, 0.5%, 0); filter: contrast(1.09) brightness(1.05); }
     }
 
     .gate-wind-gust {
@@ -436,15 +443,14 @@
       height: 100%;
       pointer-events: none;
       z-index: 4;
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0);
     }
 
-    /* NÚT ĐỒNG Ý NHỎ VỊ TRÍ KHOANH VÀNG - XÓA BÓNG VÀNG LẠC QUẺ */
     .gate-agree-img-btn {
       position: absolute;
       top: 47%;
       left: 25%;
-      transform: translate(-50%, -50%);
+      transform: translate3d(-50%, -50%, 0);
       z-index: 8;
       background: none;
       border: none;
@@ -471,21 +477,21 @@
     }
 
     .gate-agree-img-btn:hover {
-      transform: translate(-50%, -50%) scale(1.07);
+      transform: translate3d(-50%, -50%, 0) scale(1.07);
     }
     .gate-agree-img-btn:hover img {
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 12px rgba(255, 110, 145, 0.45));
     }
     .gate-agree-img-btn:active {
-      transform: translate(-50%, -50%) scale(0.94);
+      transform: translate3d(-50%, -50%, 0) scale(0.94);
     }
 
     @keyframes agreeBtnFloatClean {
-      0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-2deg); }
-      50% { transform: translate(-50%, -50%) translateY(-5px) rotate(1.5deg); }
+      0%, 100% { transform: translate3d(-50%, -50%, 0) translateY(0px) rotate(-2deg); }
+      50% { transform: translate3d(-50%, -50%, 0) translateY(-5px) rotate(1.5deg); }
     }
 
-    /* ================= 2. BỨC THƯ MỜ ẢO TUYẾT NGUY HIỂM & CON DẤU COQUETTE ĐỘNG ================= */
+    /* ================= 2. BỨC THƯ MỜ ẢO & CON DẤU THẬT + TỆP ẢNH CON DẤU ================= */
     #letter-screen {
       position: fixed;
       inset: 0;
@@ -526,11 +532,12 @@
       border-radius: 14px;
       overflow: visible;
       animation: etherealLetterDrift 5.5s ease-in-out infinite alternate;
+      will-change: transform;
     }
 
     @keyframes etherealLetterDrift {
-      0% { transform: translateY(0px) rotate(-0.35deg); box-shadow: 0 26px 70px rgba(0,0,0,0.78), 0 0 34px rgba(255, 42, 85, 0.22); }
-      100% { transform: translateY(-5px) rotate(0.35deg); box-shadow: 0 32px 80px rgba(0,0,0,0.85), 0 0 48px rgba(255, 42, 85, 0.36); }
+      0% { transform: translate3d(0, 0, 0) rotate(-0.35deg); }
+      100% { transform: translate3d(0, -5px, 0) rotate(0.35deg); }
     }
 
     .forensic-dossier-letter::after {
@@ -607,91 +614,143 @@
       gap: 10px;
       border-top: 1px dashed rgba(128, 22, 46, 0.45);
       padding-top: 22px;
+      position: relative;
     }
 
-    .coquette-wax-seal {
-      width: 158px;
-      height: 158px;
+    .authentic-seal-stage {
+      width: 172px;
+      height: 172px;
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      animation: coquetteSealPulse 3.4s ease-in-out infinite;
-      transition: transform 0.25s ease, filter 0.25s ease;
+      animation: realSealIdleFloat 3.6s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.2, 0.85, 0.3, 1.2), filter 0.25s ease;
       will-change: transform, filter;
     }
 
-    .coquette-wax-seal:hover {
+    .authentic-seal-stage:hover {
       transform: scale(1.06) rotate(-2deg);
-      filter: drop-shadow(0 0 26px rgba(255, 24, 68, 0.65));
+      filter: drop-shadow(0 0 24px rgba(255, 26, 72, 0.65));
     }
 
-    .coquette-seal-svg {
+    .seal-ring-aura {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(176, 12, 44, 0.48);
+      box-shadow: inset 0 0 18px rgba(255, 65, 110, 0.28), 0 0 22px rgba(255, 42, 85, 0.22);
+      animation: sealHaloRotate 14s linear infinite;
+      pointer-events: none;
+    }
+
+    .seal-ring-aura::after {
+      content: "✦";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      color: #b80024;
+    }
+
+    @keyframes sealHaloRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .authentic-seal-img-box {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 38% 32%, rgba(255, 130, 165, 0.28), rgba(90, 0, 20, 0.38));
+      box-shadow:
+        0 10px 24px rgba(45, 0, 12, 0.68),
+        inset 0 2px 8px rgba(255, 255, 255, 0.45),
+        inset 0 -6px 14px rgba(32, 0, 8, 0.75);
+      border: 2px solid rgba(255, 210, 224, 0.65);
+    }
+
+    .authentic-seal-img-box img {
       width: 100%;
       height: 100%;
-      overflow: visible;
-      filter: drop-shadow(0 8px 18px rgba(55, 0, 14, 0.65)) drop-shadow(0 0 14px rgba(210, 14, 48, 0.42));
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) saturate(1.12) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+      transition: transform 0.3s ease;
     }
 
-    .coquette-bow-group {
-      transform-origin: 85px 24px;
-      animation: coquetteBowFlutter 2.8s ease-in-out infinite;
+    .authentic-seal-stage:hover .authentic-seal-img-box img {
+      transform: scale(1.05);
     }
 
-    .coquette-ribbon-left {
-      transform-origin: 72px 30px;
-      animation: ribbonSwayLeft 3.2s ease-in-out infinite;
+    .seal-shimmer-sweep {
+      position: absolute;
+      top: -40%;
+      left: -65%;
+      width: 45%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: rotate(24deg);
+      animation: sealLightSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
     }
 
-    .coquette-ribbon-right {
-      transform-origin: 98px 30px;
-      animation: ribbonSwayRight 3.2s ease-in-out infinite;
+    @keyframes sealLightSweep {
+      0%, 70% { left: -65%; opacity: 0; }
+      82% { opacity: 0.9; }
+      100% { left: 145%; opacity: 0; }
     }
 
-    .coquette-inner-emblem {
-      transform-origin: 85px 92px;
-      animation: emblemDangerBeat 2.2s ease-in-out infinite;
-    }
-
-    @keyframes coquetteSealPulse {
-      0%, 100% { transform: scale(1) rotate(-3deg); }
-      50% { transform: scale(1.03) rotate(1.5deg); }
-    }
-    @keyframes coquetteBowFlutter {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.05) rotate(-2.5deg); }
-    }
-    @keyframes ribbonSwayLeft {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-6deg); }
-    }
-    @keyframes ribbonSwayRight {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(6deg); }
-    }
-    @keyframes emblemDangerBeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+    @keyframes realSealIdleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      50% { transform: translate3d(0, -3px, 0) rotate(1.5deg); }
     }
 
     .seal-slamming {
-      animation: stampSlamImpact 0.42s cubic-bezier(0.1, 0.9, 0.2, 1) forwards !important;
+      animation: realStampSlamBounce 0.48s cubic-bezier(0.14, 0.92, 0.24, 1.15) forwards !important;
     }
-    @keyframes stampSlamImpact {
-      0% { transform: scale(2.6) rotate(-24deg); opacity: 0.35; filter: drop-shadow(0 0 40px #ff0028); }
-      60% { transform: scale(0.92) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 55px #ff0028); }
-      100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+    @keyframes realStampSlamBounce {
+      0%   { transform: scale3d(2.35, 2.35, 1) translate3d(0, -18px, 0) rotate(-22deg); opacity: 0.45; filter: drop-shadow(0 0 38px #ff0028); }
+      55%  { transform: scale3d(0.9, 0.9, 1) translate3d(0, 4px, 0) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 52px #ff0028); }
+      78%  { transform: scale3d(1.05, 1.05, 1) translate3d(0, -2px, 0) rotate(-4deg); opacity: 1; }
+      100% { transform: scale3d(1, 1, 1) translate3d(0, 0, 0) rotate(-3deg); opacity: 1; }
+    }
+
+    .seal-shockwave-ring {
+      position: absolute;
+      bottom: 34px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid rgba(225, 24, 64, 0.75);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .seal-shockwave-active {
+      animation: stampShockwaveOut 0.55s ease-out forwards;
+    }
+    @keyframes stampShockwaveOut {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
     }
 
     .letter-rumble {
-      animation: paperRumble 0.35s ease-out forwards;
+      animation: paperRumble 0.42s ease-out forwards;
     }
     @keyframes paperRumble {
-      0% { transform: translateY(0); }
-      30% { transform: translateY(8px) rotate(-1.5deg); }
-      60% { transform: translateY(-5px) rotate(1deg); }
-      100% { transform: translateY(0); }
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-4px, 7px, 0) rotate(-1.4deg); }
+      55% { transform: translate3d(4px, -4px, 0) rotate(1.1deg); }
+      80% { transform: translate3d(-2px, 2px, 0) rotate(-0.5deg); }
+      100% { transform: translate3d(0, 0, 0); }
     }
 
     /* ================= 3. BẢNG ÁN MẠNG WINTER GOTHIC MƠ MỘNG ================= */
@@ -713,7 +772,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .redesigned-header {
@@ -800,6 +859,7 @@
         0 8px 24px rgba(0, 0, 0, 0.52);
 
       transition: transform .32s cubic-bezier(0.2, 0.8, 0.2, 1), border-color .3s, box-shadow .3s;
+      will-change: transform;
     }
 
     .archive-card::before {
@@ -873,7 +933,7 @@
 
     .card-content h3 {
       margin: 0;
-      font-size: clamp(12px, 1.3vw, 16px);
+      font-size: clamp(11.5px, 1.25vw, 15.5px);
       font-weight: 700;
       letter-spacing: 0.6px;
       line-height: 1.3;
@@ -895,10 +955,10 @@
       transition: .3s ease;
       margin-top: 5px;
     }
-    .card-enter b { font-size: 11px; font-weight: 700; }
+    .card-enter b { font-size: 10.5px; font-weight: 700; }
 
     .archive-card:hover, .archive-card.active {
-      transform: translateY(-6px);
+      transform: translate3d(0, -6px, 0);
       border-color: #ffffff;
       box-shadow:
         0 0 20px rgba(215, 242, 255, 0.45),
@@ -909,7 +969,7 @@
       color: #fff;
       border-color: #ffffff;
     }
-    .archive-card:active { transform: scale(.97); }
+    .archive-card:active { transform: scale3d(0.97, 0.97, 1); }
 
     @media (max-width: 600px) {
       .archive-navigation { width: 100%; gap: 6px; margin: 8px auto 14px; }
@@ -917,7 +977,7 @@
       .archive-card::before { inset: 4px; border-radius: 42px 42px 7px 7px; }
       .card-decoration { height: 65px; }
       .custom-card-art-frame { width: 54px; height: 54px; }
-      .card-content h3 { font-size: 10px; }
+      .card-content h3 { font-size: 9.5px; }
       .card-subtitle { font-size: 6px; letter-spacing: 0.5px; }
       .card-enter { font-size: 6.5px; padding: 3px 2px; }
     }
@@ -944,7 +1004,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 6px 22px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.18);
-      transition: all 0.28s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .search-input-field::placeholder { color: #c4cde0; }
     .search-input-field:focus {
@@ -1000,23 +1060,30 @@
     }
     .page-indicator-text span { color: var(--crimson-bright); }
 
-    /* ================= TÂM ĐIỂM '?' TRANG TRÍ DÀY ĐẶC MƠ MỘNG & NGUY HIỂM ================= */
+    /* ================= TÂM ĐIỂM '?' TRONG SUỐT HƠN & CUTE HƠN ================= */
     .mystery-hub-modern {
       text-align: center;
-      margin: 10px auto 26px;
+      margin: 12px auto 28px;
       position: relative;
       z-index: 10;
-      width: min(96vw, 440px);
-      padding: 20px 18px 18px;
-      border-radius: 28px;
+      width: min(94vw, 390px);
+      padding: 18px 16px 16px;
+      border-radius: 34px;
       background:
-        radial-gradient(circle at 50% 42%, rgba(255, 85, 130, 0.22), rgba(200, 236, 255, 0.12) 55%, transparent 78%);
-      border: 1px solid rgba(255, 225, 238, 0.28);
+        radial-gradient(circle at 50% 45%, rgba(255, 195, 220, 0.14), rgba(205, 238, 255, 0.08) 60%, rgba(16, 12, 28, 0.18) 100%);
+      border: 1px solid rgba(255, 235, 244, 0.26);
       box-shadow:
-        0 0 38px rgba(255, 65, 115, 0.2),
-        inset 0 0 28px rgba(215, 242, 255, 0.14);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+        0 10px 30px rgba(0, 0, 0, 0.28),
+        inset 0 0 22px rgba(235, 248, 255, 0.12);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      animation: mysteryHubCuteFloat 4.2s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes mysteryHubCuteFloat {
+      0% { transform: translate3d(0, 0, 0) rotate(-0.6deg); }
+      100% { transform: translate3d(0, -6px, 0) rotate(0.6deg); }
     }
 
     .nexus-ornament-top {
@@ -1025,11 +1092,10 @@
       justify-content: center;
       gap: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       letter-spacing: 2px;
-      color: #ffe8f0;
-      margin-bottom: 6px;
-      text-shadow: 0 0 10px rgba(255, 120, 160, 0.7);
+      color: rgba(255, 242, 248, 0.88);
+      margin-bottom: 4px;
     }
 
     .nexus-stage {
@@ -1037,66 +1103,57 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 112px;
+      height: 104px;
       margin: 2px auto;
     }
 
     .nexus-halo-svg {
       position: absolute;
-      width: 150px;
-      height: 150px;
+      width: 132px;
+      height: 132px;
       pointer-events: none;
-      animation: haloSlowSpin 18s linear infinite;
+      opacity: 0.72;
+      animation: haloGentleSpin 22s linear infinite;
+      will-change: transform;
     }
-    @keyframes haloSlowSpin {
+    @keyframes haloGentleSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
-    }
-
-    .nexus-sparkle {
-      position: absolute;
-      font-size: 0.85rem;
-      pointer-events: none;
-      animation: sparkleTwinkle 2.4s ease-in-out infinite alternate;
-    }
-    .sp-1 { top: 8px; left: 26%; color: #fff; animation-delay: 0s; }
-    .sp-2 { top: 14px; right: 24%; color: #ffb8d2; animation-delay: 0.6s; }
-    .sp-3 { bottom: 10px; left: 22%; color: #c8ecff; animation-delay: 1.1s; }
-    .sp-4 { bottom: 12px; right: 22%; color: #ff6b8f; animation-delay: 1.6s; }
-    .sp-5 { top: 48%; left: 10%; font-size: 0.72rem; color: #ffe6f0; animation-delay: 0.3s; }
-    .sp-6 { top: 46%; right: 10%; font-size: 0.72rem; color: #d4f0ff; animation-delay: 1.4s; }
-
-    @keyframes sparkleTwinkle {
-      0% { transform: scale(0.75) rotate(-12deg); opacity: 0.45; }
-      100% { transform: scale(1.25) rotate(14deg); opacity: 1; text-shadow: 0 0 10px #fff; }
     }
 
     .question-core {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 4.4rem;
+      font-size: 4.1rem;
       line-height: 1;
       color: var(--crimson-bright);
-      text-shadow: 0 0 28px var(--crimson-glow), 0 0 16px rgba(225, 245, 255, 0.75);
+      text-shadow: 0 0 24px rgba(255, 42, 85, 0.55), 0 0 12px rgba(225, 245, 255, 0.5);
       position: relative;
       z-index: 3;
+      animation: questionCuteBounce 2.8s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes questionCuteBounce {
+      0%, 100% { transform: scale3d(1, 1, 1) rotate(-2deg); }
+      50% { transform: scale3d(1.06, 0.96, 1) rotate(2deg); }
     }
 
     .hub-pin-node {
       position: absolute;
-      top: 50%;
+      top: 52%;
       left: 50%;
-      transform: translate(-50%, -50%);
-      width: 13px;
-      height: 13px;
+      transform: translate3d(-50%, -50%, 0);
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 0 12px #fff, 0 0 24px var(--crimson-bright);
-      animation: hubBreathingGlow 2.5s ease-in-out infinite alternate !important;
+      box-shadow: 0 0 10px #fff, 0 0 20px var(--crimson-bright);
+      animation: hubBreathingGlow 2.6s ease-in-out infinite alternate;
     }
     @keyframes hubBreathingGlow {
-      0% { transform: translate(-50%, -50%) scale(1); }
-      100% { transform: translate(-50%, -50%) scale(1.2); box-shadow: 0 0 18px #fff, 0 0 36px var(--crimson-bright); }
+      0% { transform: translate3d(-50%, -50%, 0) scale(0.92); opacity: 0.85; }
+      100% { transform: translate3d(-50%, -50%, 0) scale(1.18); opacity: 1; }
     }
 
     .nexus-ribbon-tags {
@@ -1109,20 +1166,20 @@
     }
     .nexus-tag-chip {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255, 240, 246, 0.1);
-      border: 1px solid rgba(255, 215, 230, 0.34);
-      color: #ffe8f2;
+      background: rgba(255, 245, 250, 0.07);
+      border: 1px solid rgba(255, 225, 238, 0.24);
+      color: rgba(255, 238, 246, 0.9);
       letter-spacing: 0.8px;
     }
 
-    /* ================= BẢNG HỒ SƠ COMPACT MƠ MỘNG & NGUY HIỂM ================= */
+    /* ================= BẢNG HỒ SƠ TOÀN DIỆN + KHUNG MỚI + TAG DƯỚI MÃ ================= */
     .conspiracy-board-wall {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 15px;
+      gap: 16px;
       position: relative;
       z-index: 10;
       margin-bottom: 35px;
@@ -1131,73 +1188,82 @@
     @media (min-width: 768px) {
       .conspiracy-board-wall {
         grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
+        gap: 22px;
       }
     }
 
     .polaroid-evidence-card {
-      background: linear-gradient(165deg, rgba(24, 24, 42, 0.74), rgba(14, 10, 24, 0.82));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--card-border);
-      padding: 10px;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.68), inset 0 1px 0 rgba(240, 248, 255, 0.24);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(235, 246, 255, 0.14), transparent 58%),
+        linear-gradient(168deg, rgba(25, 22, 42, 0.78), rgba(13, 9, 22, 0.88));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 190, 212, 0.44);
+      padding: 12px 11px 11px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 245, 250, 0.28);
       position: relative;
       cursor: pointer;
-      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s, border-color 0.3s;
-      border-radius: 10px;
+      transition: transform 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.15), box-shadow 0.28s ease, border-color 0.28s ease;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
       contain: layout style paint;
+      will-change: transform;
+    }
+
+    .polaroid-evidence-card::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 11px;
+      border: 1px solid rgba(225, 242, 255, 0.16);
+      pointer-events: none;
     }
 
     .polaroid-evidence-card:hover {
-      transform: scale(1.03) translateY(-4px);
+      transform: translate3d(0, -5px, 0) scale(1.02);
       z-index: 40 !important;
       border-color: #ffffff !important;
       box-shadow: 0 18px 42px rgba(185, 10, 42, 0.52), 0 0 24px rgba(215, 242, 255, 0.42) !important;
     }
 
     .polaroid-evidence-card.wanted-evidence-card {
-      border: 1.5px solid rgba(255, 58, 96, 0.88) !important;
-      box-shadow: 0 0 18px rgba(205, 16, 52, 0.42), 0 14px 32px rgba(0,0,0,0.75);
-      animation: wantedNoticePulse 3.5s infinite ease-in-out;
-    }
-    @keyframes wantedNoticePulse {
-      0% { box-shadow: 0 0 12px rgba(200, 16, 52, 0.32), 0 14px 32px rgba(0,0,0,0.75); }
-      50% { box-shadow: 0 0 24px rgba(255, 42, 85, 0.62), inset 0 0 14px rgba(205, 16, 52, 0.2); }
-      100% { box-shadow: 0 0 12px rgba(200, 16, 52, 0.32), 0 14px 32px rgba(0,0,0,0.75); }
+      border: 1.5px solid rgba(255, 58, 96, 0.9) !important;
+      box-shadow: 0 0 20px rgba(205, 16, 52, 0.45), 0 14px 32px rgba(0,0,0,0.75);
     }
 
     .wanted-red-notice-badge {
       position: absolute;
-      top: 12px;
-      left: -5px;
-      background: #98001b;
+      top: 13px;
+      left: -4px;
+      background: linear-gradient(135deg, #7e0016, #c80028);
       color: #fff2f6;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       padding: 3px 8px;
-      transform: rotate(-9deg);
-      border: 1.5px double rgba(255, 185, 205, 0.85);
+      transform: rotate(-8deg);
+      border: 1px solid rgba(255, 195, 212, 0.8);
       box-shadow: 0 4px 12px rgba(0,0,0,0.85);
       z-index: 8;
       pointer-events: none;
       text-transform: uppercase;
-      text-shadow: 0 1px 3px #000;
+      border-radius: 3px;
     }
 
     .polaroid-evidence-card::after {
       content: "";
       position: absolute;
-      top: -8px;
-      right: 8px;
-      width: 36px;
-      height: 14px;
+      top: -7px;
+      right: 10px;
+      width: 34px;
+      height: 12px;
       background: var(--tape);
-      border-left: 1px dashed rgba(0,0,0,0.2);
-      border-right: 1px dashed rgba(0,0,0,0.2);
-      transform: rotate(14deg);
+      border-radius: 2px;
+      transform: rotate(12deg);
       pointer-events: none;
       z-index: 5;
     }
@@ -1206,7 +1272,7 @@
       position: absolute;
       top: -6px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       width: 12px;
       height: 12px;
       background: #ff1442;
@@ -1214,21 +1280,16 @@
       box-shadow: 0 3px 6px rgba(0,0,0,0.75), inset 0 1px 3px #fff;
       border: 1px solid #660010;
       z-index: 6;
-      animation: pinBreathingGlow 2.5s ease-in-out infinite alternate !important;
-    }
-    @keyframes pinBreathingGlow {
-      0% { filter: drop-shadow(0 0 2px #ff2a55); transform: translateX(-50%) scale(1); }
-      100% { filter: drop-shadow(0 0 8px #ff2a55) brightness(1.3); transform: translateX(-50%) scale(1.1); }
     }
 
     .polaroid-photo-frame {
       width: 100%;
-      height: 148px;
+      height: 154px;
       background: #08050e;
       overflow: hidden;
-      margin-bottom: 8px;
-      border: 1px solid rgba(235, 246, 255, 0.24);
-      border-radius: 6px;
+      margin-bottom: 9px;
+      border: 1px solid rgba(235, 246, 255, 0.28);
+      border-radius: 9px;
       position: relative;
     }
 
@@ -1237,7 +1298,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: grayscale(35%) contrast(1.14);
+      filter: grayscale(28%) contrast(1.14);
       transition: filter 0.35s ease, transform 0.4s ease;
     }
     .polaroid-evidence-card:hover .polaroid-photo-frame img {
@@ -1258,10 +1319,10 @@
     .polaroid-title {
       font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       line-height: 1.25;
       color: #ffffff;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1270,11 +1331,49 @@
     .polaroid-meta {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
-      color: #ff7b9b;
+      color: #ff85a2;
       letter-spacing: 0.5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+
+    /* Dòng tag đặt riêng ngay bên dưới mã hồ sơ */
+    .polaroid-tags-strip {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(225, 240, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-height: 22px;
+      align-items: center;
+    }
+
+    .char-tag-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 232, 242, 0.08);
+      border: 1px solid rgba(235, 246, 255, 0.24);
+      color: #e8eefc;
+      letter-spacing: 0.3px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .polaroid-snippet-box {
+      margin-top: 6px;
+      font-size: 0.68rem;
+      line-height: 1.4;
+      color: #cfc6de;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .stamp-like-btn {
@@ -1285,8 +1384,9 @@
       color: #b4b2cc;
       font-size: 0.65rem;
       font-family: 'JetBrains Mono', monospace;
-      transition: all 0.2s;
+      transition: transform 0.18s ease, color 0.2s ease;
     }
+    .stamp-like-btn:active { transform: scale(0.88); }
     .stamp-like-btn.liked { color: var(--crimson-bright); font-weight: 700; }
     .stamp-like-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
     .stamp-like-btn.liked svg { fill: var(--crimson-bright); stroke: var(--crimson-bright); filter: drop-shadow(0 0 4px var(--crimson)); }
@@ -1294,9 +1394,9 @@
     .card-links {
       display: flex;
       gap: 5px;
-      margin-top: 8px;
-      border-top: 1px solid rgba(235,244,255,0.14);
+      margin-top: auto;
       padding-top: 8px;
+      border-top: 1px solid rgba(235,244,255,0.14);
     }
     .link-tag {
       flex: 1;
@@ -1309,7 +1409,7 @@
       font-weight: 700;
       padding: 5px 0;
       text-decoration: none;
-      border-radius: 5px;
+      border-radius: 6px;
       transition: 0.2s;
       cursor: pointer;
     }
@@ -1355,11 +1455,153 @@
       color: #fff;
       cursor: pointer;
       text-align: center;
-      border-radius: 3px;
+      border-radius: 4px;
     }
     .btn-card-order { background: #21160b; border-color: #543b18; color: #e9b968; }
     .btn-card-order:hover { background: #d6b274; color: #000; }
     .btn-card-del { background: #8c0018; border-color: #5a000f; }
+
+    /* ================= BẢNG HUSBAND(RANK) MỀM MẠI & BẮT MẮT ================= */
+    #husband-rank-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 4, 15, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 335;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .husband-rank-panel {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 24px 20px;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 195, 222, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 95%, rgba(196, 232, 255, 0.14), transparent 55%),
+        linear-gradient(165deg, rgba(32, 20, 46, 0.92), rgba(14, 10, 26, 0.96));
+      border: 1px solid rgba(255, 224, 238, 0.45);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), inset 0 0 32px rgba(255, 140, 180, 0.16);
+      color: #fff5f9;
+    }
+
+    .rank-header-box {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(255, 215, 232, 0.32);
+    }
+
+    .rank-header-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      background: linear-gradient(180deg, #ffffff, #ffd0e4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .rank-list-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .rank-char-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 242, 248, 0.06);
+      border: 1px solid rgba(235, 246, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .rank-char-row:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: rgba(255, 180, 210, 0.72);
+      background: rgba(255, 210, 230, 0.12);
+    }
+
+    .rank-char-row.top-1 {
+      border-color: rgba(255, 215, 130, 0.75);
+      background: linear-gradient(90deg, rgba(255, 195, 95, 0.14), rgba(255, 90, 140, 0.12));
+    }
+
+    .rank-position-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 224, 238, 0.35);
+      color: #ffe8f2;
+    }
+
+    .rank-char-thumb {
+      width: 54px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 220, 235, 0.55);
+      flex-shrink: 0;
+      background: #090610;
+    }
+
+    .rank-char-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rank-char-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-char-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #d8cce6;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-hearts-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 42, 85, 0.22);
+      border: 1px solid rgba(255, 140, 170, 0.55);
+      color: #ffd6e6;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.74rem;
+      flex-shrink: 0;
+    }
 
     /* ================= 4. DIỄN ĐÀN PHẢN HỒI & REPLY KIỂU FACEBOOK ================= */
     .discord-feedback-zone {
@@ -1623,12 +1865,12 @@
       box-shadow: 0 0 55px rgba(0, 0, 0, 0.88), inset 0 0 38px rgba(255, 110, 155, 0.16);
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 12px;
-      animation: inspectCardOpen 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.24) forwards;
+      border-radius: 14px;
+      animation: inspectCardOpen 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.24) forwards;
     }
     @keyframes inspectCardOpen {
-      0% { opacity: 0; transform: scale(0.92) translateY(15px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: scale3d(0.92, 0.92, 1) translate3d(0, 15px, 0); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
     }
 
     .inspect-classified-stamp {
@@ -1666,7 +1908,7 @@
       color: #1a1618;
       box-shadow: 3px 5px 15px rgba(0,0,0,0.55);
       transform: rotate(-0.8deg);
-      border-radius: 6px;
+      border-radius: 8px;
     }
     .ted-memo-note-box::before {
       content: "";
@@ -1699,7 +1941,7 @@
       height: 235px;
       background: #06040b;
       border: 1px solid rgba(235, 246, 255, 0.28);
-      border-radius: 6px;
+      border-radius: 8px;
       margin: 10px 0 14px;
       overflow: hidden;
       position: relative;
@@ -1750,7 +1992,7 @@
       font-weight: 700;
       letter-spacing: 1px;
       cursor: pointer;
-      border-radius: 6px;
+      border-radius: 8px;
     }
     .btn-act-plot { background: rgba(236, 203, 141, 0.16); border: 1px solid #eccb8d; color: #fff0d0; transition: 0.2s; }
     .btn-act-plot:hover { background: #eccb8d; color: #000; }
@@ -1944,14 +2186,20 @@
 
     #ted-active-desk {
       display: none;
-      background: rgba(24, 20, 38, 0.82);
+      background: rgba(24, 20, 38, 0.84);
       border: 1px solid rgba(235, 246, 255, 0.45);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 22px 18px;
       margin-bottom: 25px;
       position: relative;
       z-index: 15;
       backdrop-filter: blur(12px);
+    }
+
+    .admin-links-manager-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(255, 195, 215, 0.35);
     }
 
     #edit-dossier-modal {
@@ -1986,24 +2234,61 @@
   <div class="uv-glow-trace uv-trace-2">LIES. LIES. LIES. // CHẠY TRỐN VÔ ÍCH</div>
   <div class="uv-glow-trace uv-trace-3">EVIDENCE #042719 // KHÔNG MỘT AI SỐNG SÓT</div>
 
-  <!-- JUMPSCARE 18+ ĐÔNG TUYẾT BĂNG HUYẾT -->
+  <!-- JUMPSCARE 18+ CHÂN THỰC - TRỌN VẸN -->
   <div id="jumpscare-overlay">
-    <svg class="ghost-face-svg" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M130 12 C52 12 18 76 16 166 C14 236 44 282 70 294 C54 252 54 216 62 190 C78 242 104 276 130 282 C156 276 182 242 198 190 C206 216 206 252 190 294 C216 282 246 236 244 166 C242 76 208 12 130 12 Z" fill="#130106" stroke="#ff0a34" stroke-width="3"/>
-      <path d="M130 34 C78 34 52 84 54 148 C56 206 88 262 130 268 C172 262 204 206 206 148 C208 84 182 34 130 34 Z" fill="#e8dfe6" stroke="#520010" stroke-width="4"/>
-      <path d="M130 38 L122 72 L136 94 L126 116 M74 114 L96 132 L88 156 M186 112 L166 134 L175 160" stroke="#9e001c" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M68 124 C78 104 106 104 114 126 C104 146 78 148 68 124 Z" fill="#050002" stroke="#b80020" stroke-width="3"/>
-      <path d="M192 124 C182 104 154 104 146 126 C156 146 182 148 192 124 Z" fill="#050002" stroke="#b80020" stroke-width="3"/>
-      <circle cx="92" cy="126" r="11" fill="#ff0028"/>
-      <circle cx="92" cy="126" r="4" fill="#ffffff"/>
-      <circle cx="168" cy="126" r="11" fill="#ff0028"/>
-      <circle cx="168" cy="126" r="4" fill="#ffffff"/>
-      <path d="M84 140 C82 168 78 188 83 212 M98 142 C100 162 96 178 99 194 M176 140 C178 168 182 188 177 214 M162 142 C160 164 164 180 161 196" stroke="#c80022" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M84 188 C102 174 158 174 176 188 C184 228 162 256 130 256 C98 256 76 228 84 188 Z" fill="#090003" stroke="#ff0a34" stroke-width="3.5"/>
-      <path d="M94 188 L100 206 L108 186 L116 204 L124 185 L130 205 L136 185 L144 204 L152 186 L160 206 L166 188" fill="#f7e8ee"/>
-      <path d="M98 242 L106 226 L114 246 L124 228 L130 248 L136 228 L146 246 L154 226 L162 242" fill="#f7e8ee"/>
-      <path d="M58 68 C78 96 70 132 52 162 M202 68 C182 96 190 132 208 162 M116 32 C110 64 102 82 92 98 M146 32 C154 62 162 84 172 100" stroke="#36000c" stroke-width="7" stroke-linecap="round"/>
-    </svg>
+    <div class="js-grain-layer"></div>
+    <div class="ghost-realistic-wrap">
+      <svg class="ghost-face-svg" viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="jsSkinGrad" cx="50%" cy="38%" r="62%">
+            <stop offset="0%" stop-color="#f2ecee"/>
+            <stop offset="55%" stop-color="#b8a8b2"/>
+            <stop offset="88%" stop-color="#47333d"/>
+            <stop offset="100%" stop-color="#140409"/>
+          </radialGradient>
+          <radialGradient id="jsSocketGrad" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#000000"/>
+            <stop offset="72%" stop-color="#2b000a"/>
+            <stop offset="100%" stop-color="#8c001a"/>
+          </radialGradient>
+          <linearGradient id="jsBloodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff1a45"/>
+            <stop offset="65%" stop-color="#9e001c"/>
+            <stop offset="100%" stop-color="#360008"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Tóc xõa đen tuyết lạnh -->
+        <path d="M140 8 C46 8 10 82 8 186 C6 254 34 298 62 314 C44 266 46 218 58 182 C74 252 104 292 140 298 C176 292 206 252 222 182 C234 218 236 266 218 314 C246 298 274 254 272 186 C270 82 234 8 140 8 Z" fill="#090206"/>
+        <path d="M46 72 C24 128 24 198 42 262 M234 72 C256 128 256 198 238 262 M92 24 C72 78 68 128 54 176 M188 24 C208 78 212 128 226 176" stroke="#1f050d" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Gương mặt lạnh lẽo chi tiết -->
+        <path d="M140 34 C82 34 52 86 54 152 C56 214 90 274 140 282 C190 274 224 214 226 152 C228 86 198 34 140 34 Z" fill="url(#jsSkinGrad)" stroke="#42000e" stroke-width="3"/>
+
+        <!-- Gân máu & vết nứt băng -->
+        <path d="M140 42 L130 78 L146 102 L134 126 M72 112 L98 134 L86 164 M208 112 L182 134 L194 164" stroke="#8a0019" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+
+        <!-- Hốc mắt sâu -->
+        <path d="M66 126 C78 100 112 100 122 128 C110 154 78 156 66 126 Z" fill="url(#jsSocketGrad)" stroke="#7a0016" stroke-width="2.5"/>
+        <path d="M214 126 C202 100 168 100 158 128 C170 154 202 156 214 126 Z" fill="url(#jsSocketGrad)" stroke="#7a0016" stroke-width="2.5"/>
+
+        <!-- Đồng tử sắc lạnh -->
+        <circle cx="94" cy="128" r="12" fill="#ff0028"/>
+        <circle cx="94" cy="128" r="4" fill="#050002"/>
+        <circle cx="91" cy="124" r="2.2" fill="#ffffff"/>
+        <circle cx="186" cy="128" r="12" fill="#ff0028"/>
+        <circle cx="186" cy="128" r="4" fill="#050002"/>
+        <circle cx="183" cy="124" r="2.2" fill="#ffffff"/>
+
+        <!-- Dòng máu chảy dọc -->
+        <path d="M84 146 C81 178 76 202 82 232 M100 148 C102 174 97 196 101 218 M196 146 C199 178 204 202 198 234 M180 148 C178 174 183 196 179 220" stroke="url(#jsBloodGrad)" stroke-width="4.2" stroke-linecap="round"/>
+
+        <!-- Miệng mở rộng rùng rợn -->
+        <path d="M86 196 C106 178 174 178 194 196 C204 240 176 270 140 270 C104 270 76 240 86 196 Z" fill="#070002" stroke="#ff0a34" stroke-width="3"/>
+        <path d="M96 196 L103 216 L111 194 L119 214 L128 192 L135 215 L140 192 L145 215 L152 192 L161 214 L169 194 L177 216 L184 196" fill="#ede2e8"/>
+        <path d="M102 254 L110 236 L119 258 L129 238 L140 260 L151 238 L161 258 L170 236 L178 254" fill="#ede2e8"/>
+      </svg>
+    </div>
   </div>
 
   <!-- NHẠC NỀN NOIR TỰ ĐỘNG PHÁT RANDOM NỐI TIẾP -->
@@ -2033,7 +2318,7 @@
     </div>
   </div>
 
-  <!-- 1. RÈM CẢNH BÁO 18+ FULL MÀN HÌNH CÓ BÃO TUYẾT THỐC & NÚT ĐỒNG Ý SẠCH BÓNG VÀNG -->
+  <!-- 1. RÈM CẢNH BÁO 18+ FULL MÀN HÌNH CÓ BÃO TUYẾT THỐC & NÚT ĐỒNG Ý -->
   <section id="gate-18">
     <div class="gate-curtain-stage">
       <img src="file_000000000fa0821183912277a9d4f3b9.png" alt="Cảnh báo 18+" class="gate-curtain-img">
@@ -2048,7 +2333,7 @@
     </button>
   </section>
 
-  <!-- 2. BỨC THƯ MỜ ẢO TUYẾT NGUY HIỂM & CON DẤU SÁP COQUETTE CÓ HIỆU ỨNG ĐỘNG -->
+  <!-- 2. BỨC THƯ MỜ ẢO & CON DẤU ĐÓNG THẬT + TỆP ẢNH CON DẤU -->
   <section id="letter-screen">
     <div class="forensic-dossier-letter" id="letter-paper-elm">
       <div class="dossier-barcode">
@@ -2068,65 +2353,15 @@
       </div>
 
       <div class="seal-permit-zone">
-        <div class="coquette-wax-seal" id="art-seal" title="Chạm dấu sáp để mở hồ sơ">
-          <svg class="coquette-seal-svg" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="waxBloodGrad" cx="42%" cy="38%" r="62%">
-                <stop offset="0%" stop-color="#ff2b56"/>
-                <stop offset="52%" stop-color="#b80022"/>
-                <stop offset="100%" stop-color="#560010"/>
-              </radialGradient>
-              <linearGradient id="ribbonSilkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffe6ee"/>
-                <stop offset="55%" stop-color="#ff8da8"/>
-                <stop offset="100%" stop-color="#b80028"/>
-              </linearGradient>
-              <path id="sealTopArc" d="M 34 86 A 51 51 0 1 1 136 86"/>
-              <path id="sealBottomArc" d="M 134 102 A 50 50 0 0 1 36 102"/>
-            </defs>
-
-            <g class="coquette-ribbon-left">
-              <path d="M 73 28 C 56 44, 42 62, 34 78 L 43 81 C 50 66, 62 50, 77 35 Z" fill="url(#ribbonSilkGrad)" stroke="#590012" stroke-width="1.2"/>
-              <path d="M 34 78 L 31 86 L 39 83 Z" fill="#8f001c"/>
-            </g>
-            <g class="coquette-ribbon-right">
-              <path d="M 97 28 C 114 44, 128 62, 136 78 L 127 81 C 120 66, 108 50, 93 35 Z" fill="url(#ribbonSilkGrad)" stroke="#590012" stroke-width="1.2"/>
-              <path d="M 136 78 L 139 86 L 131 83 Z" fill="#8f001c"/>
-            </g>
-
-            <path d="M85 33 C99 32, 111 37, 121 43 C131 49, 138 59, 142 71 C146 82, 145 96, 141 108 C137 121, 131 132, 120 139 C109 146, 96 149, 83 148 C70 147, 56 143, 46 135 C36 126, 30 113, 28 99 C26 85, 29 70, 36 58 C43 46, 56 38, 70 35 C75 34, 80 33, 85 33 Z"
-                  fill="url(#waxBloodGrad)" stroke="#ff8da8" stroke-width="1.3"/>
-            <circle cx="136" cy="116" r="5.2" fill="#8f001c"/>
-            <circle cx="128" cy="134" r="4" fill="#780016"/>
-            <circle cx="42" cy="127" r="4.5" fill="#8f001c"/>
-
-            <circle cx="85" cy="91" r="55" fill="none" stroke="rgba(255, 215, 226, 0.55)" stroke-width="1.3" stroke-dasharray="3.5, 2.5"/>
-            <circle cx="85" cy="91" r="42" fill="none" stroke="rgba(255, 195, 212, 0.4)" stroke-width="1"/>
-
-            <text fill="#ffe6ee" font-family="'JetBrains Mono', monospace" font-size="6.4" font-weight="700" letter-spacing="2.2">
-              <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">COQUETTE // DANGER</textPath>
-            </text>
-            <text fill="#ffd1de" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="700" letter-spacing="2">
-              <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">CA-098 • CLASSIFIED</textPath>
-            </text>
-
-            <g class="coquette-inner-emblem">
-              <path d="M85 108 C85 108 64 94 64 81 C64 74 70 69 76 69 C80 69 83 71 85 74 C87 71 90 69 94 69 C100 69 106 74 106 81 C106 94 85 108 85 108 Z"
-                    fill="#3a000b" stroke="#ff9ab3" stroke-width="1.6"/>
-              <path d="M85 77 L85 101 M75 88 L95 88" stroke="#ffeef3" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="85" cy="88" r="3" fill="#ff244c"/>
-            </g>
-
-            <g class="coquette-bow-group">
-              <path d="M81 24 C67 11, 47 13, 46 25 C45 36, 65 37, 81 27 Z"
-                    fill="url(#ribbonSilkGrad)" stroke="#590012" stroke-width="1.3"/>
-              <path d="M89 24 C103 11, 123 13, 124 25 C125 36, 105 37, 89 27 Z"
-                    fill="url(#ribbonSilkGrad)" stroke="#590012" stroke-width="1.3"/>
-              <rect x="80" y="19" width="10" height="11" rx="3" fill="#ff3b64" stroke="#ffe6ee" stroke-width="1.1"/>
-            </g>
-          </svg>
+        <div class="seal-shockwave-ring" id="seal-shockwave"></div>
+        <div class="authentic-seal-stage" id="art-seal" title="Chạm con dấu để đóng & mở hồ sơ">
+          <div class="seal-ring-aura"></div>
+          <div class="authentic-seal-img-box">
+            <img src="3db528aa495fc9bb744225717959df4397e2032afbaf3a16464bc99387664be6 (1).png" alt="Con dấu đóng">
+            <div class="seal-shimmer-sweep"></div>
+          </div>
         </div>
-        <div style="font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:#4b1626; font-weight:700; margin-top:2px;">[ CHẠM DẤU SÁP ĐỂ MỞ HỒ SƠ ]</div>
+        <div style="font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:#4b1626; font-weight:700; margin-top:2px;">[ CHẠM CON DẤU ĐỂ ĐÓNG &amp; MỞ HỒ SƠ ]</div>
       </div>
     </div>
   </section>
@@ -2140,55 +2375,55 @@
       <h2 class="brand-headline">ĐẠI TỘI VÙNG CALIFORNIA</h2>
       <div class="brand-sub">CUSTODIAN OF RECORDS: TED // DIVISION 04</div>
 
-      <!-- 3 NÚT ĐIỀU HƯỚNG VÒM TUYẾT -->
+      <!-- 3 NÚT ĐIỀU HƯỚNG: SEVER DISCORD / DISCORD TED / HUSBAND(RANK) -->
       <nav class="archive-navigation">
-        <div class="archive-card active" data-filter="all">
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="archive-card" id="nav-btn-server-discord">
           <span class="card-index">SEC.01</span>
           <div class="card-decoration">
             <div class="custom-card-art-frame">
-              <img src="file_00000000945882119969a7fad4be7c5f(1).png" alt="Tất Cả Hồ Sơ">
+              <img src="file_00000000945882119969a7fad4be7c5f(1).png" alt="Sever Discord">
             </div>
           </div>
           <div class="card-content">
-            <span class="card-subtitle">CLASSIFIED ARCHIVES</span>
-            <h3>TẤT CẢ HỒ SƠ</h3>
-            <div class="card-enter"><b>XEM</b> <span>✦</span></div>
+            <span class="card-subtitle">COMMUNITY HUB</span>
+            <h3>SEVER DISCORD</h3>
+            <div class="card-enter"><b>THAM GIA</b> <span>↗</span></div>
           </div>
-        </div>
+        </a>
 
-        <div class="archive-card" data-filter="Active">
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="archive-card" id="nav-btn-discord-ted">
           <span class="card-index">SEC.02</span>
           <div class="card-decoration">
             <div class="custom-card-art-frame">
-              <img src="file_00000000945882119969a7fad4be7c5f(2).png" alt="Lệnh Truy Nã">
+              <img src="file_00000000945882119969a7fad4be7c5f(2).png" alt="Discord Ted">
             </div>
           </div>
           <div class="card-content">
-            <span class="card-subtitle">RED NOTICE</span>
-            <h3>LỆNH TRUY NÃ</h3>
-            <div class="card-enter"><b>TRUY VẾT</b> <span>✦</span></div>
-          </div>
-        </div>
-
-        <a href="https://www.facebook.com/share/14vr42JqQwu/" target="_blank" class="archive-card">
-          <span class="card-index">SEC.03</span>
-          <div class="card-decoration">
-            <div class="custom-card-art-frame">
-              <img src="file_000000002cdc81f8b44a8728c0a9f22e.png" alt="Trạm Của Ted">
-            </div>
-          </div>
-          <div class="card-content">
-            <span class="card-subtitle">DISPATCH HQ</span>
-            <h3>TRẠM CỦA TED</h3>
+            <span class="card-subtitle">DIRECT DISPATCH</span>
+            <h3>DISCORD TED</h3>
             <div class="card-enter"><b>KẾT NỐI</b> <span>↗</span></div>
           </div>
         </a>
+
+        <div class="archive-card" id="nav-btn-husband-rank">
+          <span class="card-index">SEC.03</span>
+          <div class="card-decoration">
+            <div class="custom-card-art-frame">
+              <img src="file_000000002cdc81f8b44a8728c0a9f22e.png" alt="Husband Rank">
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-subtitle">HEART LEADERBOARD</span>
+            <h3>HUSBAND(RANK)</h3>
+            <div class="card-enter"><b>BẢNG XẾP HẠNG</b> <span>✦</span></div>
+          </div>
+        </div>
       </nav>
 
       <!-- KÍNH LÚP TÌM KIẾM ĐIỀU TRA -->
       <div class="dossier-search-wrapper">
         <span class="search-lens-icon">🔍</span>
-        <input type="text" id="case-search-input" class="search-input-field" placeholder="NHẬP MÃ SỐ HOẶC TÊN HỒ SƠ ĐỂ ĐIỀU TRA...">
+        <input type="text" id="case-search-input" class="search-input-field" placeholder="NHẬP MÃ SỐ, TÊN HOẶC TAG HỒ SƠ ĐỂ ĐIỀU TRA...">
       </div>
 
       <!-- THANH PHÂN TRANG -->
@@ -2199,7 +2434,7 @@
       </div>
     </div>
 
-    <!-- KHU VỰC ĐĂNG HỒ SƠ TED -->
+    <!-- KHU VỰC ĐĂNG HỒ SƠ & QUẢN LÝ LINK DISCORD CỦA TED -->
     <section id="ted-active-desk">
       <h4 style="font-family:'Playfair Display', serif; color:var(--crimson-bright); font-size:1.25rem; margin-bottom:12px;">// ĐÍNH HỒ SƠ MỚI [QUYỀN CHỦ: TED]</h4>
       <form id="create-dossier-form">
@@ -2249,9 +2484,25 @@
 
         <button type="submit" class="btn-terminal-submit" id="btn-upload-submit">+ GHIM HỒ SƠ LÊN BẢNG (LƯU FIREBASE VĨNH VIỄN)</button>
       </form>
+
+      <!-- KHU RIÊNG CHO ADMIN TED TẢI LÊN / CẬP NHẬT LINK SEVER DISCORD & DISCORD TED -->
+      <div class="admin-links-manager-box">
+        <h5 style="font-family:'Playfair Display', serif; color:#ffd6e6; font-size:1.05rem; margin-bottom:10px;">// KHU QUẢN LÝ LINK SEVER DISCORD &amp; DISCORD TED</h5>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-wrap">
+            <label>Link SEVER DISCORD:</label>
+            <input type="url" id="admin-server-discord-url" placeholder="https://discord.gg/...">
+          </div>
+          <div class="field-wrap">
+            <label>Link DISCORD TED:</label>
+            <input type="url" id="admin-discord-ted-url" placeholder="https://discord.com/users/...">
+          </div>
+        </div>
+        <button type="button" class="btn-terminal-submit" id="btn-save-discord-links" style="padding:10px; font-size:0.76rem;">CẬP NHẬT LINK DISCORD (ĐỒNG BỘ FIREBASE)</button>
+      </div>
     </section>
 
-    <!-- TÂM ĐIỂM '?' TRANG TRÍ DÀY ĐẶC MƠ MỘNG & NGUY HIỂM -->
+    <!-- TÂM ĐIỂM '?' TRONG SUỐT HƠN & EDIT ĐỘNG CUTE HƠN -->
     <div class="mystery-hub-modern">
       <div class="nexus-ornament-top">
         <span>❄</span>
@@ -2261,24 +2512,9 @@
 
       <div class="nexus-stage">
         <svg class="nexus-halo-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="80" cy="80" r="68" stroke="rgba(255, 196, 218, 0.45)" stroke-width="1.2" stroke-dasharray="4 6"/>
-          <circle cx="80" cy="80" r="56" stroke="rgba(205, 238, 255, 0.42)" stroke-width="1" stroke-dasharray="2 5"/>
-          <path d="M80 6 L84 16 L80 22 L76 16 Z" fill="#ffd6e6"/>
-          <path d="M80 154 L84 144 L80 138 L76 144 Z" fill="#c8ecff"/>
-          <path d="M6 80 L16 76 L22 80 L16 84 Z" fill="#c8ecff"/>
-          <path d="M154 80 L144 76 L138 80 L144 84 Z" fill="#ffd6e6"/>
-          <circle cx="28" cy="28" r="3" fill="#ff587a"/>
-          <circle cx="132" cy="28" r="3" fill="#ffffff"/>
-          <circle cx="28" cy="132" r="3" fill="#ffffff"/>
-          <circle cx="132" cy="132" r="3" fill="#ff587a"/>
+          <circle cx="80" cy="80" r="66" stroke="rgba(255, 205, 225, 0.42)" stroke-width="1.2" stroke-dasharray="4 6"/>
+          <circle cx="80" cy="80" r="52" stroke="rgba(210, 240, 255, 0.38)" stroke-width="1" stroke-dasharray="2 5"/>
         </svg>
-
-        <span class="nexus-sparkle sp-1">✦</span>
-        <span class="nexus-sparkle sp-2">❄</span>
-        <span class="nexus-sparkle sp-3">✧</span>
-        <span class="nexus-sparkle sp-4">❄</span>
-        <span class="nexus-sparkle sp-5">❀</span>
-        <span class="nexus-sparkle sp-6">✦</span>
 
         <div class="question-core">
           ?
@@ -2286,16 +2522,16 @@
         </div>
       </div>
 
-      <div style="font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:#f0e8fa; letter-spacing:2px; margin-top:2px;">SITE 17-A // NEXUS</div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:rgba(245, 238, 255, 0.9); letter-spacing:2px; margin-top:2px;">SITE 17-A // NEXUS</div>
 
       <div class="nexus-ribbon-tags">
-        <span class="nexus-tag-chip">🎀 COQUETTE NOIR</span>
-        <span class="nexus-tag-chip">❄ SNOW SPIRIT</span>
-        <span class="nexus-tag-chip">🩸 RED THREAD</span>
+        <span class="nexus-tag-chip">COQUETTE NOIR</span>
+        <span class="nexus-tag-chip">SNOW SPIRIT</span>
+        <span class="nexus-tag-chip">RED THREAD</span>
       </div>
     </div>
 
-    <!-- BẢNG HỒ SƠ COMPACT -->
+    <!-- BẢNG HỒ SƠ TOÀN DIỆN -->
     <div class="conspiracy-board-wall" id="cases-wall"></div>
 
     <!-- DIỄN ĐÀN PHẢN HỒI & REPLY KIỂU FACEBOOK -->
@@ -2315,6 +2551,19 @@
       <div class="discord-messages-list" id="feedback-chat-list"></div>
     </section>
   </main>
+
+  <!-- MODAL HUSBAND(RANK) - BẢNG XẾP HẠNG NHÂN VẬT YÊU THÍCH THEO SỐ TIM -->
+  <div id="husband-rank-modal">
+    <div class="husband-rank-panel">
+      <button style="position:absolute; top:14px; right:18px; background:none; border:none; color:#ffd6e6; font-size:1.65rem; cursor:pointer;" id="btn-close-husband-rank">&times;</button>
+      <div class="rank-header-box">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:0.66rem; letter-spacing:2px; color:#ffb8d4; margin-bottom:4px;">✦ FROST &amp; VELVET ARCHIVE // MOST LOVED ✦</div>
+        <h3>HUSBAND(RANK)</h3>
+        <p style="font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:#d8cce6;">Bảng xếp hạng nhân vật được yêu thích nhất dựa trên số lượng tim</p>
+      </div>
+      <div class="rank-list-grid" id="husband-rank-list"></div>
+    </div>
+  </div>
 
   <!-- BẢN GIẤY ĐIỀU TRA / PLOT VĂN ÁN CUỘN DỌC -->
   <div id="plot-dossier-modal">
@@ -2454,7 +2703,7 @@
   </div>
 
   <script>
-    /* ================= 1. HỆ THỐNG TUYẾT, TINH LINH TUYẾT & SƯƠNG ĐÔNG TỐI ƯU 60FPS ================= */
+    /* ================= 1. HỆ THỐNG GIÓ XOÁY TUYẾT, TINH LINH TUYẾT & SƯƠNG ĐÔNG 60FPS ================= */
     const IS_MOBILE = window.innerWidth < 768;
 
     function createSoftGlowSprite(size, innerColor, midColor) {
@@ -2522,29 +2771,30 @@
     }
     resizeGateBlizzard();
 
-    const GATE_FLAKE_COUNT = IS_MOBILE ? 72 : 120;
+    const GATE_FLAKE_COUNT = IS_MOBILE ? 76 : 128;
     for (let i = 0; i < GATE_FLAKE_COUNT; i++) {
       const depth = Math.random();
       gateFlakes.push({
         x: Math.random() * gateBlizzardCanvas.width,
         y: Math.random() * gateBlizzardCanvas.height,
         size: 3 + depth * 11,
-        vx: 1.4 + depth * 3.8,
-        vy: 0.9 + depth * 2.6,
+        vx: 1.6 + depth * 4.2,
+        vy: 0.8 + depth * 2.5,
         sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.02 + Math.random() * 0.035,
-        alpha: 0.3 + depth * 0.65,
+        swaySpeed: 0.025 + Math.random() * 0.04,
+        vortexAngle: Math.random() * Math.PI * 2,
+        alpha: 0.32 + depth * 0.65,
         isCrimson: Math.random() < 0.16
       });
     }
 
-    const GATE_STREAK_COUNT = IS_MOBILE ? 18 : 30;
+    const GATE_STREAK_COUNT = IS_MOBILE ? 20 : 34;
     for (let i = 0; i < GATE_STREAK_COUNT; i++) {
       gateStreaks.push({
         x: Math.random() * gateBlizzardCanvas.width,
         y: Math.random() * gateBlizzardCanvas.height,
-        len: 28 + Math.random() * 65,
-        speed: 7 + Math.random() * 9,
+        len: 30 + Math.random() * 72,
+        speed: 7.5 + Math.random() * 9.5,
         alpha: 0.08 + Math.random() * 0.18
       });
     }
@@ -2555,15 +2805,17 @@
       const h = gateBlizzardCanvas.height;
       gateCtx.clearRect(0, 0, w, h);
 
-      windPhase += 0.014;
-      const gustBoost = 1 + Math.sin(windPhase) * 0.55 + Math.sin(windPhase * 2.3) * 0.25;
+      windPhase += 0.016;
+      const gustBoost = 1 + Math.sin(windPhase) * 0.6 + Math.cos(windPhase * 2.1) * 0.25;
+      const vortexX = w * 0.62;
+      const vortexY = h * 0.44;
 
       gateCtx.lineWidth = 1.25;
       gateCtx.lineCap = 'round';
       for (let i = 0; i < gateStreaks.length; i++) {
         const s = gateStreaks[i];
         s.x += s.speed * gustBoost;
-        s.y += s.speed * 0.34;
+        s.y += s.speed * 0.32 + Math.sin(windPhase + i) * 0.8;
         if (s.x > w + s.len || s.y > h + s.len) {
           s.x = -s.len - Math.random() * w * 0.35;
           s.y = Math.random() * h * 0.9;
@@ -2578,14 +2830,21 @@
       for (let i = 0; i < gateFlakes.length; i++) {
         const f = gateFlakes[i];
         f.sway += f.swaySpeed;
-        f.x += f.vx * gustBoost + Math.cos(f.sway) * 0.7;
-        f.y += f.vy + Math.sin(f.sway) * 0.35;
+        const dx = f.x - vortexX;
+        const dy = f.y - vortexY;
+        const dist = Math.hypot(dx, dy);
+        const swirlForce = dist < 240 ? (1 - dist / 240) * 1.45 : 0.25;
+
+        f.x += f.vx * gustBoost + Math.cos(f.sway) * 0.85 - (dy / (dist || 1)) * swirlForce;
+        f.y += f.vy + Math.sin(f.sway) * 0.55 + (dx / (dist || 1)) * swirlForce * 0.65;
 
         if (f.x > w + f.size) f.x = -f.size;
+        if (f.x < -f.size * 2) f.x = w + f.size;
         if (f.y > h + f.size) {
           f.y = -f.size;
           f.x = Math.random() * w;
         }
+        if (f.y < -f.size * 2) f.y = h + f.size;
 
         gateCtx.globalAlpha = f.alpha;
         const sprite = f.isCrimson ? CRIMSON_SPRITE : SNOW_SPRITE;
@@ -2613,7 +2872,7 @@
       emberCanvas.height = window.innerHeight;
       if (gateBlizzardRunning) resizeGateBlizzard();
     }
-    window.addEventListener('resize', resizeAmbientCanvases);
+    window.addEventListener('resize', resizeAmbientCanvases, { passive: true });
     resizeAmbientCanvases();
 
     const FOG_COUNT = IS_MOBILE ? 12 : 18;
@@ -2622,13 +2881,13 @@
         x: Math.random() * fogCanvas.width,
         y: Math.random() * fogCanvas.height,
         r: 130 + Math.random() * 140,
-        dx: 0.22 + Math.random() * 0.35,
-        dy: (Math.random() - 0.5) * 0.18,
+        dx: 0.26 + Math.random() * 0.38,
+        dy: (Math.random() - 0.5) * 0.22,
         alpha: 0.35 + Math.random() * 0.45
       });
     }
 
-    const AMBIENT_COUNT = IS_MOBILE ? 60 : 92;
+    const AMBIENT_COUNT = IS_MOBILE ? 64 : 98;
     for (let i = 0; i < AMBIENT_COUNT; i++) {
       const isEmber = i < (IS_MOBILE ? 10 : 14);
       const depth = Math.random();
@@ -2636,10 +2895,10 @@
         x: Math.random() * emberCanvas.width,
         y: Math.random() * emberCanvas.height,
         size: isEmber ? (4 + depth * 5.5) : (4 + depth * 9),
-        vx: isEmber ? (Math.random() - 0.5) * 0.45 : (0.45 + depth * 1.35),
+        vx: isEmber ? (Math.random() - 0.5) * 0.5 : (0.55 + depth * 1.55),
         vy: isEmber ? -(0.45 + depth * 0.75) : (0.55 + depth * 1.45),
         sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.015 + Math.random() * 0.025,
+        swaySpeed: 0.018 + Math.random() * 0.028,
         alpha: 0.32 + depth * 0.6,
         isEmber
       });
@@ -2651,10 +2910,10 @@
         x: Math.random() * emberCanvas.width,
         y: Math.random() * emberCanvas.height,
         size: 16 + Math.random() * 14,
-        vx: (Math.random() - 0.5) * 0.65,
+        vx: (Math.random() - 0.5) * 0.75,
         vy: -0.25 - Math.random() * 0.45,
         phase: Math.random() * Math.PI * 2,
-        phaseSpeed: 0.025 + Math.random() * 0.025
+        phaseSpeed: 0.026 + Math.random() * 0.026
       });
     }
 
@@ -2662,10 +2921,15 @@
       const fw = fogCanvas.width;
       const fh = fogCanvas.height;
       fogCtx.clearRect(0, 0, fw, fh);
+      ambientWind += 0.011;
+      const breeze = 1 + Math.sin(ambientWind) * 0.55;
+      const swirlCenterX = fw * 0.5;
+      const swirlCenterY = fh * 0.48;
+
       for (let i = 0; i < fogs.length; i++) {
         const p = fogs[i];
-        p.x += p.dx;
-        p.y += p.dy;
+        p.x += p.dx * breeze;
+        p.y += p.dy + Math.sin(ambientWind + i) * 0.14;
         if (p.x > fw + p.r) p.x = -p.r;
         if (p.y < -p.r) p.y = fh + p.r;
         if (p.y > fh + p.r) p.y = -p.r;
@@ -2677,23 +2941,26 @@
       const ew = emberCanvas.width;
       const eh = emberCanvas.height;
       emberCtx.clearRect(0, 0, ew, eh);
-      ambientWind += 0.008;
-      const breeze = 1 + Math.sin(ambientWind) * 0.45;
 
       for (let i = 0; i < ambientParticles.length; i++) {
         const p = ambientParticles[i];
         p.sway += p.swaySpeed;
         if (p.isEmber) {
-          p.x += p.vx + Math.sin(p.sway) * 0.35;
+          p.x += p.vx + Math.sin(p.sway) * 0.4;
           p.y += p.vy;
           if (p.y < -p.size) {
             p.y = eh + p.size;
             p.x = Math.random() * ew;
           }
         } else {
-          p.x += p.vx * breeze + Math.cos(p.sway) * 0.55;
-          p.y += p.vy;
+          const dx = p.x - swirlCenterX;
+          const dy = p.y - swirlCenterY;
+          const dist = Math.hypot(dx, dy);
+          const vortexPull = dist < 260 ? (1 - dist / 260) * 0.95 : 0.18;
+          p.x += p.vx * breeze + Math.cos(p.sway) * 0.65 - (dy / (dist || 1)) * vortexPull;
+          p.y += p.vy + Math.sin(p.sway) * 0.45 + (dx / (dist || 1)) * vortexPull * 0.55;
           if (p.x > ew + p.size) p.x = -p.size;
+          if (p.x < -p.size * 2) p.x = ew + p.size;
           if (p.y > eh + p.size) {
             p.y = -p.size;
             p.x = Math.random() * ew;
@@ -2707,8 +2974,8 @@
       for (let i = 0; i < snowSpirits.length; i++) {
         const sp = snowSpirits[i];
         sp.phase += sp.phaseSpeed;
-        sp.x += sp.vx + Math.sin(sp.phase) * 0.45;
-        sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.25;
+        sp.x += sp.vx + Math.sin(sp.phase) * 0.55;
+        sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.3;
         if (sp.y < -sp.size) {
           sp.y = eh + sp.size;
           sp.x = Math.random() * ew;
@@ -2727,16 +2994,31 @@
     drawAmbientWinter();
 
     const spotlight = document.getElementById('spotlight');
-    function updateSpotlight(x, y) {
-      spotlight.style.setProperty('--spot-x', `${x}px`);
-      spotlight.style.setProperty('--spot-y', `${y}px`);
+    let spotRafPending = false;
+    let latestSpotX = window.innerWidth * 0.5;
+    let latestSpotY = window.innerHeight * 0.4;
+
+    function flushSpotlight() {
+      spotlight.style.setProperty('--spot-x', `${latestSpotX}px`);
+      spotlight.style.setProperty('--spot-y', `${latestSpotY}px`);
+      spotRafPending = false;
     }
-    window.addEventListener('mousemove', (e) => updateSpotlight(e.clientX, e.clientY), { passive: true });
+
+    function scheduleSpotlight(x, y) {
+      latestSpotX = x;
+      latestSpotY = y;
+      if (!spotRafPending) {
+        spotRafPending = true;
+        requestAnimationFrame(flushSpotlight);
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => scheduleSpotlight(e.clientX, e.clientY), { passive: true });
     window.addEventListener('touchmove', (e) => {
-      if (e.touches[0]) updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches[0]) scheduleSpotlight(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
-    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP LUÔN CHẠY ================= */
+    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP & ÂM JUMPSCARE CHÓI DỮ DỘI ================= */
     let audioCtx = null;
     function initAudioContext() {
       if (!audioCtx) {
@@ -2758,7 +3040,7 @@
 
     let currentTrackIdx = Math.floor(Math.random() * TRACK_PLAYLIST.length);
     const noirAudio = document.getElementById('noir-ambient-audio');
-    noirAudio.loop = false; // Luôn chuyển bài ngẫu nhiên nối tiếp khi hết bài
+    noirAudio.loop = false;
     let isMusicPlaying = false;
     let isUserExplicitlyPaused = false;
     const btnToggleAudio = document.getElementById('btn-toggle-audio');
@@ -2801,7 +3083,6 @@
       }
     });
 
-    // Giữ nhịp phát liên tục nếu bị gián đoạn hệ thống khi người dùng chưa ấn tắt
     noirAudio.addEventListener('pause', () => {
       if (!isUserExplicitlyPaused && document.visibilityState === 'visible') {
         setTimeout(() => {
@@ -2822,7 +3103,6 @@
       e.stopPropagation();
       playMechClickSound();
       if (!isUserExplicitlyPaused && isMusicPlaying) {
-        // Chỉ tắt khi người dùng chủ động ấn tắt
         isUserExplicitlyPaused = true;
         noirAudio.pause();
         isMusicPlaying = false;
@@ -2841,9 +3121,10 @@
       }
     }
     ['pointerdown', 'touchstart', 'click'].forEach(evt => {
-      document.addEventListener(evt, handleGlobalTapAutoplay);
+      document.addEventListener(evt, handleGlobalTapAutoplay, { passive: true });
     });
 
+    // Âm thanh jumpscare dữ dội, chói rít + rung trầm mạnh
     function playViolentJumpscareSound() {
       initAudioContext();
       const now = audioCtx.currentTime;
@@ -2851,88 +3132,107 @@
       const subOsc = audioCtx.createOscillator();
       const subGain = audioCtx.createGain();
       subOsc.type = 'sine';
-      subOsc.frequency.setValueAtTime(175, now);
-      subOsc.frequency.exponentialRampToValueAtTime(18, now + 0.55);
-      subGain.gain.setValueAtTime(1, now);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+      subOsc.frequency.setValueAtTime(195, now);
+      subOsc.frequency.exponentialRampToValueAtTime(22, now + 0.95);
+      subGain.gain.setValueAtTime(1.0, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
       subOsc.connect(subGain);
       subGain.connect(audioCtx.destination);
       subOsc.start(now);
-      subOsc.stop(now + 0.6);
+      subOsc.stop(now + 1.05);
 
-      const screechOsc = audioCtx.createOscillator();
-      const screechGain = audioCtx.createGain();
-      screechOsc.type = 'sawtooth';
-      screechOsc.frequency.setValueAtTime(1650, now);
-      screechOsc.frequency.exponentialRampToValueAtTime(90, now + 0.52);
-      screechGain.gain.setValueAtTime(0.85, now);
-      screechGain.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
-      screechOsc.connect(screechGain);
-      screechGain.connect(audioCtx.destination);
-      screechOsc.start(now);
-      screechOsc.stop(now + 0.56);
+      const screechHigh1 = audioCtx.createOscillator();
+      const screechGain1 = audioCtx.createGain();
+      screechHigh1.type = 'sawtooth';
+      screechHigh1.frequency.setValueAtTime(2850, now);
+      screechHigh1.frequency.linearRampToValueAtTime(3420, now + 0.25);
+      screechHigh1.frequency.exponentialRampToValueAtTime(320, now + 1.05);
+      screechGain1.gain.setValueAtTime(0.78, now);
+      screechGain1.gain.exponentialRampToValueAtTime(0.001, now + 1.08);
+      screechHigh1.connect(screechGain1);
+      screechGain1.connect(audioCtx.destination);
+      screechHigh1.start(now);
+      screechHigh1.stop(now + 1.08);
 
-      const noiseLen = Math.floor(audioCtx.sampleRate * 0.4);
+      const shriekSquare = audioCtx.createOscillator();
+      const shriekSquareGain = audioCtx.createGain();
+      shriekSquare.type = 'square';
+      shriekSquare.frequency.setValueAtTime(2180, now);
+      shriekSquare.frequency.exponentialRampToValueAtTime(140, now + 0.95);
+      shriekSquareGain.gain.setValueAtTime(0.45, now);
+      shriekSquareGain.gain.exponentialRampToValueAtTime(0.001, now + 0.98);
+      shriekSquare.connect(shriekSquareGain);
+      shriekSquareGain.connect(audioCtx.destination);
+      shriekSquare.start(now);
+      shriekSquare.stop(now + 0.98);
+
+      const noiseLen = Math.floor(audioCtx.sampleRate * 0.95);
       const noiseBuf = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
       const data = noiseBuf.getChannelData(0);
-      for (let i = 0; i < noiseLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / noiseLen);
+      for (let i = 0; i < noiseLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / noiseLen, 0.7);
+      }
       const noiseSrc = audioCtx.createBufferSource();
       noiseSrc.buffer = noiseBuf;
-      const hp = audioCtx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 1400;
+      const bandpass = audioCtx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(2600, now);
+      bandpass.Q.value = 2.4;
       const nGain = audioCtx.createGain();
-      nGain.gain.setValueAtTime(0.55, now);
-      nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
-      noiseSrc.connect(hp);
-      hp.connect(nGain);
+      nGain.gain.setValueAtTime(0.85, now);
+      nGain.gain.exponentialRampToValueAtTime(0.008, now + 0.95);
+      noiseSrc.connect(bandpass);
+      bandpass.connect(nGain);
       nGain.connect(audioCtx.destination);
       noiseSrc.start(now);
     }
 
     function playStampImpactSound() {
       initAudioContext();
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(140, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(18, audioCtx.currentTime + 0.48);
-      gain.gain.setValueAtTime(1, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.52);
+      osc.frequency.setValueAtTime(155, now);
+      osc.frequency.exponentialRampToValueAtTime(20, now + 0.45);
+      gain.gain.setValueAtTime(1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.52);
+      osc.start(now);
+      osc.stop(now + 0.5);
     }
 
     function playMechClickSound() {
       initAudioContext();
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(450, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+      osc.frequency.setValueAtTime(450, now);
+      osc.frequency.exponentialRampToValueAtTime(120, now + 0.08);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
     }
 
     function playLightSwitchSound() {
       initAudioContext();
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(1200, now);
+      osc.frequency.exponentialRampToValueAtTime(150, now + 0.09);
+      gain.gain.setValueAtTime(0.4, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.1);
     }
 
     function playCameraShutterSound() {
@@ -2962,6 +3262,23 @@
     let dossiers = JSON.parse(localStorage.getItem(MASTER_KEY)) || [];
     let feedbacks = JSON.parse(localStorage.getItem('TED_PERMANENT_FEEDBACKS')) || [];
     let registeredIdentities = JSON.parse(localStorage.getItem('TED_REGISTERED_IDENTITIES')) || {};
+    let discordLinks = JSON.parse(localStorage.getItem('TED_DISCORD_LINKS')) || {
+      serverDiscord: "https://discord.com",
+      discordTed: "https://discord.com"
+    };
+
+    function applyDiscordLinksToUI() {
+      const serverBtn = document.getElementById('nav-btn-server-discord');
+      const tedBtn = document.getElementById('nav-btn-discord-ted');
+      if (serverBtn && discordLinks.serverDiscord) serverBtn.href = discordLinks.serverDiscord;
+      if (tedBtn && discordLinks.discordTed) tedBtn.href = discordLinks.discordTed;
+
+      const adminServerInput = document.getElementById('admin-server-discord-url');
+      const adminTedInput = document.getElementById('admin-discord-ted-url');
+      if (adminServerInput) adminServerInput.value = discordLinks.serverDiscord || "";
+      if (adminTedInput) adminTedInput.value = discordLinks.discordTed || "";
+    }
+    applyDiscordLinksToUI();
 
     function applyVaultData(vault) {
       if (!vault || typeof vault !== 'object') return;
@@ -2970,6 +3287,14 @@
       if (vault.registeredIdentities && typeof vault.registeredIdentities === 'object') {
         registeredIdentities = { ...registeredIdentities, ...vault.registeredIdentities };
         localStorage.setItem('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
+      }
+      if (vault.discordLinks && typeof vault.discordLinks === 'object') {
+        discordLinks = {
+          serverDiscord: vault.discordLinks.serverDiscord || discordLinks.serverDiscord,
+          discordTed: vault.discordLinks.discordTed || discordLinks.discordTed
+        };
+        localStorage.setItem('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
+        applyDiscordLinksToUI();
       }
       localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
       localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
@@ -3008,6 +3333,7 @@
           cases: dossiers,
           feedbacks: feedbacks,
           registeredIdentities: registeredIdentities,
+          discordLinks: discordLinks,
           lastUpdated: Date.now()
         };
         await fetch(`${FIREBASE_DB_URL}/california_vault.json`, {
@@ -3018,11 +3344,12 @@
       } catch (err) {}
     }
 
-    /* ================= 4. MỞ RÈM CẢNH BÁO + JUMPSCARE BĂNG HUYẾT ================= */
+    /* ================= 4. MỞ RÈM CẢNH BÁO + JUMPSCARE TRỌN VẸN + CON DẤU THẬT ================= */
     const gate18 = document.getElementById('gate-18');
     const btnPassGate = document.getElementById('btn-pass-gate');
     const letterScreen = document.getElementById('letter-screen');
     const artSeal = document.getElementById('art-seal');
+    const sealShockwave = document.getElementById('seal-shockwave');
     const letterPaperElm = document.getElementById('letter-paper-elm');
     const boardMain = document.getElementById('board-main');
     const jumpscareOverlay = document.getElementById('jumpscare-overlay');
@@ -3035,41 +3362,60 @@
 
       initAudioContext();
       playViolentJumpscareSound();
-      jumpscareOverlay.classList.add('strobe-violent-active');
+      jumpscareOverlay.classList.remove('jumpscare-active');
+      void jumpscareOverlay.offsetWidth;
+      jumpscareOverlay.classList.add('jumpscare-active');
 
-      letterScreen.style.display = 'flex';
       syncFromFirebase();
 
+      // Hiển thị thư sau khi pha hù cao trào đầu tiên chạy trọn vẹn
       setTimeout(() => {
+        letterScreen.style.display = 'flex';
         gate18.classList.add('curtain-opening');
         playRandomTrack();
-      }, 360);
+      }, 650);
 
       setTimeout(() => {
-        jumpscareOverlay.classList.remove('strobe-violent-active');
-      }, 580);
+        jumpscareOverlay.classList.remove('jumpscare-active');
+      }, 1180);
 
       setTimeout(() => {
         gateBlizzardRunning = false;
         gate18.style.display = 'none';
-      }, 1300);
+      }, 1650);
     });
 
+    let sealStampLocked = false;
     artSeal.addEventListener('click', () => {
+      if (sealStampLocked) return;
+      sealStampLocked = true;
+
       playStampImpactSound();
+      artSeal.classList.remove('seal-slamming');
+      void artSeal.offsetWidth;
       artSeal.classList.add('seal-slamming');
+
+      if (sealShockwave) {
+        sealShockwave.classList.remove('seal-shockwave-active');
+        void sealShockwave.offsetWidth;
+        sealShockwave.classList.add('seal-shockwave-active');
+      }
+
+      letterPaperElm.classList.remove('letter-rumble');
+      void letterPaperElm.offsetWidth;
       letterPaperElm.classList.add('letter-rumble');
 
       setTimeout(() => {
         if (!isUserExplicitlyPaused && noirAudio.paused) playRandomTrack();
-        letterScreen.style.transform = "translateY(-100%)";
+        letterScreen.style.transform = "translate3d(0, -100%, 0)";
         setTimeout(() => {
           letterScreen.style.display = "none";
           boardMain.style.display = "block";
           renderCurrentView();
-          setTimeout(renderRedThreads, 260);
+          setTimeout(renderRedThreads, 240);
+          sealStampLocked = false;
         }, 420);
-      }, 480);
+      }, 520);
     });
 
     /* ================= 5. QUẢN LÝ PHÂN TRANG (8 CHAR / TRANG) ================= */
@@ -3118,7 +3464,7 @@
       }
     });
 
-    /* ================= 6. VẼ BẢNG HỒ SƠ ================= */
+    /* ================= 6. VẼ BẢNG HỒ SƠ TOÀN DIỆN + TAG DƯỚI MÃ ================= */
     const casesWall = document.getElementById('cases-wall');
 
     function renderCasesWall(itemsToRender, globalOffset) {
@@ -3138,28 +3484,39 @@
         const isWanted = (item.isWanted === true) || (item.tags && item.tags.some(t => t.toLowerCase() === 'active' || t.toLowerCase().includes('truy nã')));
         card.className = "polaroid-evidence-card" + (isWanted ? " wanted-evidence-card" : "");
 
+        const tagList = Array.isArray(item.tags) && item.tags.length > 0 ? item.tags : ["Classified"];
+        const tagsHtml = tagList
+          .slice(0, 4)
+          .map(tag => `<span class="char-tag-pill">#${escapeHtml(String(tag).trim())}</span>`)
+          .join('');
+
+        const snippetText = item.desc || item.plot || "Hồ sơ đang được lưu trữ trong kho lạnh California.";
+
         card.innerHTML = `
           ${isWanted ? `<div class="wanted-red-notice-badge">RED NOTICE</div>` : ''}
           <div class="red-pushpin pin-node"></div>
           <div class="polaroid-photo-frame">
-            <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async">
+            <img src="${item.img}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async">
             <svg class="crosshair-corner-badge" viewBox="0 0 40 40">
               <circle cx="20" cy="20" r="16" stroke="var(--crimson-bright)" stroke-width="1.5" fill="none"/>
               <path d="M20 4 L20 36 M4 20 L36 20" stroke="var(--crimson-bright)" stroke-width="1.2"/>
             </svg>
           </div>
-          <div class="polaroid-title">${item.name}</div>
+          <div class="polaroid-title">${escapeHtml(item.name)}</div>
           <div class="polaroid-meta">
-            <span>MÃ: ${item.code}</span>
+            <span>MÃ: ${escapeHtml(item.code)}</span>
             <div class="stamp-like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLikeChar(${actualIdx}, event)">
               <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
               <span>${item.likes || 0}</span>
             </div>
           </div>
 
+          <div class="polaroid-tags-strip">${tagsHtml}</div>
+          <div class="polaroid-snippet-box">${escapeHtml(snippetText)}</div>
+
           <div class="card-links">
             <button type="button" class="link-tag plot-btn" onclick="openPlotDossier(${actualIdx}, event)">[ PLOT ]</button>
-            <a href="${item.ggai || '#'}" target="_blank" class="link-tag ggai" onclick="event.stopPropagation()">[ GGAI ]</a>
+            <a href="${item.ggai || '#'}" target="_blank" rel="noopener noreferrer" class="link-tag ggai" onclick="event.stopPropagation()">[ GGAI ]</a>
           </div>
 
           <div class="ted-card-controls">
@@ -3174,6 +3531,67 @@
         casesWall.appendChild(card);
       });
       renderRedThreads();
+    }
+
+    /* ================= HUSBAND(RANK) MODAL LOGIC ================= */
+    const husbandRankModal = document.getElementById('husband-rank-modal');
+    const navBtnHusbandRank = document.getElementById('nav-btn-husband-rank');
+    const btnCloseHusbandRank = document.getElementById('btn-close-husband-rank');
+    const husbandRankList = document.getElementById('husband-rank-list');
+
+    function renderHusbandRanking() {
+      const ranked = dossiers
+        .map((item, idx) => ({ item, idx, likes: Number(item.likes || 0) }))
+        .sort((a, b) => b.likes - a.likes);
+
+      if (ranked.length === 0) {
+        husbandRankList.innerHTML = `<div style="text-align:center; padding:28px; font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:#e0d4ee;">Chưa có nhân vật nào trên bảng xếp hạng.</div>`;
+        return;
+      }
+
+      husbandRankList.innerHTML = ranked.map((entry, posIdx) => {
+        const rankNum = posIdx + 1;
+        const medalLabel = rankNum === 1 ? "👑 #1" : rankNum === 2 ? "🥈 #2" : rankNum === 3 ? "🥉 #3" : `#${rankNum}`;
+        const tagSummary = Array.isArray(entry.item.tags) && entry.item.tags.length > 0
+          ? entry.item.tags.slice(0, 3).map(t => `#${t}`).join(' ')
+          : "ARCHIVE";
+        return `
+          <div class="rank-char-row ${rankNum === 1 ? 'top-1' : ''}" onclick="openRankedCharacter(${entry.idx})">
+            <div class="rank-position-badge">${medalLabel}</div>
+            <img src="${entry.item.img}" alt="${escapeHtml(entry.item.name)}" class="rank-char-thumb" loading="lazy" decoding="async">
+            <div class="rank-char-info">
+              <div class="rank-char-name">${escapeHtml(entry.item.name)}</div>
+              <div class="rank-char-sub">MÃ: ${escapeHtml(entry.item.code)} • ${escapeHtml(tagSummary)}</div>
+            </div>
+            <div class="rank-hearts-pill">
+              <span>♥</span>
+              <span>${entry.likes}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openRankedCharacter = function(idx) {
+      const target = dossiers[idx];
+      if (!target) return;
+      husbandRankModal.style.display = 'none';
+      inspectDossier(target);
+    };
+
+    if (navBtnHusbandRank) {
+      navBtnHusbandRank.addEventListener('click', () => {
+        playMechClickSound();
+        renderHusbandRanking();
+        husbandRankModal.style.display = 'flex';
+      });
+    }
+
+    if (btnCloseHusbandRank) {
+      btnCloseHusbandRank.addEventListener('click', () => {
+        playMechClickSound();
+        husbandRankModal.style.display = 'none';
+      });
     }
 
     window.moveCaseOrder = async function(idx, direction, event) {
@@ -3208,26 +3626,9 @@
       }
       localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
       renderCurrentView();
+      if (husbandRankModal.style.display === 'flex') renderHusbandRanking();
       pushMasterVaultToFirebase();
     };
-
-    const navCards = document.querySelectorAll('.archive-card');
-    navCards.forEach(card => {
-      card.addEventListener('click', () => {
-        if (card.hasAttribute('href')) return;
-        playMechClickSound();
-        navCards.forEach(c => c.classList.remove('active'));
-        card.classList.add('active');
-        const filter = card.getAttribute('data-filter');
-        currentPage = 1;
-        if (filter === 'all') {
-          currentFilteredList = dossiers;
-        } else if (filter === 'Active') {
-          currentFilteredList = dossiers.filter(c => c.isWanted === true || (c.tags && c.tags.some(t => t.toLowerCase() === 'active' || t.toLowerCase().includes('truy nã'))));
-        }
-        renderCurrentView();
-      });
-    });
 
     const caseSearchInput = document.getElementById('case-search-input');
     caseSearchInput.addEventListener('input', (e) => {
@@ -3292,7 +3693,7 @@
       if (!plotContent || plotContent.trim() === "" || plotContent === "#") {
         bodyElm.innerText = "Chưa có nội dung văn án hoặc cốt truyện được ghi chép cho đối tượng này.";
       } else if (plotContent.startsWith("http://") || plotContent.startsWith("https://")) {
-        bodyElm.innerHTML = `Văn án được lưu trữ tại liên kết ngoài:<br><br><a href="${plotContent}" target="_blank" style="color:var(--crimson); font-weight:700; word-break:break-all;">[ TRUY CẬP TÀI LIỆU GỐC ↗ ]</a>`;
+        bodyElm.innerHTML = `Văn án được lưu trữ tại liên kết ngoài:<br><br><a href="${plotContent}" target="_blank" rel="noopener noreferrer" style="color:var(--crimson); font-weight:700; word-break:break-all;">[ TRUY CẬP TÀI LIỆU GỐC ↗ ]</a>`;
       } else {
         bodyElm.innerText = plotContent;
       }
@@ -3362,7 +3763,7 @@
         }
       });
     }
-    window.addEventListener('resize', renderRedThreads);
+    window.addEventListener('resize', renderRedThreads, { passive: true });
 
     /* ================= 10. DIỄN ĐÀN, AVT COQUETTE ĐỊNH DANH & TẠO TÊN 1 LẦN/MÁY & IP ================= */
     const feedbackModal = document.getElementById('feedback-modal');
@@ -3377,7 +3778,6 @@
     const LOCAL_NAME_KEY = "TED_CLIENT_LOCKED_NAME";
     const LOCAL_AVT_KEY = "TED_CLIENT_LOCKED_AVATAR";
 
-    // Bộ avatar Coquette Cute ngẫu nhiên (nơ hồng, anh đào, trái tim băng, ngọc trai, bướm tuyết)
     const COQUETTE_CUTE_AVATARS = [
       "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ffe6f0'/><stop offset='100%' stop-color='%23f7a8c6'/></linearGradient></defs><circle cx='24' cy='24' r='22' fill='url(%23g1)' stroke='%23fff' stroke-width='2'/><path d='M22 18 C16 11, 8 13, 9 19 C10 24, 18 24, 22 20 Z' fill='%23ff5c8a' stroke='%23fff' stroke-width='1'/><path d='M26 18 C32 11, 40 13, 39 19 C38 24, 30 24, 26 20 Z' fill='%23ff5c8a' stroke='%23fff' stroke-width='1'/><circle cx='24' cy='19.5' r='2.5' fill='%23fff0f6'/><path d='M24 37 C24 37 15 31 15 26.5 C15 24 17.5 22.5 20 22.5 C21.8 22.5 23 23.4 24 24.6 C25 23.4 26.2 22.5 28 22.5 C30.5 22.5 33 24 33 26.5 C33 31 24 37 24 37 Z' fill='%23ff477e' stroke='%23fff' stroke-width='1.2'/></svg>",
       "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='g2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23fff0f6'/><stop offset='100%' stop-color='%23e8b7ff'/></linearGradient></defs><circle cx='24' cy='24' r='22' fill='url(%23g2)' stroke='%23fff' stroke-width='2'/><path d='M22 14 C17 9, 11 11, 12 16 C13 20, 19 20, 22 16 Z' fill='%23ff70a6'/><path d='M26 14 C31 9, 37 11, 36 16 C35 20, 29 20, 26 16 Z' fill='%23ff70a6'/><circle cx='24' cy='15.5' r='2.2' fill='%23fff'/><circle cx='18' cy='29' r='5.5' fill='%23d90429' stroke='%23fff' stroke-width='1.3'/><circle cx='30' cy='29' r='5.5' fill='%23d90429' stroke='%23fff' stroke-width='1.3'/><path d='M18 23.5 C20 19, 26 18, 28 19 M30 23.5 C29 21, 27 20, 26 19.5' stroke='%234a2c18' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>",
@@ -3823,6 +4223,7 @@
         btnOpenTerminal.classList.add('active');
         btnOpenTerminal.innerHTML = "<span>TED // ADMIN ONLINE</span>";
         tedActiveDesk.style.display = 'block';
+        applyDiscordLinksToUI();
         tedActiveDesk.scrollIntoView({ behavior: 'smooth' });
         renderCurrentView();
         renderFeedbacks();
@@ -3832,6 +4233,24 @@
         authAlertBox.innerText = "TRUY CẬP BỊ TỪ CHỐI // SAI ID HOẶC MẬT MÃ";
       }
     });
+
+    const btnSaveDiscordLinks = document.getElementById('btn-save-discord-links');
+    if (btnSaveDiscordLinks) {
+      btnSaveDiscordLinks.addEventListener('click', async () => {
+        if (!isTedLoggedIn) return;
+        const sUrl = document.getElementById('admin-server-discord-url').value.trim();
+        const tUrl = document.getElementById('admin-discord-ted-url').value.trim();
+
+        if (sUrl) discordLinks.serverDiscord = sUrl;
+        if (tUrl) discordLinks.discordTed = tUrl;
+
+        localStorage.setItem('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
+        applyDiscordLinksToUI();
+        playStampImpactSound();
+        await pushMasterVaultToFirebase();
+        alert("ĐÃ CẬP NHẬT LINK SEVER DISCORD & DISCORD TED LÊN FIREBASE!");
+      });
+    }
 
     /* ================= 12. SỬA HỒ SƠ & XOÁ ================= */
     const editModal = document.getElementById('edit-dossier-modal');
