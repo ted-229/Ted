@@ -52,6 +52,7 @@
       overflow-x: hidden;
       position: relative;
       -webkit-font-smoothing: antialiased;
+      touch-action: pan-y;
     }
 
     body::after {
@@ -229,7 +230,7 @@
       100% { opacity: 0; transform: scale3d(1.08, 1.08, 1); }
     }
 
-    /* SPOTLIGHT & CANVASES MƯỢT MÀ 60FPS */
+    /* SPOTLIGHT & CANVASES MƯỢT MÀ */
     .spotlight-layer {
       position: fixed;
       inset: 0;
@@ -265,8 +266,7 @@
     }
 
     .tactical-btn {
-      background:
-        linear-gradient(135deg, rgba(28, 22, 48, 0.28), rgba(16, 12, 30, 0.36));
+      background: linear-gradient(135deg, rgba(28, 22, 48, 0.28), rgba(16, 12, 30, 0.36));
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
       border: 1px solid rgba(240, 248, 255, 0.42);
@@ -803,20 +803,20 @@
       color: #fff6fa;
 
       background:
-        radial-gradient(circle at 50% 10%, rgba(225, 248, 255, 0.16), transparent 64%),
-        radial-gradient(circle at 50% 74%, rgba(255, 135, 185, 0.11), transparent 76%),
-        linear-gradient(160deg, rgba(22, 18, 38, 0.12), rgba(12, 9, 24, 0.2));
+        radial-gradient(circle at 50% 10%, rgba(225, 248, 255, 0.18), transparent 64%),
+        radial-gradient(circle at 50% 74%, rgba(255, 145, 195, 0.14), transparent 76%),
+        linear-gradient(160deg, rgba(22, 18, 38, 0.14), rgba(12, 9, 24, 0.22));
       backdrop-filter: blur(5px) saturate(1.18);
       -webkit-backdrop-filter: blur(5px) saturate(1.18);
 
-      border: 1px solid rgba(240, 248, 255, 0.38);
+      border: 1px solid rgba(240, 248, 255, 0.42);
       border-radius: 74px 74px 20px 20px;
 
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.38),
-        inset 0 0 22px rgba(205, 238, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 0 22px rgba(205, 238, 255, 0.14),
         0 8px 26px rgba(0, 0, 0, 0.34),
-        0 0 22px rgba(255, 175, 210, 0.14);
+        0 0 24px rgba(255, 185, 218, 0.18);
 
       transition: transform .26s cubic-bezier(0.2, 0.85, 0.25, 1.15), border-color .28s, box-shadow .28s, background .28s;
       will-change: transform;
@@ -827,7 +827,7 @@
       position: absolute;
       inset: 5px;
       z-index: -1;
-      border: 1px solid rgba(255, 236, 246, 0.22);
+      border: 1px solid rgba(255, 236, 246, 0.24);
       border-radius: 69px 69px 15px 15px;
       pointer-events: none;
     }
@@ -840,7 +840,7 @@
       width: 55%;
       height: 220%;
       z-index: -1;
-      background: linear-gradient(90deg, transparent, rgba(255, 248, 252, 0.26), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 252, 0.32), transparent);
       transform: rotate(22deg);
       transition: left 0.65s ease;
       pointer-events: none;
@@ -856,7 +856,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 8px;
       letter-spacing: 1.8px;
-      color: rgba(248, 242, 255, 0.9);
+      color: rgba(248, 242, 255, 0.92);
       text-align: center;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
@@ -884,14 +884,14 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 0 14px rgba(255, 140, 185, 0.58)) drop-shadow(0 0 9px rgba(205, 238, 255, 0.4));
+      filter: drop-shadow(0 0 14px rgba(255, 140, 185, 0.62)) drop-shadow(0 0 10px rgba(205, 238, 255, 0.45));
       transition: transform 0.32s ease, filter 0.32s ease;
     }
 
     .archive-card:hover .custom-card-art-frame img,
     .archive-card.active .custom-card-art-frame img {
       transform: scale3d(1.1, 1.1, 1);
-      filter: drop-shadow(0 0 18px rgba(255, 185, 218, 0.88)) drop-shadow(0 0 14px rgba(215, 244, 255, 0.6));
+      filter: drop-shadow(0 0 20px rgba(255, 185, 218, 0.92)) drop-shadow(0 0 15px rgba(215, 244, 255, 0.68));
     }
 
     .card-content {
@@ -927,7 +927,7 @@
       justify-content: center;
       gap: 5px;
       padding: 5px 11px;
-      border-top: 1px solid rgba(240, 248, 255, 0.3);
+      border-top: 1px solid rgba(240, 248, 255, 0.32);
       color: #ffecf4;
       font-family: 'JetBrains Mono', monospace;
       font-size: 8px;
@@ -940,15 +940,15 @@
 
     .archive-card:hover, .archive-card.active {
       transform: translate3d(0, -6px, 0);
-      border-color: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 0.88);
       background:
-        radial-gradient(circle at 50% 15%, rgba(225, 248, 255, 0.24), transparent 66%),
-        radial-gradient(circle at 50% 70%, rgba(255, 145, 195, 0.18), transparent 78%),
+        radial-gradient(circle at 50% 15%, rgba(225, 248, 255, 0.26), transparent 66%),
+        radial-gradient(circle at 50% 70%, rgba(255, 145, 195, 0.2), transparent 78%),
         linear-gradient(160deg, rgba(28, 22, 48, 0.22), rgba(16, 11, 30, 0.3));
       box-shadow:
-        0 0 24px rgba(215, 242, 255, 0.42),
-        0 0 38px rgba(255, 125, 175, 0.28),
-        inset 0 0 24px rgba(255, 220, 238, 0.2);
+        0 0 26px rgba(215, 242, 255, 0.46),
+        0 0 40px rgba(255, 125, 175, 0.32),
+        inset 0 0 24px rgba(255, 220, 238, 0.22);
     }
     .archive-card:hover .card-enter, .archive-card.active .card-enter {
       color: #fff;
@@ -1065,16 +1065,16 @@
       justify-content: center;
 
       background:
-        radial-gradient(circle at 50% 15%, rgba(235, 248, 255, 0.16), transparent 62%),
-        radial-gradient(circle at 50% 85%, rgba(255, 175, 212, 0.14), transparent 72%),
+        radial-gradient(circle at 50% 15%, rgba(235, 248, 255, 0.18), transparent 62%),
+        radial-gradient(circle at 50% 85%, rgba(255, 175, 212, 0.16), transparent 72%),
         linear-gradient(160deg, rgba(20, 14, 34, 0.22), rgba(10, 8, 22, 0.32));
 
-      border: 1px solid rgba(255, 238, 246, 0.48);
+      border: 1px solid rgba(255, 238, 246, 0.52);
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.4),
-        0 0 28px rgba(215, 242, 255, 0.22),
-        0 0 20px rgba(255, 165, 208, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.44);
+        0 0 30px rgba(215, 242, 255, 0.26),
+        0 0 22px rgba(255, 165, 208, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
       backdrop-filter: blur(6px) saturate(1.16);
       -webkit-backdrop-filter: blur(6px) saturate(1.16);
       animation: introCardGentleFloat 4.6s ease-in-out infinite alternate;
@@ -1106,7 +1106,7 @@
       inset: 6px;
       z-index: -1;
       border-radius: 28px;
-      border: 1px solid rgba(255, 240, 248, 0.26);
+      border: 1px solid rgba(255, 240, 248, 0.28);
       background: radial-gradient(circle at 50% 45%, rgba(16, 12, 28, 0.14), rgba(12, 8, 22, 0.32));
       pointer-events: none;
     }
@@ -1225,16 +1225,16 @@
       overflow: hidden;
       isolation: isolate;
       background:
-        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.15), transparent 58%),
-        radial-gradient(circle at 85% 95%, rgba(255, 145, 190, 0.11), transparent 65%),
+        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.16), transparent 58%),
+        radial-gradient(circle at 85% 95%, rgba(255, 145, 190, 0.13), transparent 65%),
         linear-gradient(165deg, rgba(24, 20, 42, 0.24), rgba(12, 10, 24, 0.34));
       backdrop-filter: blur(6px) saturate(1.16);
       -webkit-backdrop-filter: blur(6px) saturate(1.16);
-      border: 1px solid rgba(240, 248, 255, 0.38);
+      border: 1px solid rgba(240, 248, 255, 0.4);
       box-shadow:
         0 12px 28px rgba(0, 0, 0, 0.4),
-        0 0 20px rgba(210, 240, 255, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        0 0 22px rgba(210, 240, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
       transition: transform 0.24s cubic-bezier(0.2, 0.85, 0.3, 1.15), border-color 0.25s ease, box-shadow 0.25s ease;
       contain: layout style paint;
       will-change: transform;
@@ -1245,7 +1245,7 @@
       position: absolute;
       inset: 4px;
       border-radius: 18px;
-      border: 1px solid rgba(255, 234, 244, 0.18);
+      border: 1px solid rgba(255, 234, 244, 0.2);
       pointer-events: none;
       z-index: 1;
     }
@@ -1257,7 +1257,7 @@
       left: -85%;
       width: 50%;
       height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 248, 252, 0.22), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 252, 0.24), transparent);
       transform: rotate(20deg);
       transition: left 0.65s ease;
       pointer-events: none;
@@ -1498,14 +1498,14 @@
     .btn-card-order:hover { background: #eccb8d; color: #000; }
     .btn-card-del { background: rgba(140, 0, 24, 0.68); border-color: rgba(255, 120, 150, 0.4); }
 
-    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) PHA LÊ TRONG SUỐT & CHỮ RÕ NỔI BẬT ================= */
+    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) PHA LÊ TRONG SUỐT & NÚT X SIÊU RÕ DỄ BẤM ================= */
     #husband-rank-modal {
       position: fixed;
       inset: 0;
-      background: rgba(8, 6, 18, 0.42);
+      background: rgba(8, 6, 18, 0.52);
       backdrop-filter: blur(9px);
       -webkit-backdrop-filter: blur(9px);
-      z-index: 335;
+      z-index: 420;
       display: none;
       justify-content: center;
       align-items: center;
@@ -1527,7 +1527,7 @@
         radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.22), transparent 58%),
         radial-gradient(circle at 15% 85%, rgba(255, 175, 212, 0.16), transparent 60%),
         radial-gradient(circle at 88% 82%, rgba(190, 228, 255, 0.15), transparent 60%),
-        linear-gradient(165deg, rgba(20, 16, 36, 0.34), rgba(10, 8, 20, 0.44));
+        linear-gradient(165deg, rgba(20, 16, 36, 0.42), rgba(10, 8, 20, 0.52));
       backdrop-filter: blur(10px) saturate(1.22);
       -webkit-backdrop-filter: blur(10px) saturate(1.22);
 
@@ -1548,14 +1548,43 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
+    }
+
+    .winter-rank-close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 30;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 120, 172, 0.42), rgba(40, 20, 52, 0.78));
+      border: 1.5px solid rgba(255, 240, 248, 0.88);
+      color: #ffffff;
+      font-size: 1.55rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 185, 218, 0.45);
+      transition: transform 0.16s ease, background 0.2s ease;
+      touch-action: manipulation;
+    }
+    .winter-rank-close-btn:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, rgba(255, 85, 145, 0.72), rgba(160, 18, 56, 0.85));
+    }
+    .winter-rank-close-btn:active {
+      transform: scale(0.92);
     }
 
     .winter-rank-header,
-    .winter-rank-list,
-    .winter-rank-atelier > button {
+    .winter-rank-list {
       position: relative;
-      z-index: 2;
+      z-index: 5;
+      clear: both;
     }
 
     @keyframes rankModalReveal {
@@ -1744,18 +1773,18 @@
       width: min(100%, 760px);
       margin: 28px auto 0;
       background:
-        radial-gradient(circle at 50% 0%, rgba(220, 246, 255, 0.16), transparent 55%),
-        radial-gradient(circle at 90% 95%, rgba(255, 165, 208, 0.12), transparent 58%),
+        radial-gradient(circle at 50% 0%, rgba(220, 246, 255, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 95%, rgba(255, 165, 208, 0.14), transparent 58%),
         linear-gradient(165deg, rgba(22, 18, 38, 0.26), rgba(12, 10, 24, 0.36));
-      border: 1px solid rgba(240, 248, 255, 0.4);
+      border: 1px solid rgba(240, 248, 255, 0.42);
       padding: 18px 16px;
       border-radius: 26px;
       position: relative;
       z-index: 15;
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.4),
-        0 0 24px rgba(210, 240, 255, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        0 0 26px rgba(210, 240, 255, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
       backdrop-filter: blur(7px) saturate(1.16);
       -webkit-backdrop-filter: blur(7px) saturate(1.16);
     }
@@ -1783,26 +1812,20 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82);
     }
 
-    .user-identity-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: rgba(255, 245, 250, 0.06);
-      border: 1px solid rgba(235, 248, 255, 0.24);
-      border-radius: 999px;
-      padding: 6px 14px;
+    /* Chỗ note font chữ nhỏ mềm mại: chỉ hiện 'chưa tạo tên' hoặc tên đã khóa */
+    .soft-name-note {
+      display: inline-block;
       margin-bottom: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
-      color: #e8f2ff;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
-    }
-
-    .identity-pill {
-      color: #ffe2ee;
-      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: rgba(255, 232, 242, 0.82);
+      background: rgba(255, 245, 250, 0.05);
+      border: 1px solid rgba(235, 248, 255, 0.18);
     }
 
     .btn-open-feedback-modal {
@@ -2679,20 +2702,17 @@
         <button class="btn-open-feedback-modal" id="btn-trigger-feedback">+ GỬI MANH MỐI</button>
       </div>
 
-      <div class="user-identity-bar" id="user-identity-status-bar">
-        <span>DANH TÍNH: <span class="identity-pill" id="identity-name-display">CHƯA TẠO TÊN (1 LẦN / MÁY &amp; IP)</span></span>
-        <span id="identity-ip-display" style="opacity:0.88;">IP: ĐANG KIỂM TRA...</span>
-      </div>
+      <span class="soft-name-note" id="identity-name-display">chưa tạo tên</span>
 
       <div class="discord-messages-list" id="feedback-chat-list"></div>
     </section>
   </main>
 
-  <!-- MODAL HUSBAND(RANK) TRONG SUỐT PHA LÊ & CHỮ NỔI BẬT -->
+  <!-- MODAL HUSBAND(RANK) TRONG SUỐT PHA LÊ & NÚT X RÕ DỄ BẤM -->
   <div id="husband-rank-modal">
-    <div class="winter-rank-atelier">
+    <div class="winter-rank-atelier" id="husband-rank-atelier">
       <canvas id="rank-snow-vortex-canvas"></canvas>
-      <button style="position:absolute; top:16px; right:20px; background:none; border:none; color:#ffffff; font-size:1.7rem; cursor:pointer;" id="btn-close-husband-rank">&times;</button>
+      <button type="button" class="winter-rank-close-btn" id="btn-close-husband-rank" aria-label="Đóng bảng xếp hạng">&times;</button>
       <div class="winter-rank-header">
         <div class="winter-rank-badge">CRYSTAL FROST LEADERBOARD // SNOW VORTEX</div>
         <h3>HUSBAND(RANK)</h3>
@@ -2861,6 +2881,33 @@
       return c;
     }
 
+    function createSparkleDiamondSprite(size) {
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+      const cx = size / 2;
+      const cy = size / 2;
+
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 0.48);
+      glow.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      glow.addColorStop(0.35, 'rgba(220, 246, 255, 0.65)');
+      glow.addColorStop(0.75, 'rgba(255, 185, 222, 0.25)');
+      glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - size * 0.36);
+      ctx.quadraticCurveTo(cx, cy, cx + size * 0.36, cy);
+      ctx.quadraticCurveTo(cx, cy, cx, cy + size * 0.36);
+      ctx.quadraticCurveTo(cx, cy, cx - size * 0.36, cy);
+      ctx.quadraticCurveTo(cx, cy, cx, cy - size * 0.36);
+      ctx.fill();
+      return c;
+    }
+
     function createSnowSpiritSprite(size) {
       const c = document.createElement('canvas');
       c.width = size;
@@ -2901,6 +2948,7 @@
     const CRIMSON_SPRITE = createSoftGlowSprite(24, 'rgba(255,120,164,0.96)', 'rgba(215,32,74,0.38)');
     const MIST_SPRITE = createSoftGlowSprite(96, 'rgba(224,242,255,0.14)', 'rgba(255,190,218,0.06)');
     const SPIRIT_SPRITE = createSnowSpiritSprite(42);
+    const SPARKLE_SPRITE = createSparkleDiamondSprite(32);
 
     const gateBlizzardCanvas = document.getElementById('gate-blizzard-canvas');
     const gateCtx = gateBlizzardCanvas.getContext('2d');
@@ -2915,7 +2963,7 @@
     }
     resizeGateBlizzard();
 
-    const GATE_FLAKE_COUNT = IS_MOBILE ? 72 : 116;
+    const GATE_FLAKE_COUNT = IS_MOBILE ? 64 : 104;
     for (let i = 0; i < GATE_FLAKE_COUNT; i++) {
       const depth = Math.random();
       gateFlakes.push({
@@ -2927,11 +2975,12 @@
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.025 + Math.random() * 0.04,
         alpha: 0.36 + depth * 0.64,
-        isCrimson: Math.random() < 0.16
+        isCrimson: Math.random() < 0.16,
+        isSparkle: i % 6 === 0
       });
     }
 
-    const GATE_STREAK_COUNT = IS_MOBILE ? 20 : 34;
+    const GATE_STREAK_COUNT = IS_MOBILE ? 18 : 30;
     for (let i = 0; i < GATE_STREAK_COUNT; i++) {
       gateStreaks.push({
         x: Math.random() * gateBlizzardCanvas.width,
@@ -2989,10 +3038,11 @@
         }
         if (f.y < -f.size * 2) f.y = h + f.size;
 
-        const sparkle = 0.7 + 0.3 * Math.sin(f.sway * 2.3);
-        gateCtx.globalAlpha = Math.min(1, f.alpha * sparkle);
-        const sprite = f.isCrimson ? CRIMSON_SPRITE : SNOW_SPRITE;
-        gateCtx.drawImage(sprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+        const sparklePulse = 0.65 + 0.35 * Math.sin(f.sway * 2.4);
+        gateCtx.globalAlpha = Math.min(1, f.alpha * sparklePulse);
+        const sprite = f.isSparkle ? SPARKLE_SPRITE : (f.isCrimson ? CRIMSON_SPRITE : SNOW_SPRITE);
+        const drawSize = f.isSparkle ? f.size * 1.65 : f.size;
+        gateCtx.drawImage(sprite, f.x - drawSize * 0.5, f.y - drawSize * 0.5, drawSize, drawSize);
       }
       gateCtx.globalAlpha = 1;
       requestAnimationFrame(drawGateBlizzard);
@@ -3014,7 +3064,7 @@
     window.addEventListener('scroll', () => {
       isScrollingFast = true;
       clearTimeout(scrollStopTimer);
-      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 90);
+      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 110);
     }, { passive: true });
 
     function resizeAmbientCanvases() {
@@ -3027,7 +3077,7 @@
     window.addEventListener('resize', resizeAmbientCanvases, { passive: true });
     resizeAmbientCanvases();
 
-    const FOG_COUNT = IS_MOBILE ? 7 : 12;
+    const FOG_COUNT = IS_MOBILE ? 5 : 10;
     for (let i = 0; i < FOG_COUNT; i++) {
       fogs.push({
         x: Math.random() * fogCanvas.width,
@@ -3039,9 +3089,9 @@
       });
     }
 
-    const AMBIENT_COUNT = IS_MOBILE ? 64 : 106;
+    const AMBIENT_COUNT = IS_MOBILE ? 54 : 92;
     for (let i = 0; i < AMBIENT_COUNT; i++) {
-      const isEmber = i < (IS_MOBILE ? 8 : 12);
+      const isEmber = i < (IS_MOBILE ? 6 : 10);
       const depth = Math.random();
       ambientParticles.push({
         x: Math.random() * emberCanvas.width,
@@ -3052,11 +3102,12 @@
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.02 + Math.random() * 0.032,
         alpha: 0.38 + depth * 0.62,
-        isEmber
+        isEmber,
+        isSparkle: !isEmber && (i % 5 === 0)
       });
     }
 
-    const SPIRIT_COUNT = IS_MOBILE ? 14 : 24;
+    const SPIRIT_COUNT = IS_MOBILE ? 12 : 20;
     for (let i = 0; i < SPIRIT_COUNT; i++) {
       snowSpirits.push({
         x: Math.random() * emberCanvas.width,
@@ -3096,7 +3147,8 @@
       const eh = emberCanvas.height;
       emberCtx.clearRect(0, 0, ew, eh);
 
-      for (let i = 0; i < ambientParticles.length; i++) {
+      const step = isScrollingFast ? 2 : 1;
+      for (let i = 0; i < ambientParticles.length; i += step) {
         const p = ambientParticles[i];
         p.sway += p.swaySpeed;
         if (p.isEmber) {
@@ -3120,27 +3172,30 @@
             p.x = Math.random() * ew;
           }
         }
-        const shimmer = 0.66 + 0.34 * Math.sin(p.sway * 2.5);
+        const shimmer = 0.65 + 0.35 * Math.sin(p.sway * 2.6);
         emberCtx.globalAlpha = Math.min(1, p.alpha * shimmer);
-        const sprite = p.isEmber ? CRIMSON_SPRITE : SNOW_SPRITE;
-        emberCtx.drawImage(sprite, p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        const sprite = p.isSparkle ? SPARKLE_SPRITE : (p.isEmber ? CRIMSON_SPRITE : SNOW_SPRITE);
+        const sz = p.isSparkle ? p.size * 1.55 : p.size;
+        emberCtx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
       }
 
-      for (let i = 0; i < snowSpirits.length; i++) {
-        const sp = snowSpirits[i];
-        sp.phase += sp.phaseSpeed;
-        sp.x += sp.vx * breeze + Math.sin(sp.phase) * 0.68;
-        sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.36;
-        if (sp.y < -sp.size) {
-          sp.y = eh + sp.size;
-          sp.x = Math.random() * ew;
-        }
-        if (sp.x < -sp.size) sp.x = ew + sp.size;
-        if (sp.x > ew + sp.size) sp.x = -sp.size;
+      if (!isScrollingFast) {
+        for (let i = 0; i < snowSpirits.length; i++) {
+          const sp = snowSpirits[i];
+          sp.phase += sp.phaseSpeed;
+          sp.x += sp.vx * breeze + Math.sin(sp.phase) * 0.68;
+          sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.36;
+          if (sp.y < -sp.size) {
+            sp.y = eh + sp.size;
+            sp.x = Math.random() * ew;
+          }
+          if (sp.x < -sp.size) sp.x = ew + sp.size;
+          if (sp.x > ew + sp.size) sp.x = -sp.size;
 
-        const twinkle = 0.45 + 0.55 * Math.sin(sp.phase * 2.2);
-        emberCtx.globalAlpha = twinkle;
-        emberCtx.drawImage(SPIRIT_SPRITE, sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
+          const twinkle = 0.45 + 0.55 * Math.sin(sp.phase * 2.2);
+          emberCtx.globalAlpha = twinkle;
+          emberCtx.drawImage(SPIRIT_SPRITE, sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
+        }
       }
 
       emberCtx.globalAlpha = 1;
@@ -3160,7 +3215,7 @@
       rankSnowCanvas.width = parent ? parent.clientWidth || 620 : 620;
       rankSnowCanvas.height = parent ? parent.clientHeight || 520 : 520;
       rankVortexParticles = [];
-      for (let i = 0; i < 48; i++) {
+      for (let i = 0; i < 42; i++) {
         rankVortexParticles.push({
           x: Math.random() * rankSnowCanvas.width,
           y: Math.random() * rankSnowCanvas.height,
@@ -3168,7 +3223,8 @@
           vx: 1.5 + Math.random() * 3.0,
           vy: 0.4 + Math.random() * 1.4,
           phase: Math.random() * Math.PI * 2,
-          spirit: i % 5 === 0
+          spirit: i % 5 === 0,
+          sparkle: i % 4 === 0
         });
       }
     }
@@ -3202,8 +3258,8 @@
           if (p.y < -p.size) p.y = h + p.size;
 
           rankSnowCtx.globalAlpha = 0.55 + 0.45 * Math.sin(p.phase * 2.1);
-          const spr = p.spirit ? SPIRIT_SPRITE : SNOW_SPRITE;
-          const sz = p.spirit ? p.size * 2.2 : p.size;
+          const spr = p.spirit ? SPIRIT_SPRITE : (p.sparkle ? SPARKLE_SPRITE : SNOW_SPRITE);
+          const sz = p.spirit ? p.size * 2.2 : (p.sparkle ? p.size * 1.6 : p.size);
           rankSnowCtx.drawImage(spr, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
         }
         rankSnowCtx.globalAlpha = 1;
@@ -3237,7 +3293,7 @@
       if (e.touches[0]) scheduleSpotlight(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
-    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP (KHÔNG BAO GIỜ BỊ ĐƠ) ================= */
+    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP (KHÔNG BAO GIỜ BỊ ĐƠ / TỰ CÂM) ================= */
     let audioCtx = null;
     function initAudioContext() {
       try {
@@ -3256,10 +3312,14 @@
       "Lizz_Robinett_-_Hide_and_Seek_(mp3.pm).aac",
       "Gesaffelstein_-_Aleph_slowed_reverb_(mp3.pm).mp3",
       "Call_me_Mo_-_Snow_Man_-_Sia_lofi_prod.Momo_(mp3.pm).mp3",
-      "Hiiragi_Nao_-_Requiem_off_vocal_Tasogare_Otome_x_Amnesia_OST_(mp3.pm).aac"
+      "Hiiragi_Nao_-_Requiem_off_vocal_Tasogare_Otome_x_Amnesia_OST_(mp3.pm).aac",
+      "Azalee_kaver_-_Yume_to_Hazakura_Short_ver._(mp3.pm).mp3",
+      "Miki_Matsubara_-_Mayonaka_No_Door_Stay_With_Me_(mp3.pm).mp3"
     ];
 
     let currentTrackIdx = Math.floor(Math.random() * TRACK_PLAYLIST.length);
+    let lastPlayedIdx = -1;
+    let consecutiveSkipCount = 0;
     const noirAudio = document.getElementById('noir-ambient-audio');
     noirAudio.loop = false;
     let isMusicPlaying = false;
@@ -3267,6 +3327,20 @@
     let audioWatchdogTimer = null;
     const btnToggleAudio = document.getElementById('btn-toggle-audio');
     const tapeStateLabel = document.getElementById('tape-state-label');
+
+    function pickNextRandomIndex() {
+      if (TRACK_PLAYLIST.length <= 1) return 0;
+      let candidate = 0;
+      let guard = 0;
+      do {
+        candidate = Math.floor(Math.random() * TRACK_PLAYLIST.length);
+        guard++;
+      } while ((candidate === currentTrackIdx || candidate === lastPlayedIdx) && guard < 20);
+      if (candidate === currentTrackIdx) {
+        candidate = (currentTrackIdx + 1) % TRACK_PLAYLIST.length;
+      }
+      return candidate;
+    }
 
     function playRandomTrack() {
       if (isUserExplicitlyPaused) return;
@@ -3282,24 +3356,24 @@
       const playPromise = noirAudio.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
+          lastPlayedIdx = currentTrackIdx;
+          consecutiveSkipCount = 0;
           isMusicPlaying = true;
           btnToggleAudio.classList.add('active');
           tapeStateLabel.innerText = "TAPE // PLAYING";
-        }).catch(() => {});
+        }).catch(() => {
+          if (!isUserExplicitlyPaused && consecutiveSkipCount < TRACK_PLAYLIST.length * 2) {
+            consecutiveSkipCount++;
+            currentTrackIdx = pickNextRandomIndex();
+            noirAudio.removeAttribute('data-track');
+          }
+        });
       }
     }
 
     function switchNextRandomTrack() {
       if (isUserExplicitlyPaused) return;
-      if (TRACK_PLAYLIST.length > 1) {
-        let nextIdx;
-        do {
-          nextIdx = Math.floor(Math.random() * TRACK_PLAYLIST.length);
-        } while (nextIdx === currentTrackIdx);
-        currentTrackIdx = nextIdx;
-      } else {
-        currentTrackIdx = 0;
-      }
+      currentTrackIdx = pickNextRandomIndex();
       noirAudio.removeAttribute('data-track');
       playRandomTrack();
     }
@@ -3307,7 +3381,9 @@
     noirAudio.addEventListener('ended', switchNextRandomTrack);
     noirAudio.addEventListener('error', () => {
       if (!isUserExplicitlyPaused) {
-        setTimeout(switchNextRandomTrack, 220);
+        consecutiveSkipCount++;
+        const delay = consecutiveSkipCount > TRACK_PLAYLIST.length ? 800 : 220;
+        setTimeout(switchNextRandomTrack, delay);
       }
     });
 
@@ -3319,7 +3395,7 @@
     });
 
     noirAudio.addEventListener('pause', () => {
-      if (!isUserExplicitlyPaused && document.visibilityState === 'visible') {
+      if (!isUserExplicitlyPaused && document.visibilityState === 'visible' && noirAudio.currentTime > 0 && !noirAudio.ended) {
         setTimeout(() => {
           if (!isUserExplicitlyPaused && noirAudio.paused) {
             playRandomTrack();
@@ -3329,10 +3405,16 @@
     });
 
     audioWatchdogTimer = setInterval(() => {
-      if (!isUserExplicitlyPaused && isMusicPlaying && noirAudio.paused && document.visibilityState === 'visible') {
-        playRandomTrack();
+      if (!isUserExplicitlyPaused && document.visibilityState === 'visible') {
+        if (noirAudio.ended || (isMusicPlaying && noirAudio.paused)) {
+          if (noirAudio.ended) {
+            switchNextRandomTrack();
+          } else {
+            playRandomTrack();
+          }
+        }
       }
-    }, 1800);
+    }, 1500);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !isUserExplicitlyPaused && noirAudio.paused) {
@@ -3351,6 +3433,7 @@
         tapeStateLabel.innerText = "TAPE // OFF";
       } else {
         isUserExplicitlyPaused = false;
+        consecutiveSkipCount = 0;
         switchNextRandomTrack();
       }
     });
@@ -3773,6 +3856,15 @@
       inspectDossier(target);
     };
 
+    function closeHusbandRankModal(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      playMechClickSound();
+      husbandRankModal.style.display = 'none';
+    }
+
     if (navBtnHusbandRank) {
       navBtnHusbandRank.addEventListener('click', () => {
         playMechClickSound();
@@ -3783,9 +3875,15 @@
     }
 
     if (btnCloseHusbandRank) {
-      btnCloseHusbandRank.addEventListener('click', () => {
-        playMechClickSound();
-        husbandRankModal.style.display = 'none';
+      btnCloseHusbandRank.addEventListener('pointerdown', closeHusbandRankModal);
+      btnCloseHusbandRank.addEventListener('click', closeHusbandRankModal);
+    }
+
+    if (husbandRankModal) {
+      husbandRankModal.addEventListener('click', (e) => {
+        if (e.target === husbandRankModal) {
+          closeHusbandRankModal(e);
+        }
       });
     }
 
@@ -3967,7 +4065,6 @@
     const btnSendFeedback = document.getElementById('btn-send-feedback');
     const feedbackChatList = document.getElementById('feedback-chat-list');
     const identityNameDisplay = document.getElementById('identity-name-display');
-    const identityIpDisplay = document.getElementById('identity-ip-display');
 
     const DEVICE_ID_KEY = "TED_CLIENT_DEVICE_ID";
     const LOCAL_NAME_KEY = "TED_CLIENT_LOCKED_NAME";
@@ -4067,11 +4164,10 @@
     function syncIdentityUI() {
       const idRec = getLockedIdentityRecord();
       if (idRec && idRec.name) {
-        identityNameDisplay.innerText = `${idRec.name} (ĐÃ KHÓA TÊN & AVT)`;
+        identityNameDisplay.innerText = idRec.name;
       } else {
-        identityNameDisplay.innerText = "CHƯA TẠO TÊN (1 LẦN / MÁY & IP)";
+        identityNameDisplay.innerText = "chưa tạo tên";
       }
-      identityIpDisplay.innerText = clientIpAddress !== "unknown-ip" ? `IP: ${clientIpAddress}` : "IP: ĐANG ĐỊNH DANH";
     }
     syncIdentityUI();
 
