@@ -41,6 +41,10 @@
       user-select: text;
     }
 
+    button, a, .tactical-btn, .archive-card, .char-frost-card, .authentic-seal-stage, .gate-agree-img-btn {
+      touch-action: manipulation;
+    }
+
     body {
       background:
         radial-gradient(circle at 50% 18%, rgba(215, 244, 255, 0.18) 0%, rgba(255, 155, 198, 0.12) 36%, rgba(120, 12, 42, 0.14) 64%, rgba(7, 5, 13, 0.52) 100%),
@@ -230,7 +234,7 @@
       100% { opacity: 0; transform: scale3d(1.08, 1.08, 1); }
     }
 
-    /* SPOTLIGHT & CANVASES MƯỢT MÀ */
+    /* SPOTLIGHT & CANVASES MƯỢT MÀ (BAO GỒM SAO BĂNG TRẢI DÀI MỜ ẢO LUNG LINH) */
     .spotlight-layer {
       position: fixed;
       inset: 0;
@@ -241,7 +245,7 @@
       will-change: background, opacity;
     }
 
-    #fog-canvas, #ember-canvas {
+    #meteor-canvas, #fog-canvas, #ember-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
@@ -249,6 +253,7 @@
       pointer-events: none;
       transform: translate3d(0, 0, 0);
     }
+    #meteor-canvas { z-index: 27; }
     #fog-canvas { z-index: 28; opacity: 0.44; }
     #ember-canvas { z-index: 31; }
 
@@ -284,7 +289,7 @@
         0 0 16px rgba(215, 244, 255, 0.2),
         inset 0 1px 0 rgba(255,255,255,0.36);
       border-radius: 999px;
-      transition: transform 0.16s cubic-bezier(0.2, 0.85, 0.3, 1.2), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.14s cubic-bezier(0.2, 0.85, 0.3, 1.2), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
     .tactical-btn:hover {
       transform: translate3d(0, -1px, 0) scale(1.03);
@@ -419,7 +424,7 @@
       width: clamp(112px, 29vw, 152px);
       outline: none;
       animation: agreeBtnFloatClean 3.2s ease-in-out infinite;
-      transition: transform 0.2s cubic-bezier(0.2, 0.85, 0.3, 1.2), filter 0.25s ease;
+      transition: transform 0.16s cubic-bezier(0.2, 0.85, 0.3, 1.2), filter 0.2s ease;
       will-change: transform, filter;
     }
 
@@ -429,7 +434,7 @@
       display: block;
       object-fit: contain;
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
-      transition: filter 0.25s ease;
+      transition: filter 0.2s ease;
       pointer-events: none;
     }
 
@@ -584,7 +589,7 @@
       align-items: center;
       cursor: pointer;
       animation: realSealIdleFloat 3.6s ease-in-out infinite;
-      transition: transform 0.25s cubic-bezier(0.2, 0.85, 0.3, 1.2), filter 0.25s ease;
+      transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1.2), filter 0.22s ease;
       will-change: transform, filter;
     }
 
@@ -818,7 +823,7 @@
         0 8px 26px rgba(0, 0, 0, 0.34),
         0 0 24px rgba(255, 185, 218, 0.18);
 
-      transition: transform .26s cubic-bezier(0.2, 0.85, 0.25, 1.15), border-color .28s, box-shadow .28s, background .28s;
+      transition: transform .22s cubic-bezier(0.2, 0.85, 0.25, 1.15), border-color .24s, box-shadow .24s, background .24s;
       will-change: transform;
     }
 
@@ -877,7 +882,7 @@
       justify-content: center;
       align-items: center;
       position: relative;
-      transition: transform 0.35s ease;
+      transition: transform 0.3s ease;
     }
 
     .custom-card-art-frame img {
@@ -885,7 +890,7 @@
       height: 100%;
       object-fit: contain;
       filter: drop-shadow(0 0 14px rgba(255, 140, 185, 0.62)) drop-shadow(0 0 10px rgba(205, 238, 255, 0.45));
-      transition: transform 0.32s ease, filter 0.32s ease;
+      transition: transform 0.3s ease, filter 0.3s ease;
     }
 
     .archive-card:hover .custom-card-art-frame img,
@@ -932,7 +937,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 8px;
       letter-spacing: 1px;
-      transition: .3s ease;
+      transition: .25s ease;
       margin-top: 5px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
@@ -989,7 +994,7 @@
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
       box-shadow: 0 6px 20px rgba(0,0,0,0.36), inset 0 1px 0 rgba(255,255,255,0.24), 0 0 14px rgba(215, 242, 255, 0.14);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .search-input-field::placeholder { color: #dce6fa; }
     .search-input-field:focus {
@@ -1025,7 +1030,7 @@
       padding: 6px 15px;
       cursor: pointer;
       border-radius: 999px;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       backdrop-filter: blur(7px);
       box-shadow: 0 4px 14px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.28);
     }
@@ -1035,6 +1040,7 @@
       color: #fff;
       box-shadow: 0 0 16px rgba(225, 245, 255, 0.38), 0 0 14px rgba(255, 85, 130, 0.4);
     }
+    .page-nav-btn:active:not(:disabled) { transform: scale(0.95); }
     .page-nav-btn:disabled { opacity: 0.34; cursor: not-allowed; }
     .page-indicator-text {
       font-family: 'JetBrains Mono', monospace;
@@ -1180,7 +1186,7 @@
         0 0 14px rgba(215, 244, 255, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.52);
       backdrop-filter: blur(6px);
-      transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1.2), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+      transition: transform 0.18s cubic-bezier(0.2, 0.85, 0.3, 1.2), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
     .ted-fb-page-btn:hover {
@@ -1235,7 +1241,7 @@
         0 12px 28px rgba(0, 0, 0, 0.4),
         0 0 22px rgba(210, 240, 255, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.36);
-      transition: transform 0.24s cubic-bezier(0.2, 0.85, 0.3, 1.15), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s cubic-bezier(0.2, 0.85, 0.3, 1.15), border-color 0.22s ease, box-shadow 0.22s ease;
       contain: layout style paint;
       will-change: transform;
     }
@@ -1337,7 +1343,7 @@
       object-fit: cover;
       object-position: center 22%;
       filter: contrast(1.08) saturate(1.06);
-      transition: transform 0.38s ease, filter 0.38s ease;
+      transition: transform 0.34s ease, filter 0.34s ease;
     }
 
     .char-frost-card:hover .char-portrait-box img {
@@ -1416,7 +1422,7 @@
       color: #ece6fc;
       font-size: 0.66rem;
       font-family: 'JetBrains Mono', monospace;
-      transition: transform 0.15s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.14s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .stamp-like-btn:active { transform: scale3d(0.86, 0.86, 1); }
     .stamp-like-btn.liked { color: #ff85b3; border-color: rgba(255, 133, 179, 0.65); font-weight: 700; }
@@ -1445,10 +1451,11 @@
       text-decoration: none;
       border-radius: 999px;
       backdrop-filter: blur(4px);
-      transition: transform 0.16s ease, background 0.18s, color 0.18s, box-shadow 0.18s;
+      transition: transform 0.14s ease, background 0.16s, color 0.16s, box-shadow 0.16s;
       cursor: pointer;
     }
     .link-tag:hover { transform: translate3d(0, -1px, 0); background: #fff; color: #120c1c; }
+    .link-tag:active { transform: scale(0.95); }
     .link-tag.plot-btn {
       border-color: rgba(255, 228, 175, 0.68);
       color: #fff4da;
@@ -1539,7 +1546,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
         inset 0 0 32px rgba(215, 244, 255, 0.14);
       color: #ffffff;
-      animation: rankModalReveal 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.18) forwards;
+      animation: rankModalReveal 0.24s cubic-bezier(0.2, 0.85, 0.3, 1.18) forwards;
     }
 
     #rank-snow-vortex-canvas {
@@ -1569,8 +1576,7 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 185, 218, 0.45);
-      transition: transform 0.16s ease, background 0.2s ease;
-      touch-action: manipulation;
+      transition: transform 0.14s ease, background 0.18s ease;
     }
     .winter-rank-close-btn:hover {
       transform: scale(1.08);
@@ -1652,7 +1658,7 @@
       border: 1px solid rgba(245, 250, 255, 0.38);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px rgba(0, 0, 0, 0.34);
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .winter-rank-card:hover {
@@ -1748,7 +1754,7 @@
       flex-shrink: 0;
       box-shadow: 0 0 14px rgba(255, 145, 190, 0.26), 0 2px 8px rgba(0,0,0,0.45);
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .winter-heart-vote-btn:hover {
@@ -1812,7 +1818,6 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82);
     }
 
-    /* Chỗ note font chữ nhỏ mềm mại: chỉ hiện 'chưa tạo tên' hoặc tên đã khóa */
     .soft-name-note {
       display: inline-block;
       margin-bottom: 12px;
@@ -1840,13 +1845,14 @@
       border-radius: 999px;
       letter-spacing: 0.6px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 16px rgba(255, 130, 175, 0.32);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .btn-open-feedback-modal:hover {
       transform: translate3d(0, -1px, 0) scale(1.02);
       border-color: #ffffff;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 22px rgba(255, 165, 208, 0.52);
     }
+    .btn-open-feedback-modal:active { transform: scale(0.95); }
 
     .discord-messages-list {
       display: flex;
@@ -1956,7 +1962,7 @@
       cursor: pointer;
       padding: 2px 9px;
       border-radius: 999px;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      transition: color 0.16s, border-color 0.16s, background 0.16s;
     }
     .btn-reply-comment:hover {
       color: #ffffff;
@@ -2032,16 +2038,122 @@
     }
     body.ted-illuminated .btn-del-feedback { display: inline-block !important; }
 
+    /* ================= KHUNG // GỬI MANH MỐI THIẾT KẾ LẠI LUNG LINH MỜ ẢO ================= */
     #feedback-modal {
       position: fixed;
       inset: 0;
-      background: rgba(6, 4, 14, 0.65);
-      backdrop-filter: blur(10px);
+      background: radial-gradient(circle at 50% 35%, rgba(220, 244, 255, 0.14), rgba(6, 4, 14, 0.72));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       z-index: 320;
       display: none;
       justify-content: center;
       align-items: center;
       padding: 20px;
+    }
+
+    .coquette-clue-window {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(235, 248, 255, 0.22), transparent 58%),
+        radial-gradient(circle at 88% 92%, rgba(255, 165, 208, 0.2), transparent 62%),
+        linear-gradient(165deg, rgba(32, 20, 48, 0.78) 0%, rgba(14, 10, 26, 0.88) 100%);
+      backdrop-filter: blur(14px) saturate(1.22);
+      -webkit-backdrop-filter: blur(14px) saturate(1.22);
+      border: 1px solid rgba(255, 238, 246, 0.58);
+      border-radius: 30px;
+      padding: 26px 22px 24px;
+      box-shadow:
+        0 22px 60px rgba(0, 0, 0, 0.68),
+        0 0 34px rgba(215, 244, 255, 0.24),
+        0 0 26px rgba(255, 145, 195, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      position: relative;
+      animation: clueModalBloom 0.22s cubic-bezier(0.2, 0.85, 0.3, 1.18) forwards;
+    }
+
+    @keyframes clueModalBloom {
+      0% { opacity: 0; transform: scale3d(0.93, 0.93, 1) translate3d(0, 10px, 0); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+    }
+
+    .coquette-clue-window::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 236, 246, 0.22);
+      pointer-events: none;
+    }
+
+    .coquette-clue-kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      letter-spacing: 1.8px;
+      color: #ffe8f2;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 150, 195, 0.16);
+      border: 1px solid rgba(255, 230, 242, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .coquette-clue-title {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 16px rgba(255, 185, 218, 0.55);
+    }
+
+    .coquette-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 245, 250, 0.1);
+      border: 1px solid rgba(255, 236, 246, 0.42);
+      color: #ffeef6;
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .coquette-close-btn:hover {
+      transform: scale(1.08);
+      background: rgba(255, 120, 170, 0.32);
+      color: #fff;
+    }
+    .coquette-close-btn:active { transform: scale(0.92); }
+
+    .coquette-clue-window .field-wrap label {
+      color: #ffeaf4;
+      letter-spacing: 0.4px;
+    }
+
+    .coquette-clue-window .field-wrap input,
+    .coquette-clue-window .field-wrap textarea {
+      background: rgba(16, 12, 28, 0.56);
+      border: 1px solid rgba(240, 248, 255, 0.34);
+      border-radius: 18px;
+      padding: 11px 15px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 12px rgba(215, 244, 255, 0.08);
+    }
+
+    .coquette-clue-window .field-wrap input:focus,
+    .coquette-clue-window .field-wrap textarea:focus {
+      border-color: #ffe4f0;
+      box-shadow: 0 0 18px rgba(255, 130, 180, 0.38), 0 0 12px rgba(215, 244, 255, 0.24);
     }
 
     /* ================= TẬP HỒ SƠ ĐỌC CHAR THIẾT KẾ LẠI HOÀN TOÀN & NÚT DỄ BẤM ================= */
@@ -2071,7 +2183,7 @@
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 28px;
-      animation: inspectCardOpen 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
+      animation: inspectCardOpen 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
     }
     @keyframes inspectCardOpen {
       0% { opacity: 0; transform: scale3d(0.92, 0.92, 1) translate3d(0, 14px, 0); }
@@ -2116,7 +2228,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
     }
     .close-inspect-btn:hover { transform: scale(1.06); background: rgba(255, 110, 160, 0.32); border-color: #fff; }
     .close-inspect-btn:active { transform: scale(0.94); }
@@ -2207,7 +2319,7 @@
       letter-spacing: 1px;
       cursor: pointer;
       border-radius: 999px;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
     .inspect-actions a:active, .inspect-actions button:active { transform: scale(0.95); }
     .btn-act-plot { background: rgba(236, 203, 141, 0.2); border: 1px solid #eccb8d; color: #fff4da; }
@@ -2339,7 +2451,7 @@
       font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 0.85rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.18s;
     }
     .field-wrap input:focus, .field-wrap textarea:focus { border-color: #ffe0ec; }
     .field-wrap textarea { line-height: 1.5; }
@@ -2394,13 +2506,14 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36), 0 0 18px rgba(255, 110, 160, 0.35);
-      transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease;
     }
     .btn-terminal-submit:hover {
       transform: translate3d(0, -1px, 0);
       filter: brightness(1.08);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 140, 185, 0.55);
     }
+    .btn-terminal-submit:active { transform: scale(0.97); }
 
     #ted-active-desk {
       display: none;
@@ -2461,6 +2574,7 @@
   <audio id="noir-ambient-audio" preload="auto"></audio>
 
   <div class="spotlight-layer" id="spotlight"></div>
+  <canvas id="meteor-canvas"></canvas>
   <canvas id="fog-canvas"></canvas>
   <canvas id="ember-canvas"></canvas>
 
@@ -2736,14 +2850,15 @@
     </div>
   </div>
 
-  <!-- MODAL ĐĂNG FEEDBACK / TẠO TÊN & AVT COQUETTE ĐỊNH DANH -->
+  <!-- MODAL ĐĂNG FEEDBACK / TẠO TÊN (THIẾT KẾ LẠI LUNG LINH MỜ ẢO, XOÁ CÂU GHI CHÚ DÀI) -->
   <div id="feedback-modal">
-    <div class="terminal-window">
-      <button style="position:absolute; top:12px; right:15px; background:none; border:none; color:#999; font-size:1.5rem; cursor:pointer;" id="btn-close-feedback">&times;</button>
-      <h4 style="font-family:'Cormorant Garamond', 'Playfair Display', serif; font-size:1.55rem; color:#fff; margin-bottom:14px;">// GỬI MANH MỐI</h4>
+    <div class="coquette-clue-window">
+      <button type="button" class="coquette-close-btn" id="btn-close-feedback" aria-label="Đóng khung gửi manh mối">&times;</button>
+      <span class="coquette-clue-kicker">✦ WINTER COQUETTE DISPATCH ✦</span>
+      <h4 class="coquette-clue-title">// GỬI MANH MỐI</h4>
 
       <div class="field-wrap" id="fb-name-field-wrap">
-        <label id="fb-name-label">Tạo tên của bạn (mỗi máy &amp; IP chỉ tạo tên 1 lần, tự gán AVT Coquette định danh):</label>
+        <label id="fb-name-label">Tạo tên của bạn:</label>
         <input type="text" id="fb-user-name" required placeholder="Nhập bí danh / tên của bạn...">
       </div>
 
@@ -2863,8 +2978,16 @@
   </div>
 
   <script>
-    /* ================= 1. HỆ THỐNG TUYẾT LUNG LINH LẤP LÁNH, TINH LINH TUYẾT & GIÓ LỐC TUYẾT ================= */
+    /* ================= 1. HỆ THỐNG SAO BĂNG TRẢI DÀI MỜ ẢO, TUYẾT LUNG LINH, TINH LINH TUYẾT & GIÓ LỐC TUYẾT ================= */
     const IS_MOBILE = window.innerWidth < 768;
+    let isScrollingFast = false;
+    let scrollStopTimer = null;
+
+    window.addEventListener('scroll', () => {
+      isScrollingFast = true;
+      clearTimeout(scrollStopTimer);
+      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 100);
+    }, { passive: true });
 
     function createSoftGlowSprite(size, innerColor, midColor) {
       const c = document.createElement('canvas');
@@ -2949,6 +3072,98 @@
     const MIST_SPRITE = createSoftGlowSprite(96, 'rgba(224,242,255,0.14)', 'rgba(255,190,218,0.06)');
     const SPIRIT_SPRITE = createSnowSpiritSprite(42);
     const SPARKLE_SPRITE = createSparkleDiamondSprite(32);
+
+    /* ================= SAO BĂNG TRẢI DÀI MỜ ẢO LUNG LINH BAY THỈNH THOẢNG ================= */
+    const meteorCanvas = document.getElementById('meteor-canvas');
+    const meteorCtx = meteorCanvas.getContext('2d');
+    const meteors = [];
+    let nextMeteorTimer = 95;
+
+    function spawnDreamyMeteor() {
+      const w = meteorCanvas.width;
+      const h = meteorCanvas.height;
+      const fromLeft = Math.random() < 0.72;
+      const startX = fromLeft ? (Math.random() * w * 0.75) : (w * 0.35 + Math.random() * w * 0.65);
+      const startY = -40 + Math.random() * (h * 0.35);
+      const angle = (24 + Math.random() * 14) * (Math.PI / 180);
+      const speed = 7.5 + Math.random() * 5.2;
+      const tailLen = 190 + Math.random() * 170;
+      const tintPink = Math.random() < 0.42;
+
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        tailLen,
+        maxAlpha: 0.45 + Math.random() * 0.32,
+        life: 0,
+        maxLife: 95 + Math.random() * 45,
+        tintPink,
+        twinklePhase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function drawDreamyMeteors() {
+      if (!isScrollingFast && meteorCanvas.width > 0 && meteorCanvas.height > 0) {
+        const w = meteorCanvas.width;
+        const h = meteorCanvas.height;
+        meteorCtx.clearRect(0, 0, w, h);
+
+        nextMeteorTimer--;
+        if (nextMeteorTimer <= 0 && meteors.length < (IS_MOBILE ? 2 : 3)) {
+          spawnDreamyMeteor();
+          nextMeteorTimer = 170 + Math.floor(Math.random() * 210);
+        }
+
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.life++;
+          m.x += m.vx;
+          m.y += m.vy;
+          m.twinklePhase += 0.14;
+
+          const fadeIn = Math.min(1, m.life / 16);
+          const fadeOut = Math.max(0, 1 - Math.max(0, m.life - (m.maxLife - 26)) / 26);
+          const shimmer = 0.78 + 0.22 * Math.sin(m.twinklePhase);
+          const alpha = m.maxAlpha * fadeIn * fadeOut * shimmer;
+
+          const norm = Math.hypot(m.vx, m.vy) || 1;
+          const dirX = m.vx / norm;
+          const dirY = m.vy / norm;
+          const tailX = m.x - dirX * m.tailLen;
+          const tailY = m.y - dirY * m.tailLen;
+
+          const grad = meteorCtx.createLinearGradient(tailX, tailY, m.x, m.y);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          grad.addColorStop(0.55, m.tintPink
+            ? `rgba(255, 196, 224, ${(alpha * 0.36).toFixed(3)})`
+            : `rgba(218, 244, 255, ${(alpha * 0.38).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(255, 252, 255, ${alpha.toFixed(3)})`);
+
+          meteorCtx.save();
+          meteorCtx.strokeStyle = grad;
+          meteorCtx.lineWidth = 2.1;
+          meteorCtx.lineCap = 'round';
+          meteorCtx.shadowColor = m.tintPink ? 'rgba(255, 175, 215, 0.65)' : 'rgba(215, 245, 255, 0.72)';
+          meteorCtx.shadowBlur = 12;
+          meteorCtx.beginPath();
+          meteorCtx.moveTo(tailX, tailY);
+          meteorCtx.lineTo(m.x, m.y);
+          meteorCtx.stroke();
+
+          meteorCtx.globalAlpha = Math.min(1, alpha * 1.15);
+          meteorCtx.drawImage(SPARKLE_SPRITE, m.x - 11, m.y - 11, 22, 22);
+          meteorCtx.restore();
+
+          if (m.life >= m.maxLife || m.x > w + 120 || m.y > h + 120) {
+            meteors.splice(i, 1);
+          }
+        }
+      }
+      requestAnimationFrame(drawDreamyMeteors);
+    }
+    drawDreamyMeteors();
 
     const gateBlizzardCanvas = document.getElementById('gate-blizzard-canvas');
     const gateCtx = gateBlizzardCanvas.getContext('2d');
@@ -3058,20 +3273,16 @@
     let ambientParticles = [];
     let snowSpirits = [];
     let ambientWind = 0;
-    let isScrollingFast = false;
-    let scrollStopTimer = null;
-
-    window.addEventListener('scroll', () => {
-      isScrollingFast = true;
-      clearTimeout(scrollStopTimer);
-      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 110);
-    }, { passive: true });
 
     function resizeAmbientCanvases() {
-      fogCanvas.width = window.innerWidth;
-      fogCanvas.height = window.innerHeight;
-      emberCanvas.width = window.innerWidth;
-      emberCanvas.height = window.innerHeight;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      fogCanvas.width = vw;
+      fogCanvas.height = vh;
+      emberCanvas.width = vw;
+      emberCanvas.height = vh;
+      meteorCanvas.width = vw;
+      meteorCanvas.height = vh;
       if (gateBlizzardRunning) resizeGateBlizzard();
     }
     window.addEventListener('resize', resizeAmbientCanvases, { passive: true });
@@ -3103,7 +3314,7 @@
         swaySpeed: 0.02 + Math.random() * 0.032,
         alpha: 0.38 + depth * 0.62,
         isEmber,
-        isSparkle: !isEmber && (i % 5 === 0)
+        isSparkle: !isEmber && (i % 4 === 0)
       });
     }
 
@@ -3175,7 +3386,7 @@
         const shimmer = 0.65 + 0.35 * Math.sin(p.sway * 2.6);
         emberCtx.globalAlpha = Math.min(1, p.alpha * shimmer);
         const sprite = p.isSparkle ? SPARKLE_SPRITE : (p.isEmber ? CRIMSON_SPRITE : SNOW_SPRITE);
-        const sz = p.isSparkle ? p.size * 1.55 : p.size;
+        const sz = p.isSparkle ? p.size * 1.6 : p.size;
         emberCtx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
       }
 
@@ -3293,7 +3504,7 @@
       if (e.touches[0]) scheduleSpotlight(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
-    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP (KHÔNG BAO GIỜ BỊ ĐƠ / TỰ CÂM) ================= */
+    /* ================= 2. HỆ THỐNG ÂM THANH RANDOM NỐI TIẾP (ĐÃ CẬP NHẬT PLAYLIST) ================= */
     let audioCtx = null;
     function initAudioContext() {
       try {
@@ -3307,9 +3518,8 @@
     }
 
     const TRACK_PLAYLIST = [
-      "Stract_Shiloh_Dynasty_feat._Burgettii_-_Losing_Interest_Remix_(mp3.pm).mp3",
-      "I Monster - Who Is She (Lyrics) Immortal She Return To Me [TikTok Song].mp3",
-      "Lizz_Robinett_-_Hide_and_Seek_(mp3.pm).aac",
+      "YOASOBI_-_Tabun_(mp3.pm).mp3",
+      "Ikimono_Gakari_-_Sakura_yap._(mp3.pm).aac",
       "Gesaffelstein_-_Aleph_slowed_reverb_(mp3.pm).mp3",
       "Call_me_Mo_-_Snow_Man_-_Sia_lofi_prod.Momo_(mp3.pm).mp3",
       "Hiiragi_Nao_-_Requiem_off_vocal_Tasogare_Otome_x_Amnesia_OST_(mp3.pm).aac",
@@ -3335,7 +3545,7 @@
       do {
         candidate = Math.floor(Math.random() * TRACK_PLAYLIST.length);
         guard++;
-      } while ((candidate === currentTrackIdx || candidate === lastPlayedIdx) && guard < 20);
+      } while ((candidate === currentTrackIdx || candidate === lastPlayedIdx) && guard < 24);
       if (candidate === currentTrackIdx) {
         candidate = (currentTrackIdx + 1) % TRACK_PLAYLIST.length;
       }
@@ -3362,7 +3572,7 @@
           btnToggleAudio.classList.add('active');
           tapeStateLabel.innerText = "TAPE // PLAYING";
         }).catch(() => {
-          if (!isUserExplicitlyPaused && consecutiveSkipCount < TRACK_PLAYLIST.length * 2) {
+          if (!isUserExplicitlyPaused && consecutiveSkipCount < TRACK_PLAYLIST.length * 3) {
             consecutiveSkipCount++;
             currentTrackIdx = pickNextRandomIndex();
             noirAudio.removeAttribute('data-track');
@@ -3382,7 +3592,7 @@
     noirAudio.addEventListener('error', () => {
       if (!isUserExplicitlyPaused) {
         consecutiveSkipCount++;
-        const delay = consecutiveSkipCount > TRACK_PLAYLIST.length ? 800 : 220;
+        const delay = consecutiveSkipCount > TRACK_PLAYLIST.length ? 650 : 180;
         setTimeout(switchNextRandomTrack, delay);
       }
     });
@@ -3400,7 +3610,7 @@
           if (!isUserExplicitlyPaused && noirAudio.paused) {
             playRandomTrack();
           }
-        }, 180);
+        }, 150);
       }
     });
 
@@ -3414,7 +3624,7 @@
           }
         }
       }
-    }, 1500);
+    }, 1200);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !isUserExplicitlyPaused && noirAudio.paused) {
@@ -4290,7 +4500,7 @@
       playMechClickSound();
       const idRec = getLockedIdentityRecord();
       if (!idRec || !idRec.name) {
-        alert("Bạn cần tạo tên trước khi bình luận hoặc trả lời! Mở '+ Gửi manh mối' để tạo tên (mỗi máy & IP chỉ tạo 1 lần).");
+        alert("Bạn cần tạo tên trước khi bình luận hoặc trả lời! Mở '+ Gửi manh mối' để tạo tên.");
         openFeedbackModal();
         return;
       }
@@ -4389,13 +4599,13 @@
       if (idRec && idRec.name) {
         nameInput.value = idRec.name;
         nameInput.readOnly = true;
-        nameInput.style.opacity = "0.75";
-        nameLabel.innerText = "Tên của bạn (đã tạo & khóa 1 lần cho máy/IP này, kèm AVT định danh):";
+        nameInput.style.opacity = "0.78";
+        nameLabel.innerText = "Tên của bạn:";
       } else {
         nameInput.value = "";
         nameInput.readOnly = false;
         nameInput.style.opacity = "1";
-        nameLabel.innerText = "Tạo tên của bạn (mỗi máy & IP chỉ tạo tên 1 lần, tự gán AVT Coquette định danh):";
+        nameLabel.innerText = "Tạo tên của bạn:";
       }
       feedbackModal.style.display = 'flex';
     }
