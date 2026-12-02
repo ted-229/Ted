@@ -4,153 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ĐẠI TỘI VÙNG CALIFORNIA // WINTER ARCHIVE</title>
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
     :root {
-      --bg: #030306;
-      --crimson: #a80018;
-      --crimson-glow: rgba(185, 10, 35, 0.65);
-      --crimson-bright: #ff2a55;
-      --ice-frost: rgba(215, 235, 255, 0.85);
-      --card-paper: rgba(14, 11, 18, 0.88);
-      --text-main: #f4f1f8;
-      --text-dim: #a8a3b8;
-      --gold-baroque: #d6b47c;
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-serif: 'Lora', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --bg: #030306; --crimson: #a80018; --crimson-glow: rgba(185, 10, 35, 0.65); --crimson-bright: #ff2a55;
+      --ice-frost: rgba(215, 235, 255, 0.85); --card-paper: rgba(14, 11, 18, 0.88); --text-main: #f4f1f8;
+      --text-dim: #a8a3b8; --gold-baroque: #d6b47c;
+      --font-display: 'Cormorant Garamond', Georgia, serif; --font-serif: 'Lora', Georgia, serif; --font-sans: 'Plus Jakarta Sans', sans-serif;
     }
-
     body.ted-illuminated { --bg: #151016; }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     body {
-      background: 
-        radial-gradient(circle at 50% 25%, rgba(25, 35, 55, 0.25) 0%, rgba(4, 3, 7, 0.92) 80%),
-        url('aeb9497a0b88db83b7ed16734e6edb14.jpg') center/cover no-repeat fixed,
-        var(--bg);
-      color: var(--text-main);
-      font-family: var(--font-serif);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
+      background: radial-gradient(circle at 50% 25%, rgba(25, 35, 55, 0.25) 0%, rgba(4, 3, 7, 0.92) 80%), url('aeb9497a0b88db83b7ed16734e6edb14.jpg') center/cover no-repeat fixed, var(--bg);
+      color: var(--text-main); font-family: var(--font-serif); min-height: 100vh; overflow-x: hidden; position: relative;
     }
+    .top-velvet-drapery { position: fixed; top: 0; left: 0; width: 100vw; height: 42px; z-index: 37; pointer-events: none; background: linear-gradient(180deg, rgba(5, 3, 8, 0.98) 0%, rgba(22, 6, 14, 0.85) 65%, transparent 100%); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9); border-bottom: 1px solid rgba(210, 235, 255, 0.18); }
+    .top-icicle-garland { position: fixed; top: 0; left: 0; width: 100vw; height: 52px; z-index: 37; pointer-events: none; opacity: 0.78; filter: drop-shadow(0 3px 8px rgba(180, 225, 255, 0.35)); }
+    .bottom-snowdrift-overlay { position: fixed; bottom: -4px; left: 0; width: 100vw; height: 50px; z-index: 36; pointer-events: none; opacity: 0.85; filter: drop-shadow(0 -5px 14px rgba(190, 225, 255, 0.22)); }
 
-    /* RÈM NHUNG, NHŨ BĂNG & Ụ TUYẾT */
-    .top-velvet-drapery {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 42px;
-      z-index: 37; pointer-events: none;
-      background: linear-gradient(180deg, rgba(5, 3, 8, 0.98) 0%, rgba(22, 6, 14, 0.85) 65%, transparent 100%);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
-      border-bottom: 1px solid rgba(210, 235, 255, 0.18);
-    }
-    .top-icicle-garland {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 52px;
-      z-index: 37; pointer-events: none; opacity: 0.78;
-      filter: drop-shadow(0 3px 8px rgba(180, 225, 255, 0.35));
-    }
-    .bottom-snowdrift-overlay {
-      position: fixed;
-      bottom: -4px; left: 0; width: 100vw; height: 50px;
-      z-index: 36; pointer-events: none; opacity: 0.85;
-      filter: drop-shadow(0 -5px 14px rgba(190, 225, 255, 0.22));
-    }
-
-    /* ĐÈN TRẦN & ÁNH SÁNG PHÒNG */
-    .ceiling-lamp-fixture {
-      position: fixed;
-      top: -260px; left: 50%; transform: translateX(-50%);
-      width: 120px; z-index: 38; pointer-events: none;
-      display: flex; flex-direction: column; align-items: center;
-      transition: top 0.75s cubic-bezier(0.19, 1, 0.22, 1);
-      will-change: top, transform;
-    }
-    .ceiling-lamp-chain {
-      width: 2px; height: 85px;
-      background: repeating-linear-gradient(180deg, #9aa5b4 0px, #9aa5b4 5px, #222 5px, #222 9px);
-    }
+    .ceiling-lamp-fixture { position: fixed; top: -260px; left: 50%; transform: translateX(-50%); width: 120px; z-index: 38; pointer-events: none; display: flex; flex-direction: column; align-items: center; transition: top 0.75s cubic-bezier(0.19, 1, 0.22, 1); will-change: top, transform; }
+    .ceiling-lamp-chain { width: 2px; height: 85px; background: repeating-linear-gradient(180deg, #9aa5b4 0px, #9aa5b4 5px, #222 5px, #222 9px); }
     .ceiling-lamp-img-wrap { width: 110px; display: flex; justify-content: center; align-items: center; }
-    .ceiling-lamp-img {
-      width: 100%; height: auto; object-fit: contain;
-      filter: drop-shadow(0 10px 25px rgba(0,0,0,0.95));
-      transition: filter 0.5s ease;
-    }
+    .ceiling-lamp-img { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 10px 25px rgba(0,0,0,0.95)); transition: filter 0.5s ease; }
     .ceiling-triangular-beam { display: none !important; }
 
-    body.room-light-on::before {
-      content: "" !important; position: fixed !important; inset: 0 !important;
-      background: radial-gradient(circle at 50% 20%, rgba(255, 240, 220, 0.16) 0%, rgba(220, 235, 255, 0.08) 100%) !important;
-      pointer-events: none !important; z-index: 34 !important;
-      animation: roomLightFlicker 0.45s ease-out forwards;
-    }
-    @keyframes roomLightFlicker {
-      0% { opacity: 0; } 20% { opacity: 0.85; } 35% { opacity: 0.25; } 55% { opacity: 0.9; } 75% { opacity: 0.6; } 100% { opacity: 1; }
-    }
-    body.room-light-on .ceiling-lamp-fixture {
-      top: -12px !important;
-      animation: lampDropSway 1.1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-    @keyframes lampDropSway {
-      0% { top: -260px; transform: translateX(-50%) rotate(0deg); }
-      60% { top: -8px; transform: translateX(-50%) rotate(3deg); }
-      75% { top: -14px; transform: translateX(-50%) rotate(-1.5deg); }
-      90% { top: -11px; transform: translateX(-50%) rotate(0.8deg); }
-      100% { top: -12px; transform: translateX(-50%) rotate(0deg); }
-    }
-    body.room-light-on .ceiling-lamp-img {
-      filter: drop-shadow(0 0 28px rgba(255, 235, 200, 0.75)) drop-shadow(0 15px 35px rgba(0,0,0,0.95)) !important;
-    }
+    body.room-light-on::before { content: "" !important; position: fixed !important; inset: 0 !important; background: radial-gradient(circle at 50% 20%, rgba(255, 240, 220, 0.16) 0%, rgba(220, 235, 255, 0.08) 100%) !important; pointer-events: none !important; z-index: 34 !important; animation: roomLightFlicker 0.45s ease-out forwards; }
+    @keyframes roomLightFlicker { 0% { opacity: 0; } 20% { opacity: 0.85; } 35% { opacity: 0.25; } 55% { opacity: 0.9; } 75% { opacity: 0.6; } 100% { opacity: 1; } }
+    body.room-light-on .ceiling-lamp-fixture { top: -12px !important; animation: lampDropSway 1.1s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+    @keyframes lampDropSway { 0% { top: -260px; transform: translateX(-50%) rotate(0deg); } 60% { top: -8px; transform: translateX(-50%) rotate(3deg); } 75% { top: -14px; transform: translateX(-50%) rotate(-1.5deg); } 90% { top: -11px; transform: translateX(-50%) rotate(0.8deg); } 100% { top: -12px; transform: translateX(-50%) rotate(0deg); } }
+    body.room-light-on .ceiling-lamp-img { filter: drop-shadow(0 0 28px rgba(255, 235, 200, 0.75)) drop-shadow(0 15px 35px rgba(0,0,0,0.95)) !important; }
     body.room-light-on .spotlight-layer { opacity: 0 !important; visibility: hidden !important; }
-    body.room-light-on {
-      --bg: #221c24;
-      background: radial-gradient(circle at 50% 30%, rgba(255, 245, 235, 0.08) 0%, rgba(18, 14, 22, 0.65) 100%),
-        url('aeb9497a0b88db83b7ed16734e6edb14.jpg') center/cover no-repeat fixed, #221c24 !important;
-    }
+    body.room-light-on { --bg: #221c24; background: radial-gradient(circle at 50% 30%, rgba(255, 245, 235, 0.08) 0%, rgba(18, 14, 22, 0.65) 100%), url('aeb9497a0b88db83b7ed16734e6edb14.jpg') center/cover no-repeat fixed, #221c24 !important; }
 
-    /* ĐÈN UV */
-    body.uv-mode-on .spotlight-layer {
-      background: radial-gradient(circle 380px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(140, 15, 240, 0.3) 0%, rgba(28, 2, 50, 0.78) 60%, rgba(5, 1, 12, 0.98) 100%) !important;
-    }
-    body.uv-mode-on #thread-canvas {
-      filter: drop-shadow(0 0 10px #ff0055) drop-shadow(0 0 20px #b84dff) hue-rotate(285deg);
-    }
-    body.uv-mode-on .uv-glow-trace {
-      opacity: 0.92 !important;
-      filter: drop-shadow(0 0 10px #b84dff) drop-shadow(0 0 22px #ff0055) !important;
-    }
-    .uv-glow-trace {
-      position: fixed; pointer-events: none; z-index: 5; opacity: 0;
-      transition: opacity 0.5s ease; font-family: var(--font-display); font-style: italic; font-weight: 700;
-    }
+    body.uv-mode-on .spotlight-layer { background: radial-gradient(circle 380px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(140, 15, 240, 0.3) 0%, rgba(28, 2, 50, 0.78) 60%, rgba(5, 1, 12, 0.98) 100%) !important; }
+    body.uv-mode-on #thread-canvas { filter: drop-shadow(0 0 10px #ff0055) drop-shadow(0 0 20px #b84dff) hue-rotate(285deg); }
+    body.uv-mode-on .uv-glow-trace { opacity: 0.92 !important; filter: drop-shadow(0 0 10px #b84dff) drop-shadow(0 0 22px #ff0055) !important; }
+    .uv-glow-trace { position: fixed; pointer-events: none; z-index: 5; opacity: 0; transition: opacity 0.5s ease; font-family: var(--font-display); font-style: italic; font-weight: 700; }
     .uv-trace-1 { top: 19%; left: 5%; font-size: 1.05rem; color: #c95dff; letter-spacing: 2px; transform: rotate(-8deg); }
     .uv-trace-2 { top: 35%; right: 4%; font-size: 1rem; color: #ff2a70; letter-spacing: 2px; transform: rotate(10deg); }
     .uv-trace-3 { bottom: 28%; left: 8%; font-size: 0.95rem; color: #b84dff; letter-spacing: 2px; transform: rotate(-5deg); }
 
-    /* ================= JUMPSCARE THIẾT KẾ LẠI: ÁC QUỶ BĂNG MÁU ĐÊM ĐÔNG ================= */
-    #jumpscare-overlay {
-      position: fixed; inset: 0; z-index: 999; pointer-events: none;
-      display: none; justify-content: center; align-items: center;
-      background: radial-gradient(circle, #3a000c 0%, #000 75%);
-      overflow: hidden;
-    }
-    .ghost-face-svg {
-      width: 96vw; max-width: 540px; height: auto;
-      filter: drop-shadow(0 0 45px #ff002b) drop-shadow(0 0 90px #00d9ff);
-      animation: violentLunge 0.52s cubic-bezier(0.08, 0.92, 0.12, 1) forwards;
-    }
+    /* JUMPSCARE ÁC QUỶ BĂNG MÁU ĐÊM ĐÔNG */
+    #jumpscare-overlay { position: fixed; inset: 0; z-index: 999; pointer-events: none; display: none; justify-content: center; align-items: center; background: radial-gradient(circle, #3a000c 0%, #000 75%); overflow: hidden; }
+    .ghost-face-svg { width: 96vw; max-width: 540px; height: auto; filter: drop-shadow(0 0 45px #ff002b) drop-shadow(0 0 90px #00d9ff); animation: violentLunge 0.52s cubic-bezier(0.08, 0.92, 0.12, 1) forwards; }
     @keyframes violentLunge {
       0% { transform: scale(0.15) rotate(-18deg); opacity: 0; }
       25% { transform: scale(1.35) rotate(10deg); opacity: 1; filter: invert(1) drop-shadow(0 0 70px #ff0000); }
@@ -158,531 +56,178 @@
       75% { transform: scale(1.55) rotate(4deg); opacity: 1; }
       100% { transform: scale(1.85); opacity: 0; }
     }
-    .strobe-violent-active {
-      display: flex !important;
-      animation: violentHorrorStrobe 0.52s steps(2, start) forwards, screenShake 0.52s ease-in-out forwards;
-    }
-    @keyframes violentHorrorStrobe {
-      0% { background: #fff; }
-      18% { background: #900018; }
-      36% { background: #000; }
-      54% { background: #c8f0ff; }
-      72% { background: #ff002b; }
-      90% { background: #000; }
-      100% { background: transparent; }
-    }
-    @keyframes screenShake {
-      0%, 100% { transform: translate(0, 0); }
-      15% { transform: translate(-18px, 14px) rotate(-2deg); }
-      35% { transform: translate(18px, -14px) rotate(2deg); }
-      55% { transform: translate(-14px, -10px) rotate(-1.5deg); }
-      75% { transform: translate(14px, 12px) rotate(1.5deg); }
-    }
+    .strobe-violent-active { display: flex !important; animation: violentHorrorStrobe 0.52s steps(2, start) forwards, screenShake 0.52s ease-in-out forwards; }
+    @keyframes violentHorrorStrobe { 0% { background: #fff; } 18% { background: #900018; } 36% { background: #000; } 54% { background: #c8f0ff; } 72% { background: #ff002b; } 90% { background: #000; } 100% { background: transparent; } }
+    @keyframes screenShake { 0%, 100% { transform: translate(0, 0); } 15% { transform: translate(-18px, 14px) rotate(-2deg); } 35% { transform: translate(18px, -14px) rotate(2deg); } 55% { transform: translate(-14px, -10px) rotate(-1.5deg); } 75% { transform: translate(14px, 12px) rotate(1.5deg); } }
 
-    /* SPOTLIGHT & CANVASES BÃO TUYẾT (HIỂN THỊ TRÊN CẢ BẢNG CẢNH BÁO 18+) */
-    .spotlight-layer {
-      position: fixed; inset: 0; pointer-events: none; z-index: 35;
-      background: radial-gradient(circle 320px at var(--spot-x, 50%) var(--spot-y, 40%), transparent 0%, rgba(4, 3, 8, 0.42) 55%, rgba(3, 2, 6, 0.86) 100%);
-      transition: opacity 0.5s ease;
-    }
-    #fog-canvas, #ember-canvas {
-      position: fixed; inset: 0; width: 100vw; height: 100vh;
-      pointer-events: none; transform: translateZ(0);
-    }
-    #fog-canvas { z-index: 201; opacity: 0.72; }
-    #ember-canvas { z-index: 205; }
+    .spotlight-layer { position: fixed; inset: 0; pointer-events: none; z-index: 35; background: radial-gradient(circle 320px at var(--spot-x, 50%) var(--spot-y, 40%), transparent 0%, rgba(4, 3, 8, 0.42) 55%, rgba(3, 2, 6, 0.86) 100%); transition: opacity 0.5s ease; }
+    #fog-canvas, #ember-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; transform: translateZ(0); }
+    #fog-canvas { z-index: 205; opacity: 0.65; }
+    #ember-canvas { z-index: 210; }
 
-    /* BẢNG CÔNG TẮC ĐIỀU KHIỂN */
-    .top-switchboard {
-      position: fixed; top: 12px; right: 14px; z-index: 120;
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
-    }
-    .tactical-btn {
-      background: rgba(16, 11, 20, 0.85); backdrop-filter: blur(8px);
-      border: 1px solid rgba(215, 230, 250, 0.25); padding: 6px 13px;
-      display: flex; align-items: center; gap: 6px; cursor: pointer;
-      font-family: var(--font-sans); font-weight: 500; font-size: 0.68rem;
-      color: #d8d4e2; border-radius: 20px; transition: all 0.25s ease;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.75);
-    }
+    .top-switchboard { position: fixed; top: 12px; right: 14px; z-index: 120; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .tactical-btn { background: rgba(16, 11, 20, 0.85); backdrop-filter: blur(8px); border: 1px solid rgba(215, 230, 250, 0.25); padding: 6px 13px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-family: var(--font-sans); font-weight: 500; font-size: 0.68rem; color: #d8d4e2; border-radius: 20px; transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.75); }
     .tactical-btn:hover { border-color: var(--ice-frost); color: #fff; transform: translateY(-1px); }
-    .tactical-btn.active {
-      background: linear-gradient(135deg, rgba(140, 0, 24, 0.88), rgba(45, 5, 18, 0.92)) !important;
-      border-color: #ff8ca3 !important; color: #fff !important;
-      box-shadow: 0 0 16px rgba(255, 42, 85, 0.55) !important;
-    }
+    .tactical-btn.active { background: linear-gradient(135deg, rgba(140, 0, 24, 0.88), rgba(45, 5, 18, 0.92)) !important; border-color: #ff8ca3 !important; color: #fff !important; box-shadow: 0 0 16px rgba(255, 42, 85, 0.55) !important; }
     .tape-reel-dot { width: 7px; height: 7px; border-radius: 50%; background: #888; }
     .tactical-btn.active .tape-reel-dot { background: #fff; box-shadow: 0 0 8px #fff; }
 
-    /* ================= 1. CỔNG 18+ DÙNG 2 TỆP ẢNH ĐỘNG CỦA MÀY & BÃO TUYẾT ================= */
+    /* ================= 1. CỔNG 18+ FULL MÀN HÌNH 100% SỐNG ĐỘNG ================= */
     #gate-18 {
-      position: fixed; inset: 0;
-      background: 
-        radial-gradient(circle at 50% 40%, rgba(120, 10, 35, 0.28) 0%, rgba(8, 12, 24, 0.94) 60%, #020205 100%);
-      z-index: 200;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      padding: 16px; overflow: hidden;
+      position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+      background: #020103; z-index: 200; overflow: hidden;
+      display: flex; justify-content: center; align-items: flex-end;
     }
-
-    /* LỐC BÃO TUYẾT XOÁY PHÍA SAU BẢNG CẢNH BÁO */
-    .gate-blizzard-vortex {
-      position: absolute;
-      width: 130vw; height: 130vw; max-width: 750px; max-height: 750px;
-      border-radius: 50%;
-      background: 
-        radial-gradient(circle, rgba(200, 235, 255, 0.14) 0%, rgba(185, 10, 40, 0.12) 40%, transparent 70%);
-      filter: blur(18px);
-      animation: vortexSpin 9s linear infinite, vortexPulse 3.5s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes vortexSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes vortexPulse {
-      0% { transform: scale(0.88); opacity: 0.65; }
-      100% { transform: scale(1.12); opacity: 1; }
-    }
-
-    .gate-custom-stage {
-      position: relative;
-      z-index: 210;
-      width: 100%;
-      max-width: 450px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ẢNH BẢNG CẢNH BÁO ĐỘNG (file_000000000fa0821183912277a9d4f3b9.png) */
-    .warning-board-img-wrap {
-      width: 100%;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: boardStormFloat 3.6s ease-in-out infinite, boardFrostGlow 2.4s ease-in-out infinite alternate;
+    .warning-fullscreen-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center center;
+      transform-origin: center center;
+      animation: fullscreenAliveZoom 6.5s ease-in-out infinite alternate;
       will-change: transform, filter;
+      z-index: 1;
     }
-    .warning-board-img {
-      width: 100%;
-      max-height: 64vh;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      user-select: none;
+    @keyframes fullscreenAliveZoom {
+      0% { transform: scale(1.03) translateY(0px) rotate(0deg); filter: brightness(0.96) contrast(1.04) saturate(1.05); }
+      50% { transform: scale(1.07) translateY(-6px) rotate(0.4deg); filter: brightness(1.08) contrast(1.08) saturate(1.15) drop-shadow(0 0 25px rgba(255,30,70,0.4)); }
+      100% { transform: scale(1.1) translateY(4px) rotate(-0.4deg); filter: brightness(1) contrast(1.06) saturate(1.1); }
     }
-    @keyframes boardStormFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-      25% { transform: translateY(-8px) rotate(-1.1deg) scale(1.015); }
-      50% { transform: translateY(-3px) rotate(0.9deg) scale(1.02); }
-      75% { transform: translateY(-10px) rotate(-0.6deg) scale(1.01); }
+    /* Lớp hào quang băng máu nhấp nháy phủ trên ảnh full màn hình */
+    .gate-frost-aura-overlay {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: 
+        radial-gradient(circle at 50% 35%, transparent 35%, rgba(140, 0, 30, 0.22) 75%, rgba(4, 2, 8, 0.65) 100%),
+        linear-gradient(180deg, rgba(10, 5, 15, 0.25) 0%, transparent 25%, transparent 72%, rgba(5, 2, 8, 0.78) 100%);
+      animation: auraPulse 3s ease-in-out infinite alternate;
     }
-    @keyframes boardFrostGlow {
-      0% {
-        filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.95))
-                drop-shadow(0 0 18px rgba(255, 30, 70, 0.45))
-                drop-shadow(0 0 10px rgba(200, 235, 255, 0.3));
-      }
-      100% {
-        filter: drop-shadow(0 22px 45px rgba(0, 0, 0, 0.98))
-                drop-shadow(0 0 32px rgba(255, 42, 85, 0.85))
-                drop-shadow(0 0 22px rgba(210, 240, 255, 0.65));
-      }
-    }
+    @keyframes auraPulse { 0% { opacity: 0.7; } 100% { opacity: 1; } }
 
-    /* NÚT ĐỒNG Ý ĐỘNG (file_00000000dbe482119b00b2a07378d76b.png) */
+    /* Nút Đồng Ý đặt nổi trực tiếp trên phần dưới ảnh Full màn hình */
     .agree-btn-img-wrap {
-      margin-top: -12px;
-      width: 82%;
-      max-width: 330px;
-      background: transparent;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      position: relative;
-      z-index: 215;
-      padding: 6px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: agreeBtnHeartbeat 1.9s ease-in-out infinite;
-      transition: transform 0.2s ease, filter 0.2s ease;
+      position: relative; z-index: 220;
+      margin-bottom: 5.5vh;
+      width: 78vw; max-width: 340px;
+      background: transparent; border: none; outline: none; cursor: pointer;
+      padding: 0; display: flex; justify-content: center; align-items: center;
+      animation: agreeBtnHeartbeat 1.8s ease-in-out infinite;
       touch-action: manipulation;
     }
-    .agree-btn-img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-    }
+    .agree-btn-img { width: 100%; height: auto; object-fit: contain; display: block; pointer-events: none; }
     @keyframes agreeBtnHeartbeat {
       0%, 100% {
         transform: scale(1) translateY(0);
-        filter: drop-shadow(0 8px 20px rgba(0,0,0,0.9))
-                drop-shadow(0 0 15px rgba(255, 42, 85, 0.65));
+        filter: drop-shadow(0 10px 22px rgba(0,0,0,0.95)) drop-shadow(0 0 18px rgba(255, 42, 85, 0.75));
       }
       50% {
-        transform: scale(1.065) translateY(-3px);
-        filter: drop-shadow(0 12px 26px rgba(0,0,0,0.95))
-                drop-shadow(0 0 28px rgba(255, 42, 85, 0.98))
-                drop-shadow(0 0 16px rgba(220, 245, 255, 0.75));
+        transform: scale(1.07) translateY(-4px);
+        filter: drop-shadow(0 14px 28px rgba(0,0,0,0.98)) drop-shadow(0 0 32px rgba(255, 42, 85, 1)) drop-shadow(0 0 18px rgba(220, 245, 255, 0.85));
       }
     }
-    .agree-btn-img-wrap:hover, .agree-btn-img-wrap:active {
-      transform: scale(0.95) !important;
-      filter: brightness(1.25) drop-shadow(0 0 35px #ff2a55) drop-shadow(0 0 20px #fff) !important;
-    }
+    .agree-btn-img-wrap:active { transform: scale(0.94) !important; filter: brightness(1.3) drop-shadow(0 0 35px #fff) !important; }
 
     /* ================= 2. BỨC THƯ & MỘC PHÁP Y ================= */
-    #letter-screen {
-      position: fixed; inset: 0;
-      background: radial-gradient(circle at 50% 30%, rgba(25, 16, 28, 0.96) 0%, #040307 100%);
-      z-index: 150; display: none; justify-content: center; align-items: center;
-      padding: 18px; overflow-y: auto;
-      transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
-    }
-    .forensic-dossier-letter {
-      width: 100%; max-width: 540px;
-      background: linear-gradient(160deg, #f3eee6 0%, #e4dccf 100%);
-      border: 1px solid #b5a692; border-radius: 18px;
-      padding: 40px 32px 34px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.95), 0 0 35px rgba(200, 225, 255, 0.15);
-      position: relative; margin: auto; color: #1c171a;
-    }
-    .forensic-dossier-letter::after {
-      content: ""; position: absolute; inset: 8px;
-      border: 1px solid rgba(138, 0, 20, 0.22); border-radius: 12px; pointer-events: none;
-    }
-    .dossier-barcode {
-      font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
-      color: #5e4f47; letter-spacing: 1.5px; display: flex; justify-content: space-between;
-      border-bottom: 1px solid rgba(90, 70, 60, 0.35); padding-bottom: 10px; margin-bottom: 18px;
-    }
-    .dossier-headline h2 {
-      font-family: var(--font-display); font-weight: 700; font-style: italic;
-      font-size: 2.35rem; color: #1a0f13; margin-bottom: 4px;
-    }
-    .dossier-headline .sub {
-      font-family: var(--font-sans); font-size: 0.72rem; color: var(--crimson);
-      font-weight: 600; letter-spacing: 2px; margin-bottom: 18px; display: block;
-    }
-    .dossier-body {
-      font-family: var(--font-serif); font-size: 0.95rem; line-height: 1.78;
-      color: #2c2529; margin-bottom: 26px; text-align: justify;
-    }
-    .seal-permit-zone {
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
-      border-top: 1px dashed rgba(120, 100, 90, 0.45); padding-top: 22px;
-    }
-    .official-forensic-seal {
-      width: 140px; height: 140px; border-radius: 50%;
-      border: 3px double var(--crimson);
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      cursor: pointer; position: relative;
-      box-shadow: 0 6px 25px rgba(168, 0, 16, 0.25);
-      background: radial-gradient(circle, rgba(168, 0, 16, 0.1) 0%, transparent 75%);
-      transition: all 0.3s ease;
-    }
+    #letter-screen { position: fixed; inset: 0; background: radial-gradient(circle at 50% 30%, rgba(25, 16, 28, 0.96) 0%, #040307 100%); z-index: 150; display: none; justify-content: center; align-items: center; padding: 18px; overflow-y: auto; transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1); }
+    .forensic-dossier-letter { width: 100%; max-width: 540px; background: linear-gradient(160deg, #f3eee6 0%, #e4dccf 100%); border: 1px solid #b5a692; border-radius: 18px; padding: 40px 32px 34px; box-shadow: 0 30px 80px rgba(0,0,0,0.95), 0 0 35px rgba(200, 225, 255, 0.15); position: relative; margin: auto; color: #1c171a; }
+    .forensic-dossier-letter::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(138, 0, 20, 0.22); border-radius: 12px; pointer-events: none; }
+    .dossier-barcode { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: #5e4f47; letter-spacing: 1.5px; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(90, 70, 60, 0.35); padding-bottom: 10px; margin-bottom: 18px; }
+    .dossier-headline h2 { font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: 2.35rem; color: #1a0f13; margin-bottom: 4px; }
+    .dossier-headline .sub { font-family: var(--font-sans); font-size: 0.72rem; color: var(--crimson); font-weight: 600; letter-spacing: 2px; margin-bottom: 18px; display: block; }
+    .dossier-body { font-family: var(--font-serif); font-size: 0.95rem; line-height: 1.78; color: #2c2529; margin-bottom: 26px; text-align: justify; }
+    .seal-permit-zone { display: flex; flex-direction: column; align-items: center; gap: 12px; border-top: 1px dashed rgba(120, 100, 90, 0.45); padding-top: 22px; }
+    .official-forensic-seal { width: 140px; height: 140px; border-radius: 50%; border: 3px double var(--crimson); display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; position: relative; box-shadow: 0 6px 25px rgba(168, 0, 16, 0.25); background: radial-gradient(circle, rgba(168, 0, 16, 0.1) 0%, transparent 75%); transition: all 0.3s ease; }
     .official-forensic-seal:hover { transform: scale(1.04); }
     .seal-slamming { animation: stampSlamImpact 0.4s cubic-bezier(0.1, 0.9, 0.2, 1) forwards !important; }
-    @keyframes stampSlamImpact {
-      0% { transform: scale(2.8) rotate(-25deg); opacity: 0.3; }
-      60% { transform: scale(0.92) rotate(0deg); opacity: 1; border-color: #ff0000; box-shadow: 0 0 55px #ff0000; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; border-color: var(--crimson); }
-    }
+    @keyframes stampSlamImpact { 0% { transform: scale(2.8) rotate(-25deg); opacity: 0.3; } 60% { transform: scale(0.92) rotate(0deg); opacity: 1; border-color: #ff0000; box-shadow: 0 0 55px #ff0000; } 100% { transform: scale(1) rotate(0deg); opacity: 1; border-color: var(--crimson); } }
     .letter-rumble { animation: paperRumble 0.35s ease-out forwards; }
-    @keyframes paperRumble {
-      0%, 100% { transform: translateY(0); } 30% { transform: translateY(8px); } 60% { transform: translateY(-5px); }
-    }
-    .seal-svg-ring {
-      position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px);
-      animation: rotateStamp 24s linear infinite; pointer-events: none;
-    }
+    @keyframes paperRumble { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(8px); } 60% { transform: translateY(-5px); } }
+    .seal-svg-ring { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); animation: rotateStamp 24s linear infinite; pointer-events: none; }
     @keyframes rotateStamp { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .seal-center-text { text-align: center; z-index: 2; }
-    .seal-center-text .permit-tag {
-      font-family: var(--font-display); font-weight: 700; font-size: 0.98rem;
-      letter-spacing: 1.5px; color: var(--crimson); display: block;
-    }
-    .seal-center-text .status-tag {
-      font-family: var(--font-sans); font-size: 0.55rem; color: #333; font-weight: 700;
-      border-top: 1.5px solid var(--crimson); border-bottom: 1.5px solid var(--crimson);
-      padding: 2px 0; margin: 4px 0; display: block;
-    }
+    .seal-center-text .permit-tag { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; letter-spacing: 1.5px; color: var(--crimson); display: block; }
+    .seal-center-text .status-tag { font-family: var(--font-sans); font-size: 0.55rem; color: #333; font-weight: 700; border-top: 1.5px solid var(--crimson); border-bottom: 1.5px solid var(--crimson); padding: 2px 0; margin: 4px 0; display: block; }
     .seal-center-text .auth-code { font-family: var(--font-serif); font-style: italic; font-size: 0.68rem; color: #555; }
 
-    /* ================= 3. BẢNG ÁN MẠNG GOTHIC & 3 NÚT ĐIỀU HƯỚNG CÂN ĐỐI ================= */
-    #board-main {
-      display: none; min-height: 100vh;
-      padding: 30px 14px 110px; max-width: 1240px;
-      margin: 0 auto; position: relative; z-index: 20;
-    }
-    #thread-canvas {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 1; transform: translateZ(0);
-    }
-    .redesigned-header {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      margin-top: 52px; margin-bottom: 18px; position: relative; z-index: 10;
-    }
-    .winter-header-wreath {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 4px 16px; border-radius: 30px;
-      background: rgba(200, 225, 255, 0.07); border: 1px solid rgba(210, 230, 255, 0.22);
-      color: #d8e8ff; font-family: var(--font-display); font-style: italic;
-      font-size: 0.92rem; letter-spacing: 1.5px; margin-bottom: 8px;
-    }
-    .brand-headline {
-      font-family: var(--font-display); font-weight: 700;
-      font-size: clamp(1.85rem, 3.5vw, 2.7rem); letter-spacing: 1.5px; color: #fff;
-      margin-bottom: 6px; text-shadow: 0 4px 15px rgba(0,0,0,0.9), 0 0 22px rgba(255, 42, 85, 0.55);
-    }
-    .brand-sub {
-      font-family: var(--font-serif); font-style: italic; font-size: 0.85rem;
-      color: #c2bdd1; letter-spacing: 1px; margin-bottom: 18px;
-    }
+    /* ================= 3. BẢNG ÁN MẠNG GOTHIC ================= */
+    #board-main { display: none; min-height: 100vh; padding: 30px 14px 110px; max-width: 1240px; margin: 0 auto; position: relative; z-index: 20; }
+    #thread-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; transform: translateZ(0); }
+    .redesigned-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 52px; margin-bottom: 18px; position: relative; z-index: 10; }
+    .winter-header-wreath { display: inline-flex; align-items: center; gap: 10px; padding: 4px 16px; border-radius: 30px; background: rgba(200, 225, 255, 0.07); border: 1px solid rgba(210, 230, 255, 0.22); color: #d8e8ff; font-family: var(--font-display); font-style: italic; font-size: 0.92rem; letter-spacing: 1.5px; margin-bottom: 8px; }
+    .brand-headline { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.85rem, 3.5vw, 2.7rem); letter-spacing: 1.5px; color: #fff; margin-bottom: 6px; text-shadow: 0 4px 15px rgba(0,0,0,0.9), 0 0 22px rgba(255, 42, 85, 0.55); }
+    .brand-sub { font-family: var(--font-serif); font-style: italic; font-size: 0.85rem; color: #c2bdd1; letter-spacing: 1px; margin-bottom: 18px; }
 
-    .archive-navigation {
-      width: min(100%, 960px); margin: 6px auto 22px;
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px; position: relative; z-index: 15; align-items: stretch;
-    }
-    .archive-card {
-      position: relative; min-width: 0; height: 210px;
-      padding: 16px 12px 15px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      cursor: pointer; text-decoration: none; color: #f2dfe6;
-      background: radial-gradient(ellipse at 50% 20%, rgba(190, 35, 70, 0.18), transparent 70%),
-        linear-gradient(160deg, rgba(22, 14, 24, 0.75), rgba(10, 6, 14, 0.88));
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(220, 230, 250, 0.26); border-radius: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.2);
-      transition: transform 0.32s ease, border-color 0.3s, box-shadow 0.3s;
-    }
-    .archive-card::after {
-      content: ""; position: absolute; top: -4px; left: 14%; right: 14%; height: 8px;
-      background: radial-gradient(ellipse at center, rgba(240, 248, 255, 0.88) 0%, rgba(200, 225, 255, 0.4) 60%, transparent 100%);
-      border-radius: 50%; pointer-events: none;
-    }
-    .archive-card::before {
-      content: ""; position: absolute; inset: 6px; z-index: -1;
-      border: 1px solid rgba(235, 200, 215, 0.14); border-radius: 16px; pointer-events: none;
-    }
-    .card-index {
-      font-family: var(--font-display); font-style: italic; font-weight: 600;
-      font-size: 0.8rem; letter-spacing: 1.5px; color: var(--gold-baroque);
-    }
+    .archive-navigation { width: min(100%, 960px); margin: 6px auto 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; position: relative; z-index: 15; align-items: stretch; }
+    .archive-card { position: relative; min-width: 0; height: 210px; padding: 16px 12px 15px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; text-decoration: none; color: #f2dfe6; background: radial-gradient(ellipse at 50% 20%, rgba(190, 35, 70, 0.18), transparent 70%), linear-gradient(160deg, rgba(22, 14, 24, 0.75), rgba(10, 6, 14, 0.88)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(220, 230, 250, 0.26); border-radius: 22px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.2); transition: transform 0.32s ease, border-color 0.3s, box-shadow 0.3s; }
+    .archive-card::after { content: ""; position: absolute; top: -4px; left: 14%; right: 14%; height: 8px; background: radial-gradient(ellipse at center, rgba(240, 248, 255, 0.88) 0%, rgba(200, 225, 255, 0.4) 60%, transparent 100%); border-radius: 50%; pointer-events: none; }
+    .archive-card::before { content: ""; position: absolute; inset: 6px; z-index: -1; border: 1px solid rgba(235, 200, 215, 0.14); border-radius: 16px; pointer-events: none; }
+    .card-index { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 0.8rem; letter-spacing: 1.5px; color: var(--gold-baroque); }
     .card-decoration { width: 100%; height: 74px; display: flex; justify-content: center; align-items: center; }
     .custom-card-art-frame { width: 68px; height: 68px; display: flex; justify-content: center; align-items: center; }
-    .custom-card-art-frame img {
-      width: 100%; height: 100%; object-fit: contain;
-      filter: drop-shadow(0 4px 12px rgba(230, 0, 38, 0.55));
-      transition: transform 0.35s ease, filter 0.35s ease;
-    }
-    .archive-card:hover .custom-card-art-frame img, .archive-card.active .custom-card-art-frame img {
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 18px var(--crimson-bright)) drop-shadow(0 0 10px rgba(210, 235, 255, 0.6));
-    }
+    .custom-card-art-frame img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(230, 0, 38, 0.55)); transition: transform 0.35s ease, filter 0.35s ease; }
+    .archive-card:hover .custom-card-art-frame img, .archive-card.active .custom-card-art-frame img { transform: scale(1.1); filter: drop-shadow(0 0 18px var(--crimson-bright)) drop-shadow(0 0 10px rgba(210, 235, 255, 0.6)); }
     .card-content { width: 100%; text-align: center; }
-    .card-subtitle {
-      display: block; font-family: var(--font-sans); font-size: 0.6rem;
-      letter-spacing: 1.4px; color: #b8a6b5; margin-bottom: 3px; text-transform: uppercase;
-    }
-    .card-content h3 {
-      font-family: var(--font-display); font-size: clamp(0.95rem, 1.4vw, 1.22rem);
-      font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(228, 82, 126, 0.45);
-    }
-    .card-enter {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 5px 12px 0; border-top: 1px solid rgba(225, 235, 255, 0.18);
-      color: #f0b8c8; font-family: var(--font-serif); font-style: italic; font-size: 0.74rem; margin-top: 5px;
-    }
-    .archive-card:hover, .archive-card.active {
-      transform: translateY(-5px); border-color: rgba(230, 242, 255, 0.75);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 25px rgba(232, 72, 120, 0.35);
-    }
+    .card-subtitle { display: block; font-family: var(--font-sans); font-size: 0.6rem; letter-spacing: 1.4px; color: #b8a6b5; margin-bottom: 3px; text-transform: uppercase; }
+    .card-content h3 { font-family: var(--font-display); font-size: clamp(0.95rem, 1.4vw, 1.22rem); font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(228, 82, 126, 0.45); }
+    .card-enter { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 12px 0; border-top: 1px solid rgba(225, 235, 255, 0.18); color: #f0b8c8; font-family: var(--font-serif); font-style: italic; font-size: 0.74rem; margin-top: 5px; }
+    .archive-card:hover, .archive-card.active { transform: translateY(-5px); border-color: rgba(230, 242, 255, 0.75); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 25px rgba(232, 72, 120, 0.35); }
+    @media (max-width: 640px) { .archive-navigation { gap: 8px; } .archive-card { height: 176px; padding: 10px 6px; border-radius: 16px; } .card-decoration { height: 56px; } .custom-card-art-frame { width: 50px; height: 50px; } .card-content h3 { font-size: 0.82rem; } .card-subtitle { font-size: 0.5rem; } .card-enter { font-size: 0.64rem; } }
 
-    @media (max-width: 640px) {
-      .archive-navigation { gap: 8px; }
-      .archive-card { height: 176px; padding: 10px 6px; border-radius: 16px; }
-      .card-decoration { height: 56px; }
-      .custom-card-art-frame { width: 50px; height: 50px; }
-      .card-content h3 { font-size: 0.82rem; }
-      .card-subtitle { font-size: 0.5rem; }
-      .card-enter { font-size: 0.64rem; }
-    }
-
-    /* TÌM KIẾM & PHÂN TRANG */
     .dossier-search-wrapper { width: 100%; max-width: 480px; margin: 4px auto 16px; position: relative; z-index: 10; }
-    .search-input-field {
-      width: 100%; background: rgba(16, 11, 22, 0.85);
-      border: 1px solid rgba(215, 230, 255, 0.28); color: #fff;
-      padding: 12px 18px 12px 42px; border-radius: 30px;
-      font-family: var(--font-serif); font-style: italic; font-size: 0.86rem;
-      outline: none; backdrop-filter: blur(12px);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.75); transition: 0.3s;
-    }
+    .search-input-field { width: 100%; background: rgba(16, 11, 22, 0.85); border: 1px solid rgba(215, 230, 255, 0.28); color: #fff; padding: 12px 18px 12px 42px; border-radius: 30px; font-family: var(--font-serif); font-style: italic; font-size: 0.86rem; outline: none; backdrop-filter: blur(12px); box-shadow: 0 8px 25px rgba(0,0,0,0.75); transition: 0.3s; }
     .search-input-field:focus { border-color: var(--ice-frost); box-shadow: 0 0 20px rgba(255, 42, 85, 0.4); }
     .search-lens-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 0.95rem; color: #e2b8c6; pointer-events: none; }
 
     .pagination-bar { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 8px auto 18px; position: relative; z-index: 15; }
-    .page-nav-btn {
-      background: rgba(20, 14, 26, 0.85); border: 1px solid rgba(215, 230, 255, 0.25);
-      color: #d8d2e6; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
-      padding: 6px 16px; cursor: pointer; border-radius: 20px; transition: 0.25s;
-    }
+    .page-nav-btn { background: rgba(20, 14, 26, 0.85); border: 1px solid rgba(215, 230, 255, 0.25); color: #d8d2e6; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; padding: 6px 16px; cursor: pointer; border-radius: 20px; transition: 0.25s; }
     .page-nav-btn:hover:not(:disabled) { border-color: var(--ice-frost); color: #fff; }
     .page-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .page-indicator-text { font-family: var(--font-display); font-style: italic; font-size: 0.96rem; color: #e6e1f0; font-weight: 600; }
     .page-indicator-text span { color: var(--crimson-bright); font-weight: 700; }
 
     .mystery-hub-modern { text-align: center; margin: 4px auto 24px; position: relative; z-index: 10; width: fit-content; }
-    .question-core {
-      font-family: var(--font-display); font-style: italic; font-size: 4.1rem;
-      line-height: 1; color: var(--crimson-bright);
-      text-shadow: 0 0 30px var(--crimson-glow), 0 0 12px rgba(210, 235, 255, 0.4); position: relative;
-    }
-    .hub-pin-node {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 12px; height: 12px; border-radius: 50%; background: #fff;
-      box-shadow: 0 0 12px #fff, 0 0 22px var(--crimson-bright);
-    }
+    .question-core { font-family: var(--font-display); font-style: italic; font-size: 4.1rem; line-height: 1; color: var(--crimson-bright); text-shadow: 0 0 30px var(--crimson-glow), 0 0 12px rgba(210, 235, 255, 0.4); position: relative; }
+    .hub-pin-node { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px #fff, 0 0 22px var(--crimson-bright); }
 
-    /* ================= BẢNG HỒ SƠ CÂN ĐỐI & MƯỢT 60FPS ================= */
-    .conspiracy-board-wall {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px; position: relative; z-index: 10; margin-bottom: 40px; align-items: stretch;
-    }
-    @media (min-width: 768px) {
-      .conspiracy-board-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-    }
+    .conspiracy-board-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; position: relative; z-index: 10; margin-bottom: 40px; align-items: stretch; }
+    @media (min-width: 768px) { .conspiracy-board-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }
 
-    .polaroid-evidence-card {
-      background: linear-gradient(165deg, rgba(22, 16, 26, 0.92) 0%, rgba(11, 8, 15, 0.96) 100%);
-      border: 1px solid rgba(215, 230, 255, 0.22);
-      padding: 13px; border-radius: 16px;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.88), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-      position: relative; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.3s ease, box-shadow 0.3s, border-color 0.3s;
-      contain: layout style;
-    }
-    .polaroid-evidence-card::before {
-      content: ""; position: absolute; top: -5px; left: 16px; right: 16px; height: 9px;
-      background: radial-gradient(ellipse at 50% 50%, rgba(245, 250, 255, 0.9) 0%, rgba(205, 228, 255, 0.45) 65%, transparent 100%);
-      border-radius: 20px; pointer-events: none; z-index: 5;
-    }
-    .polaroid-evidence-card::after {
-      content: "❄"; position: absolute; top: 10px; right: 13px;
-      font-size: 0.75rem; color: rgba(220, 238, 255, 0.45); pointer-events: none; z-index: 6;
-    }
-    .polaroid-evidence-card:hover {
-      transform: translateY(-5px); z-index: 40 !important;
-      border-color: rgba(230, 242, 255, 0.8) !important;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.95), 0 0 24px rgba(255, 42, 85, 0.38) !important;
-    }
-    .polaroid-evidence-card.wanted-evidence-card {
-      border: 1px solid rgba(235, 65, 95, 0.78) !important;
-      box-shadow: 0 0 18px rgba(168, 0, 24, 0.4), 0 16px 36px rgba(0,0,0,0.92);
-    }
-    .wanted-red-notice-badge {
-      position: absolute; top: 20px; left: 20px;
-      background: linear-gradient(135deg, rgba(150, 0, 24, 0.95), rgba(85, 0, 14, 0.95));
-      color: #fff; font-family: var(--font-display); font-size: 0.65rem; font-weight: 700;
-      letter-spacing: 1.5px; padding: 3px 10px; border-radius: 20px;
-      border: 1px solid rgba(255, 190, 200, 0.65); z-index: 8; pointer-events: none;
-    }
-    .red-pushpin {
-      position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-      width: 12px; height: 12px; background: radial-gradient(circle at 35% 35%, #ff8da1, #d40026);
-      border-radius: 50%; box-shadow: 0 3px 8px rgba(0,0,0,0.9), 0 0 10px rgba(255, 42, 85, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.6); z-index: 7;
-    }
-    .polaroid-photo-frame {
-      width: 100%; aspect-ratio: 4 / 4.2; background: #07050a;
-      overflow: hidden; margin-bottom: 10px;
-      border: 1px solid rgba(220, 235, 255, 0.14); border-radius: 10px; position: relative;
-    }
-    .polaroid-photo-frame img {
-      width: 100%; height: 100%; object-fit: cover;
-      filter: grayscale(35%) contrast(1.12); transition: transform 0.4s ease, filter 0.3s ease;
-    }
+    .polaroid-evidence-card { background: linear-gradient(165deg, rgba(22, 16, 26, 0.92) 0%, rgba(11, 8, 15, 0.96) 100%); border: 1px solid rgba(215, 230, 255, 0.22); padding: 13px; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,0.88), inset 0 1px 1px rgba(255, 255, 255, 0.15); position: relative; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s ease, box-shadow 0.3s, border-color 0.3s; contain: layout style; }
+    .polaroid-evidence-card::before { content: ""; position: absolute; top: -5px; left: 16px; right: 16px; height: 9px; background: radial-gradient(ellipse at 50% 50%, rgba(245, 250, 255, 0.9) 0%, rgba(205, 228, 255, 0.45) 65%, transparent 100%); border-radius: 20px; pointer-events: none; z-index: 5; }
+    .polaroid-evidence-card::after { content: "❄"; position: absolute; top: 10px; right: 13px; font-size: 0.75rem; color: rgba(220, 238, 255, 0.45); pointer-events: none; z-index: 6; }
+    .polaroid-evidence-card:hover { transform: translateY(-5px); z-index: 40 !important; border-color: rgba(230, 242, 255, 0.8) !important; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.95), 0 0 24px rgba(255, 42, 85, 0.38) !important; }
+    .polaroid-evidence-card.wanted-evidence-card { border: 1px solid rgba(235, 65, 95, 0.78) !important; box-shadow: 0 0 18px rgba(168, 0, 24, 0.4), 0 16px 36px rgba(0,0,0,0.92); }
+    .wanted-red-notice-badge { position: absolute; top: 20px; left: 20px; background: linear-gradient(135deg, rgba(150, 0, 24, 0.95), rgba(85, 0, 14, 0.95)); color: #fff; font-family: var(--font-display); font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; padding: 3px 10px; border-radius: 20px; border: 1px solid rgba(255, 190, 200, 0.65); z-index: 8; pointer-events: none; }
+    .red-pushpin { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; background: radial-gradient(circle at 35% 35%, #ff8da1, #d40026); border-radius: 50%; box-shadow: 0 3px 8px rgba(0,0,0,0.9), 0 0 10px rgba(255, 42, 85, 0.8); border: 1px solid rgba(255, 255, 255, 0.6); z-index: 7; }
+    .polaroid-photo-frame { width: 100%; aspect-ratio: 4 / 4.2; background: #07050a; overflow: hidden; margin-bottom: 10px; border: 1px solid rgba(220, 235, 255, 0.14); border-radius: 10px; position: relative; }
+    .polaroid-photo-frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(35%) contrast(1.12); transition: transform 0.4s ease, filter 0.3s ease; }
     .polaroid-evidence-card:hover .polaroid-photo-frame img { filter: grayscale(0%) contrast(1.18); transform: scale(1.04); }
     .crosshair-corner-badge { position: absolute; bottom: 8px; right: 8px; width: 16px; height: 16px; pointer-events: none; opacity: 0.55; }
-    .polaroid-title {
-      font-family: var(--font-display); font-weight: 700; font-size: 1.14rem;
-      color: #fff; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .polaroid-meta {
-      font-family: var(--font-serif); font-style: italic; font-size: 0.72rem;
-      color: #d8a4b4; display: flex; justify-content: space-between; align-items: center;
-    }
-    .stamp-like-btn {
-      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-      color: #a8a0b8; font-size: 0.72rem; font-family: var(--font-sans);
-      padding: 2px 7px; border-radius: 12px; background: rgba(255, 255, 255, 0.04);
-    }
+    .polaroid-title { font-family: var(--font-display); font-weight: 700; font-size: 1.14rem; color: #fff; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .polaroid-meta { font-family: var(--font-serif); font-style: italic; font-size: 0.72rem; color: #d8a4b4; display: flex; justify-content: space-between; align-items: center; }
+    .stamp-like-btn { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: #a8a0b8; font-size: 0.72rem; font-family: var(--font-sans); padding: 2px 7px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
     .stamp-like-btn.liked { color: var(--crimson-bright); font-weight: 600; background: rgba(255, 42, 85, 0.14); }
     .stamp-like-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
     .stamp-like-btn.liked svg { fill: var(--crimson-bright); stroke: var(--crimson-bright); }
 
-    .card-links {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
-      margin-top: 9px; border-top: 1px solid rgba(220, 235, 255, 0.1); padding-top: 9px;
-    }
-    .link-tag {
-      text-align: center; font-family: var(--font-display); font-size: 0.76rem;
-      font-weight: 700; padding: 5px 0; text-decoration: none; border-radius: 20px; cursor: pointer; transition: 0.2s;
-    }
+    .card-links { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; border-top: 1px solid rgba(220, 235, 255, 0.1); padding-top: 9px; }
+    .link-tag { text-align: center; font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; padding: 5px 0; text-decoration: none; border-radius: 20px; cursor: pointer; transition: 0.2s; }
     .link-tag.plot-btn { border: 1px solid rgba(214, 180, 124, 0.45); color: #f2e2c4; background: rgba(214, 180, 124, 0.1); }
     .link-tag.plot-btn:hover { background: var(--gold-baroque); color: #140d10; }
     .link-tag.ggai { border: 1px solid rgba(255, 80, 115, 0.45); color: #ffb8c6; background: rgba(168, 0, 24, 0.16); }
     .link-tag.ggai:hover { background: var(--crimson); color: #fff; }
 
-    .ted-card-controls {
-      display: none; margin-top: 8px; padding-top: 8px;
-      border-top: 1px dashed rgba(230, 0, 38, 0.35); gap: 4px; flex-wrap: wrap;
-    }
+    .ted-card-controls { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(230, 0, 38, 0.35); gap: 4px; flex-wrap: wrap; }
     body.ted-illuminated .ted-card-controls { display: flex; }
-    .btn-card-edit, .btn-card-del, .btn-card-order {
-      flex: 1; padding: 4px 0; font-family: var(--font-sans); font-size: 0.6rem; font-weight: 600;
-      border: 1px solid rgba(255,255,255,0.15); background: rgba(30, 24, 36, 0.9);
-      color: #fff; cursor: pointer; text-align: center; border-radius: 7px;
-    }
+    .btn-card-edit, .btn-card-del, .btn-card-order { flex: 1; padding: 4px 0; font-family: var(--font-sans); font-size: 0.6rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.15); background: rgba(30, 24, 36, 0.9); color: #fff; cursor: pointer; text-align: center; border-radius: 7px; }
     .btn-card-order { background: rgba(45, 32, 16, 0.85); color: #f0c987; }
     .btn-card-del { background: rgba(138, 0, 20, 0.85); }
 
-    /* DIỄN ĐÀN PHẢN HỒI */
-    .discord-feedback-zone {
-      background: linear-gradient(165deg, rgba(22, 14, 24, 0.88) 0%, rgba(10, 7, 14, 0.95) 100%);
-      border: 1px solid rgba(215, 230, 255, 0.25); padding: 24px 20px; border-radius: 22px;
-      position: relative; z-index: 15; margin-top: 38px;
-      box-shadow: 0 20px 55px rgba(0,0,0,0.92); backdrop-filter: blur(14px);
-    }
-    .discord-feedback-zone::before {
-      content: ""; position: absolute; top: -5px; left: 10%; right: 10%; height: 9px;
-      background: radial-gradient(ellipse at center, rgba(240, 248, 255, 0.85) 0%, rgba(195, 225, 255, 0.35) 65%, transparent 100%);
-      border-radius: 50%; pointer-events: none;
-    }
-    .discord-channel-header {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid rgba(220, 235, 255, 0.12); padding-bottom: 12px; margin-bottom: 16px;
-      flex-wrap: wrap; gap: 10px;
-    }
+    .discord-feedback-zone { background: linear-gradient(165deg, rgba(22, 14, 24, 0.88) 0%, rgba(10, 7, 14, 0.95) 100%); border: 1px solid rgba(215, 230, 255, 0.25); padding: 24px 20px; border-radius: 22px; position: relative; z-index: 15; margin-top: 38px; box-shadow: 0 20px 55px rgba(0,0,0,0.92); backdrop-filter: blur(14px); }
+    .discord-feedback-zone::before { content: ""; position: absolute; top: -5px; left: 10%; right: 10%; height: 9px; background: radial-gradient(ellipse at center, rgba(240, 248, 255, 0.85) 0%, rgba(195, 225, 255, 0.35) 65%, transparent 100%); border-radius: 50%; pointer-events: none; }
+    .discord-channel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(220, 235, 255, 0.12); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .channel-title { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 8px; }
     .channel-title span { color: var(--crimson-bright); }
-    .btn-open-feedback-modal {
-      background: linear-gradient(135deg, #9e001a, #cf0026);
-      border: 1px solid rgba(255, 190, 205, 0.5); color: #fff;
-      font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
-      padding: 7px 16px; cursor: pointer; border-radius: 25px;
-    }
+    .btn-open-feedback-modal { background: linear-gradient(135deg, #9e001a, #cf0026); border: 1px solid rgba(255, 190, 205, 0.5); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; padding: 7px 16px; cursor: pointer; border-radius: 25px; }
     .discord-messages-list { display: flex; flex-direction: column; gap: 12px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
-    .discord-message-item {
-      display: flex; gap: 12px; background: rgba(24, 15, 28, 0.72);
-      padding: 12px 14px; border-radius: 14px;
-      border: 1px solid rgba(220, 235, 255, 0.1); border-left: 3px solid var(--crimson-bright);
-    }
+    .discord-message-item { display: flex; gap: 12px; background: rgba(24, 15, 28, 0.72); padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(220, 235, 255, 0.1); border-left: 3px solid var(--crimson-bright); }
     .discord-avatar-img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(220, 235, 255, 0.35); }
     .discord-msg-content { flex: 1; }
     .discord-author-line { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
@@ -694,225 +239,113 @@
     .btn-del-feedback { display: none; background: #8a0014; border: none; color: #fff; font-size: 0.62rem; padding: 3px 7px; cursor: pointer; border-radius: 8px; }
     body.ted-illuminated .btn-del-feedback { display: inline-block !important; }
 
-    /* MODALS (FEEDBACK, INSPECT, PLOT, EDIT, AUTH) */
-    #feedback-modal, .dossier-inspect-overlay, #plot-dossier-modal, .modal-overlay, #edit-dossier-modal {
-      position: fixed; inset: 0; background: rgba(4, 3, 8, 0.93);
-      backdrop-filter: blur(15px); display: none; justify-content: center; align-items: center; padding: 18px;
-    }
-    #feedback-modal { z-index: 320; }
-    .dossier-inspect-overlay { z-index: 300; }
-    #plot-dossier-modal { z-index: 350; }
-    .modal-overlay { z-index: 250; }
-    #edit-dossier-modal { z-index: 310; }
-
-    .dossier-inspect-card, .terminal-window {
-      width: 100%; max-width: 490px;
-      background: linear-gradient(165deg, #1a111b 0%, #0a060d 100%);
-      border: 1px solid rgba(220, 235, 255, 0.28); border-radius: 22px;
-      padding: 26px 22px; position: relative; max-height: 90vh; overflow-y: auto;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.98);
-    }
-    .inspect-classified-stamp {
-      font-family: var(--font-display); font-size: 0.74rem; color: #ff8ca1;
-      border: 1px solid rgba(255, 110, 135, 0.5); background: rgba(168, 0, 24, 0.15);
-      padding: 3px 12px; border-radius: 20px; font-weight: 700; display: inline-block; margin-bottom: 8px;
-    }
-    .close-inspect-btn, .close-plot-btn {
-      position: absolute; top: 15px; right: 16px;
-      background: rgba(255,255,255,0.08); border: none; width: 32px; height: 32px;
-      border-radius: 50%; color: #ccc; font-size: 1.3rem; cursor: pointer;
-    }
-    .ted-memo-note-box {
-      background: linear-gradient(160deg, #eee8dc 0%, #dfd6c7 100%);
-      border: 1px solid #b8ab99; border-radius: 12px; padding: 13px 15px; margin: 12px 0 14px; color: #1c1618;
-    }
-    .memo-note-header {
-      font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; color: #8a0e22;
-      margin-bottom: 5px; display: flex; justify-content: space-between;
-      border-bottom: 1px dashed rgba(138, 14, 34, 0.25); padding-bottom: 4px;
-    }
+    #feedback-modal, .dossier-inspect-overlay, #plot-dossier-modal, .modal-overlay, #edit-dossier-modal { position: fixed; inset: 0; background: rgba(4, 3, 8, 0.93); backdrop-filter: blur(15px); display: none; justify-content: center; align-items: center; padding: 18px; }
+    #feedback-modal { z-index: 320; } .dossier-inspect-overlay { z-index: 300; } #plot-dossier-modal { z-index: 350; } .modal-overlay { z-index: 250; } #edit-dossier-modal { z-index: 310; }
+    .dossier-inspect-card, .terminal-window { width: 100%; max-width: 490px; background: linear-gradient(165deg, #1a111b 0%, #0a060d 100%); border: 1px solid rgba(220, 235, 255, 0.28); border-radius: 22px; padding: 26px 22px; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.98); }
+    .inspect-classified-stamp { font-family: var(--font-display); font-size: 0.74rem; color: #ff8ca1; border: 1px solid rgba(255, 110, 135, 0.5); background: rgba(168, 0, 24, 0.15); padding: 3px 12px; border-radius: 20px; font-weight: 700; display: inline-block; margin-bottom: 8px; }
+    .close-inspect-btn, .close-plot-btn { position: absolute; top: 15px; right: 16px; background: rgba(255,255,255,0.08); border: none; width: 32px; height: 32px; border-radius: 50%; color: #ccc; font-size: 1.3rem; cursor: pointer; }
+    .ted-memo-note-box { background: linear-gradient(160deg, #eee8dc 0%, #dfd6c7 100%); border: 1px solid #b8ab99; border-radius: 12px; padding: 13px 15px; margin: 12px 0 14px; color: #1c1618; }
+    .memo-note-header { font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; color: #8a0e22; margin-bottom: 5px; display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(138, 14, 34, 0.25); padding-bottom: 4px; }
     .memo-note-body { font-family: var(--font-serif); font-style: italic; font-size: 0.88rem; line-height: 1.55; color: #241d20; }
-    .inspect-mugshot {
-      width: 100%; height: 240px; background: #050307;
-      border: 1px solid rgba(220, 235, 255, 0.2); border-radius: 14px;
-      margin: 10px 0 14px; overflow: hidden; position: relative;
-    }
+    .inspect-mugshot { width: 100%; height: 240px; background: #050307; border: 1px solid rgba(220, 235, 255, 0.2); border-radius: 14px; margin: 10px 0 14px; overflow: hidden; position: relative; }
     .inspect-mugshot img { width: 100%; height: 100%; object-fit: cover; }
-    .hazard-meter-line {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
-      font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; color: #ff94a8;
-    }
+    .hazard-meter-line { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; color: #ff94a8; }
     .hazard-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
     .hazard-fill { width: 85%; height: 100%; background: linear-gradient(90deg, #a80018, #ff2a55); }
     .inspect-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .inspect-actions a, .inspect-actions button {
-      text-align: center; padding: 10px 8px; font-family: var(--font-display);
-      font-size: 0.88rem; text-decoration: none; font-weight: 700; border-radius: 25px; cursor: pointer;
-    }
+    .inspect-actions a, .inspect-actions button { text-align: center; padding: 10px 8px; font-family: var(--font-display); font-size: 0.88rem; text-decoration: none; font-weight: 700; border-radius: 25px; cursor: pointer; }
     .btn-act-plot { background: rgba(214, 180, 124, 0.14); border: 1px solid var(--gold-baroque); color: #f5e4c3; }
     .btn-act-ggai { background: rgba(168, 0, 24, 0.22); border: 1px solid #ff6b88; color: #ffc2ce; }
 
-    .plot-scroll-paper {
-      width: 100%; max-width: 600px; max-height: 85vh;
-      background: linear-gradient(165deg, #f3ede2 0%, #e4d9c8 100%);
-      border: 1px solid #b5a48e; border-radius: 20px; padding: 32px 26px;
-      color: #1c1619; position: relative; display: flex; flex-direction: column;
-    }
-    .plot-scroll-header {
-      border-bottom: 1.5px solid rgba(60, 40, 45, 0.35); padding-bottom: 10px; margin-bottom: 16px;
-      display: flex; justify-content: space-between; align-items: flex-end; padding-right: 30px;
-    }
+    .plot-scroll-paper { width: 100%; max-width: 600px; max-height: 85vh; background: linear-gradient(165deg, #f3ede2 0%, #e4d9c8 100%); border: 1px solid #b5a48e; border-radius: 20px; padding: 32px 26px; color: #1c1619; position: relative; display: flex; flex-direction: column; }
+    .plot-scroll-header { border-bottom: 1.5px solid rgba(60, 40, 45, 0.35); padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; padding-right: 30px; }
     .plot-scroll-header h3 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: #1a0e12; }
     .plot-scroll-header span { font-family: var(--font-serif); font-style: italic; font-size: 0.82rem; color: var(--crimson); font-weight: 600; }
-    .plot-body-scroll-area {
-      overflow-y: auto; padding-right: 10px; font-family: var(--font-serif);
-      font-size: 0.95rem; line-height: 1.8; color: #261f22; text-align: justify; white-space: pre-wrap;
-    }
+    .plot-body-scroll-area { overflow-y: auto; padding-right: 10px; font-family: var(--font-serif); font-size: 0.95rem; line-height: 1.8; color: #261f22; text-align: justify; white-space: pre-wrap; }
 
     .field-wrap { margin-bottom: 12px; }
     .field-wrap label { display: block; font-family: var(--font-serif); font-style: italic; font-size: 0.78rem; color: #c7c0d6; margin-bottom: 5px; }
-    .field-wrap input, .field-wrap textarea {
-      width: 100%; background: rgba(8, 5, 12, 0.85); border: 1px solid rgba(220, 235, 255, 0.18);
-      border-radius: 12px; color: #fff; padding: 10px 12px; font-family: var(--font-serif); font-size: 0.86rem; outline: none;
-    }
+    .field-wrap input, .field-wrap textarea { width: 100%; background: rgba(8, 5, 12, 0.85); border: 1px solid rgba(220, 235, 255, 0.18); border-radius: 12px; color: #fff; padding: 10px 12px; font-family: var(--font-serif); font-size: 0.86rem; outline: none; }
     .wanted-checkbox-wrap { background: rgba(168, 0, 24, 0.12); border: 1px dashed rgba(255, 90, 120, 0.45); padding: 10px 12px; border-radius: 12px; }
     .custom-checkbox-label { display: flex; align-items: center; gap: 10px; cursor: pointer; color: #ff8ca1 !important; font-weight: 600; font-size: 0.76rem !important; }
-    #auth-alert-box {
-      display: none; background: rgba(230, 0, 38, 0.14); border: 1px solid var(--crimson);
-      border-radius: 10px; color: #ff8ca1; font-size: 0.78rem; padding: 8px; margin-bottom: 12px; text-align: center;
-    }
-    .btn-terminal-submit {
-      width: 100%; background: linear-gradient(135deg, #9e001a, #cf0026);
-      border: 1px solid rgba(255, 190, 205, 0.45); border-radius: 25px; color: #fff;
-      padding: 12px; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem;
-      letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
-    }
-    #ted-active-desk {
-      display: none; background: linear-gradient(165deg, rgba(26, 16, 26, 0.94), rgba(14, 9, 16, 0.96));
-      border: 1px solid rgba(220, 235, 255, 0.28); border-radius: 22px;
-      padding: 24px 20px; margin-bottom: 28px; position: relative; z-index: 15;
-    }
+    #auth-alert-box { display: none; background: rgba(230, 0, 38, 0.14); border: 1px solid var(--crimson); border-radius: 10px; color: #ff8ca1; font-size: 0.78rem; padding: 8px; margin-bottom: 12px; text-align: center; }
+    .btn-terminal-submit { width: 100%; background: linear-gradient(135deg, #9e001a, #cf0026); border: 1px solid rgba(255, 190, 205, 0.45); border-radius: 25px; color: #fff; padding: 12px; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
+    #ted-active-desk { display: none; background: linear-gradient(165deg, rgba(26, 16, 26, 0.94), rgba(14, 9, 16, 0.96)); border: 1px solid rgba(220, 235, 255, 0.28); border-radius: 22px; padding: 24px 20px; margin-bottom: 28px; position: relative; z-index: 15; }
   </style>
 </head>
 <body>
 
-  <!-- DẢI RÈM NHUNG, NHŨ BĂNG & Ụ TUYẾT -->
   <div class="top-velvet-drapery"></div>
   <svg class="top-icicle-garland" viewBox="0 0 1440 60" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="icicleGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="rgba(235, 245, 255, 0.85)"/>
-        <stop offset="60%" stop-color="rgba(180, 220, 255, 0.4)"/>
-        <stop offset="100%" stop-color="rgba(180, 220, 255, 0)"/>
-      </linearGradient>
-    </defs>
+    <defs><linearGradient id="icicleGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(235, 245, 255, 0.85)"/><stop offset="60%" stop-color="rgba(180, 220, 255, 0.4)"/><stop offset="100%" stop-color="rgba(180, 220, 255, 0)"/></linearGradient></defs>
     <path d="M0,0 L1440,0 L1440,12 L1410,36 L1385,14 L1360,48 L1335,12 L1300,28 L1270,10 L1240,52 L1210,15 L1175,34 L1145,12 L1110,45 L1080,14 L1045,30 L1015,10 L980,55 L950,15 L915,38 L885,12 L850,46 L820,14 L785,32 L755,10 L720,54 L690,14 L655,36 L625,12 L590,48 L560,15 L525,30 L495,12 L460,52 L430,14 L395,35 L365,10 L330,45 L300,15 L265,32 L235,12 L200,50 L170,14 L135,38 L105,12 L70,44 L40,15 L15,30 L0,12 Z" fill="url(#icicleGrad)"/>
   </svg>
-
   <svg class="bottom-snowdrift-overlay" viewBox="0 0 1440 70" preserveAspectRatio="none">
     <path d="M0,70 L0,38 Q120,14 260,36 T540,30 T840,40 T1140,26 T1440,38 L1440,70 Z" fill="rgba(195, 225, 255, 0.65)"/>
     <path d="M0,70 L0,48 Q180,28 360,46 T740,38 T1120,48 T1440,42 L1440,70 Z" fill="rgba(245, 250, 255, 0.55)"/>
   </svg>
 
-  <!-- ĐÈN TRẦN -->
   <div class="ceiling-lamp-fixture" id="ceiling-lamp">
     <div class="ceiling-lamp-chain"></div>
-    <div class="ceiling-lamp-img-wrap">
-      <img src="file_000000002b6c8209aa657cc551e48687.png" alt="Ceiling Lamp" class="ceiling-lamp-img">
-    </div>
+    <div class="ceiling-lamp-img-wrap"><img src="file_000000002b6c8209aa657cc551e48687.png" alt="Ceiling Lamp" class="ceiling-lamp-img"></div>
     <div class="ceiling-triangular-beam"></div>
   </div>
 
-  <!-- DẤU VẾT UV -->
   <div class="uv-glow-trace uv-trace-1">SITE 17-A // KẺ THỦ ÁC VẪN Ở ĐÂY // 1988</div>
   <div class="uv-glow-trace uv-trace-2">LIES. LIES. LIES. // CHẠY TRỐN VÔ ÍCH</div>
   <div class="uv-glow-trace uv-trace-3">EVIDENCE #042719 // KHÔNG MỘT AI SỐNG SÓT</div>
 
-  <!-- ================= JUMPSCARE MỚI: ÁC QUỶ BĂNG MÁU ĐÊM ĐÔNG ================= -->
+  <!-- JUMPSCARE ÁC QUỶ BĂNG MÁU ĐÊM ĐÔNG -->
   <div id="jumpscare-overlay">
     <svg class="ghost-face-svg" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Sừng băng gai góc đâm lên -->
       <path d="M65 55 L20 5 L45 75 Z" fill="#b8e8ff" stroke="#ff002b" stroke-width="2"/>
       <path d="M195 55 L240 5 L215 75 Z" fill="#b8e8ff" stroke="#ff002b" stroke-width="2"/>
       <path d="M95 35 L78 2 L112 32 Z" fill="#ff002b"/>
       <path d="M165 35 L182 2 L148 32 Z" fill="#ff002b"/>
-      <!-- Hộp sọ quỷ biến dạng -->
       <path d="M130 22 C65 22 32 72 35 148 C37 215 72 282 130 288 C188 282 223 215 225 148 C228 72 195 22 130 22 Z" fill="#070003" stroke="#ff002b" stroke-width="4"/>
-      <!-- Vết nứt băng máu trên trán -->
       <path d="M130 24 L124 65 L138 85 L128 115" stroke="#00e1ff" stroke-width="2.5"/>
-      <!-- Hốc mắt sâu hoắm & con ngươi băng đỏ rực -->
       <path d="M52 115 Q82 88 112 120 Q82 152 52 115 Z" fill="#000" stroke="#ff002b" stroke-width="3"/>
-      <circle cx="84" cy="118" r="11" fill="#ff002b"/>
-      <circle cx="84" cy="118" r="4" fill="#e0f8ff"/>
+      <circle cx="84" cy="118" r="11" fill="#ff002b"/><circle cx="84" cy="118" r="4" fill="#e0f8ff"/>
       <path d="M148 120 Q178 88 208 115 Q178 152 148 120 Z" fill="#000" stroke="#ff002b" stroke-width="3"/>
-      <circle cx="176" cy="118" r="11" fill="#ff002b"/>
-      <circle cx="176" cy="118" r="4" fill="#e0f8ff"/>
-      <!-- Máu chảy từ hốc mắt -->
+      <circle cx="176" cy="118" r="11" fill="#ff002b"/><circle cx="176" cy="118" r="4" fill="#e0f8ff"/>
       <path d="M80 134 L76 175 M88 134 L92 165 M172 134 L168 170 M180 134 L184 180" stroke="#ff002b" stroke-width="3" stroke-linecap="round"/>
-      <!-- Miệng ngoác rộng đầy răng nanh băng nhọn hoắt -->
       <path d="M58 188 Q130 155 202 188 Q185 272 130 275 Q75 272 58 188 Z" fill="#1a0006" stroke="#ff002b" stroke-width="3.5"/>
-      <!-- Hàm răng nanh trên & dưới -->
-      <polygon points="72,186 80,222 88,184" fill="#e6f7ff"/>
-      <polygon points="92,183 102,232 112,180" fill="#e6f7ff"/>
-      <polygon points="118,179 130,238 142,179" fill="#ffccd5"/>
-      <polygon points="148,180 158,232 168,183" fill="#e6f7ff"/>
-      <polygon points="172,184 180,222 188,186" fill="#e6f7ff"/>
-      <polygon points="84,258 94,218 104,264" fill="#ffd6de"/>
-      <polygon points="116,268 130,215 144,268" fill="#e6f7ff"/>
-      <polygon points="156,264 166,218 176,258" fill="#ffd6de"/>
+      <polygon points="72,186 80,222 88,184" fill="#e6f7ff"/><polygon points="92,183 102,232 112,180" fill="#e6f7ff"/>
+      <polygon points="118,179 130,238 142,179" fill="#ffccd5"/><polygon points="148,180 158,232 168,183" fill="#e6f7ff"/>
+      <polygon points="172,184 180,222 188,186" fill="#e6f7ff"/><polygon points="84,258 94,218 104,264" fill="#ffd6de"/>
+      <polygon points="116,268 130,215 144,268" fill="#e6f7ff"/><polygon points="156,264 166,218 176,258" fill="#ffd6de"/>
     </svg>
   </div>
 
-  <!-- NHẠC NỀN NOIR -->
   <audio id="noir-ambient-audio" preload="auto"></audio>
-
   <div class="spotlight-layer" id="spotlight"></div>
   <canvas id="fog-canvas"></canvas>
   <canvas id="ember-canvas"></canvas>
 
-  <!-- BẢNG CÔNG TẮC ĐIỀU KHIỂN -->
   <div class="top-switchboard">
     <div class="tactical-btn" id="btn-toggle-uv"><span>UV // BLACKLIGHT</span></div>
     <div class="tactical-btn" id="btn-toggle-light"><span>ROOM LIGHT</span></div>
-    <div class="tactical-btn" id="btn-toggle-audio">
-      <div class="tape-reel-dot"></div>
-      <span id="tape-state-label">TAPE // NOIR</span>
-    </div>
+    <div class="tactical-btn" id="btn-toggle-audio"><div class="tape-reel-dot"></div><span id="tape-state-label">TAPE // NOIR</span></div>
     <div class="tactical-btn admin-badge" id="btn-open-terminal"><span>TED // CIPHER</span></div>
   </div>
 
-  <!-- ================= 1. CỔNG 18+ DÙNG ẢNH BẢNG CẢNH BÁO & NÚT ĐỒNG Ý ĐỘNG CỦA MÀY ================= -->
+  <!-- 1. CỔNG 18+ FULL MÀN HÌNH 100% + NÚT ĐỒNG Ý ĐỘNG -->
   <section id="gate-18">
-    <div class="gate-blizzard-vortex"></div>
-
-    <div class="gate-custom-stage">
-      <!-- Bảng cảnh báo động -->
-      <div class="warning-board-img-wrap">
-        <img src="file_000000000fa0821183912277a9d4f3b9.png" alt="Bảng Cảnh Báo 18+" class="warning-board-img">
-      </div>
-
-      <!-- Nút đồng ý động -->
-      <button type="button" class="agree-btn-img-wrap" id="btn-pass-gate" aria-label="Đồng ý trên 18 tuổi">
-        <img src="file_00000000dbe482119b00b2a07378d76b.png" alt="Đồng Ý" class="agree-btn-img">
-      </button>
-    </div>
+    <img src="file_000000000fa0821183912277a9d4f3b9.png" alt="18+ Warning Fullscreen" class="warning-fullscreen-bg">
+    <div class="gate-frost-aura-overlay"></div>
+    <button type="button" class="agree-btn-img-wrap" id="btn-pass-gate" aria-label="Đồng ý trên 18 tuổi">
+      <img src="file_00000000dbe482119b00b2a07378d76b.png" alt="Đồng Ý" class="agree-btn-img">
+    </button>
   </section>
 
   <!-- 2. BỨC THƯ & MỘC PHÁP Y -->
   <section id="letter-screen">
     <div class="forensic-dossier-letter" id="letter-paper-elm">
-      <div class="dossier-barcode">
-        <span>MEMORANDUM // DEPT-04 // WINTER</span>
-        <span>STATUS: CLASSIFIED</span>
-      </div>
-      <div class="dossier-headline">
-        <h2>Welcome to California</h2>
-        <span class="sub">CHIEF CUSTODIAN OF RECORDS: TED</span>
-      </div>
+      <div class="dossier-barcode"><span>MEMORANDUM // DEPT-04 // WINTER</span><span>STATUS: CLASSIFIED</span></div>
+      <div class="dossier-headline"><h2>Welcome to California</h2><span class="sub">CHIEF CUSTODIAN OF RECORDS: TED</span></div>
       <div class="dossier-body">
         Chào mừng bạn đã bước vào hệ thống điều tra đen của California giữa mùa đông lạnh giá. Mọi bức ảnh, vết nứt tâm thần và chuỗi sự kiện tại đây đều là <em>những manh mối còn sót lại từ bóng tối</em>. Mỗi nạn nhân và kẻ thủ ác đều được nối với nhau qua một sợi chỉ định mệnh.
-        <br><br>
-        <span style="color:var(--crimson); font-weight:600; font-style: italic;">"Trust the facts, not the rumors. Not every story has a happy ending."</span>
+        <br><br><span style="color:var(--crimson); font-weight:600; font-style: italic;">"Trust the facts, not the rumors. Not every story has a happy ending."</span>
       </div>
       <div class="seal-permit-zone">
         <div class="official-forensic-seal" id="art-seal">
@@ -920,11 +353,7 @@
             <circle cx="50" cy="50" r="46" stroke="var(--crimson)" stroke-width="1.8" fill="none" stroke-dasharray="3, 2.5"/>
             <circle cx="50" cy="50" r="39" stroke="var(--crimson)" stroke-width="1" fill="none"/>
           </svg>
-          <div class="seal-center-text">
-            <span class="permit-tag">AUTHORIZED</span>
-            <span class="status-tag">BUREAU CLASSIFIED</span>
-            <span class="auth-code">DOC.CA-098</span>
-          </div>
+          <div class="seal-center-text"><span class="permit-tag">AUTHORIZED</span><span class="status-tag">BUREAU CLASSIFIED</span><span class="auth-code">DOC.CA-098</span></div>
         </div>
         <div style="font-family:var(--font-display); font-style:italic; font-size:0.85rem; color:#5a4d46; font-weight:700; margin-top:4px;">[ Chạm mộc pháp y để mở kho hồ sơ ]</div>
       </div>
@@ -934,7 +363,6 @@
   <!-- 3. BẢNG ÁN MẠNG GOTHIC -->
   <main id="board-main">
     <canvas id="thread-canvas"></canvas>
-
     <div class="redesigned-header">
       <div class="winter-header-wreath">❄ Winter Solstice Archive // Snow & Blood ❄</div>
       <h2 class="brand-headline">ĐẠI TỘI VÙNG CALIFORNIA</h2>
@@ -943,44 +371,18 @@
       <nav class="archive-navigation">
         <div class="archive-card active" data-filter="all">
           <span class="card-index">SEC. 01</span>
-          <div class="card-decoration">
-            <div class="custom-card-art-frame">
-              <img src="file_00000000945882119969a7fad4be7c5f(1).png" alt="Tất Cả Hồ Sơ">
-            </div>
-          </div>
-          <div class="card-content">
-            <span class="card-subtitle">CLASSIFIED ARCHIVES</span>
-            <h3>TẤT CẢ HỒ SƠ</h3>
-            <div class="card-enter"><b>Khám phá</b> <span>❄</span></div>
-          </div>
+          <div class="card-decoration"><div class="custom-card-art-frame"><img src="file_00000000945882119969a7fad4be7c5f(1).png" alt="Tất Cả Hồ Sơ"></div></div>
+          <div class="card-content"><span class="card-subtitle">CLASSIFIED ARCHIVES</span><h3>TẤT CẢ HỒ SƠ</h3><div class="card-enter"><b>Khám phá</b> <span>❄</span></div></div>
         </div>
-
         <div class="archive-card" data-filter="Active">
           <span class="card-index">SEC. 02</span>
-          <div class="card-decoration">
-            <div class="custom-card-art-frame">
-              <img src="file_00000000945882119969a7fad4be7c5f(2).png" alt="Lệnh Truy Nã">
-            </div>
-          </div>
-          <div class="card-content">
-            <span class="card-subtitle">RED NOTICE</span>
-            <h3>LỆNH TRUY NÃ</h3>
-            <div class="card-enter"><b>Truy vết</b> <span>❄</span></div>
-          </div>
+          <div class="card-decoration"><div class="custom-card-art-frame"><img src="file_00000000945882119969a7fad4be7c5f(2).png" alt="Lệnh Truy Nã"></div></div>
+          <div class="card-content"><span class="card-subtitle">RED NOTICE</span><h3>LỆNH TRUY NÃ</h3><div class="card-enter"><b>Truy vết</b> <span>❄</span></div></div>
         </div>
-
         <a href="https://www.facebook.com/share/14vr42JqQwu/" target="_blank" class="archive-card">
           <span class="card-index">SEC. 03</span>
-          <div class="card-decoration">
-            <div class="custom-card-art-frame">
-              <img src="file_000000002cdc81f8b44a8728c0a9f22e.png" alt="Trạm Của Ted">
-            </div>
-          </div>
-          <div class="card-content">
-            <span class="card-subtitle">DISPATCH HQ</span>
-            <h3>TRẠM CỦA TED</h3>
-            <div class="card-enter"><b>Kết nối</b> <span>↗</span></div>
-          </div>
+          <div class="card-decoration"><div class="custom-card-art-frame"><img src="file_000000002cdc81f8b44a8728c0a9f22e.png" alt="Trạm Của Ted"></div></div>
+          <div class="card-content"><span class="card-subtitle">DISPATCH HQ</span><h3>TRẠM CỦA TED</h3><div class="card-enter"><b>Kết nối</b> <span>↗</span></div></div>
         </a>
       </nav>
 
@@ -996,57 +398,29 @@
       </div>
     </div>
 
-    <!-- KHU VỰC ĐĂNG HỒ SƠ TED -->
     <section id="ted-active-desk">
       <h4 style="font-family:var(--font-display); color:var(--crimson-bright); font-size:1.4rem; margin-bottom:14px;">// ĐÍNH HỒ SƠ MỚI [QUYỀN CHỦ: TED]</h4>
       <form id="create-dossier-form">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div class="field-wrap">
-            <label>Mã hồ sơ:</label>
-            <input type="text" id="in-code" required placeholder="CA-01">
-          </div>
-          <div class="field-wrap">
-            <label>Tên nhân vật / đối tượng:</label>
-            <input type="text" id="in-name" required placeholder="Tên nhân vật">
-          </div>
+          <div class="field-wrap"><label>Mã hồ sơ:</label><input type="text" id="in-code" required placeholder="CA-01"></div>
+          <div class="field-wrap"><label>Tên nhân vật / đối tượng:</label><input type="text" id="in-name" required placeholder="Tên nhân vật"></div>
         </div>
-        <div class="field-wrap">
-          <label>Tải ảnh Chân dung (Chuẩn HD sắc nét không méo):</label>
-          <input type="file" id="in-file" accept="image/*" required>
-        </div>
+        <div class="field-wrap"><label>Tải ảnh Chân dung (Chuẩn HD sắc nét không méo):</label><input type="file" id="in-file" accept="image/*" required></div>
         <div class="field-wrap wanted-checkbox-wrap">
-          <label class="custom-checkbox-label">
-            <input type="checkbox" id="in-is-wanted">
-            <span>⚠️ LIỆT VÀO DIỆN TRUY NÃ ĐẶC BIỆT (XUẤT HIỆN Ở THẺ LỆNH TRUY NÃ)</span>
-          </label>
+          <label class="custom-checkbox-label"><input type="checkbox" id="in-is-wanted"><span>⚠️ LIỆT VÀO DIỆN TRUY NÃ ĐẶC BIỆT (XUẤT HIỆN Ở THẺ LỆNH TRUY NÃ)</span></label>
         </div>
-        <div class="field-wrap">
-          <label>Cốt truyện / Văn án vụ án (Bản giấy điều tra cuộn dọc):</label>
-          <textarea id="in-plot" rows="4" placeholder="Nhập diễn biến vụ án, tiểu sử, manh mối chi tiết tại đây..."></textarea>
-        </div>
+        <div class="field-wrap"><label>Cốt truyện / Văn án vụ án (Bản giấy điều tra cuộn dọc):</label><textarea id="in-plot" rows="4" placeholder="Nhập diễn biến vụ án, tiểu sử, manh mối chi tiết tại đây..."></textarea></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div class="field-wrap">
-            <label>Link GGAI (nếu có):</label>
-            <input type="url" id="in-ggai" placeholder="https://aistudio.google.com/...">
-          </div>
-          <div class="field-wrap">
-            <label>Tags (phân cách bằng dấu phẩy):</label>
-            <input type="text" id="in-tags" placeholder="Hi, Beaumont, Site 17-A">
-          </div>
+          <div class="field-wrap"><label>Link GGAI (nếu có):</label><input type="url" id="in-ggai" placeholder="https://aistudio.google.com/..."></div>
+          <div class="field-wrap"><label>Tags (phân cách bằng dấu phẩy):</label><input type="text" id="in-tags" placeholder="Hi, Beaumont, Site 17-A"></div>
         </div>
-        <div class="field-wrap">
-          <label>Ghi chú khám nghiệm (Hiện trên giấy note của Ted):</label>
-          <textarea id="in-desc" rows="2" placeholder="Ghi chép khám nghiệm hiện trường..."></textarea>
-        </div>
+        <div class="field-wrap"><label>Ghi chú khám nghiệm (Hiện trên giấy note của Ted):</label><textarea id="in-desc" rows="2" placeholder="Ghi chép khám nghiệm hiện trường..."></textarea></div>
         <button type="submit" class="btn-terminal-submit" id="btn-upload-submit">+ GHIM HỒ SƠ LÊN BẢNG (LƯU FIREBASE VĨNH VIỄN)</button>
       </form>
     </section>
 
     <div class="mystery-hub-modern">
-      <div class="question-core">
-        ?
-        <div class="hub-pin-node" id="hub-pin"></div>
-      </div>
+      <div class="question-core">?<div class="hub-pin-node" id="hub-pin"></div></div>
       <div style="font-family:var(--font-display); font-style:italic; font-size:0.85rem; color:var(--text-dim); letter-spacing:2px; margin-top:4px;">SITE 17-A // WINTER NEXUS</div>
     </div>
 
@@ -1061,55 +435,34 @@
     </section>
   </main>
 
-  <!-- MODAL PLOT -->
   <div id="plot-dossier-modal">
     <div class="plot-scroll-paper">
       <button class="close-plot-btn" id="btn-close-plot">&times;</button>
-      <div class="plot-scroll-header">
-        <h3 id="plot-scroll-title">VĂN ÁN ĐIỀU TRA</h3>
-        <span id="plot-scroll-code">CA-01</span>
-      </div>
+      <div class="plot-scroll-header"><h3 id="plot-scroll-title">VĂN ÁN ĐIỀU TRA</h3><span id="plot-scroll-code">CA-01</span></div>
       <div class="plot-body-scroll-area" id="plot-scroll-body">Đang tải nội dung văn án...</div>
     </div>
   </div>
 
-  <!-- MODAL FEEDBACK -->
   <div id="feedback-modal">
     <div class="terminal-window">
       <button style="position:absolute; top:14px; right:16px; background:none; border:none; color:#aaa; font-size:1.5rem; cursor:pointer;" id="btn-close-feedback">&times;</button>
       <h4 style="font-family:var(--font-display); font-size:1.4rem; color:#fff; margin-bottom:12px;">✦ Gửi Phản Hồi Đêm Đông</h4>
-      <div class="field-wrap">
-        <label>Tên / Bí danh của bạn:</label>
-        <input type="text" id="fb-user-name" required placeholder="Nhập bí danh của bạn...">
-      </div>
-      <div class="field-wrap">
-        <label>Nội dung manh mối / Cảm nghĩ:</label>
-        <textarea id="fb-user-msg" rows="3" required placeholder="Chia sẻ suy luận của bạn..."></textarea>
-      </div>
+      <div class="field-wrap"><label>Tên / Bí danh của bạn:</label><input type="text" id="fb-user-name" required placeholder="Nhập bí danh của bạn..."></div>
+      <div class="field-wrap"><label>Nội dung manh mối / Cảm nghĩ:</label><textarea id="fb-user-msg" rows="3" required placeholder="Chia sẻ suy luận của bạn..."></textarea></div>
       <button type="button" class="btn-terminal-submit" id="btn-send-feedback">ĐĂNG VÀO DIỄN ĐÀN</button>
     </div>
   </div>
 
-  <!-- MODAL XEM CHI TIẾT -->
   <div class="dossier-inspect-overlay" id="inspect-modal">
     <div class="dossier-inspect-card">
       <button class="close-inspect-btn" id="btn-close-inspect">&times;</button>
       <div class="inspect-classified-stamp">❄ CONFIDENTIAL // BUREAU LEVEL 4</div>
       <div style="font-family:var(--font-serif); font-style:italic; font-size:0.82rem; color:var(--crimson-bright); font-weight:600;" id="ins-code">CA-XXXX</div>
       <h3 style="font-family:var(--font-display); font-size:1.8rem; color:#fff; margin-bottom:4px;" id="ins-name">NAME</h3>
-      <div class="hazard-meter-line">
-        <span>THREAT LEVEL:</span>
-        <div class="hazard-bar"><div class="hazard-fill"></div></div>
-        <span>GRADE IV</span>
-      </div>
-      <div class="inspect-mugshot">
-        <img id="ins-img" src="" alt="Mugshot" loading="lazy" decoding="async">
-      </div>
+      <div class="hazard-meter-line"><span>THREAT LEVEL:</span><div class="hazard-bar"><div class="hazard-fill"></div></div><span>GRADE IV</span></div>
+      <div class="inspect-mugshot"><img id="ins-img" src="" alt="Mugshot" loading="lazy" decoding="async"></div>
       <div class="ted-memo-note-box">
-        <div class="memo-note-header">
-          <span>TED'S FIELD NOTES // CLASSIFIED</span>
-          <span>EVIDENCE PIN</span>
-        </div>
+        <div class="memo-note-header"><span>TED'S FIELD NOTES // CLASSIFIED</span><span>EVIDENCE PIN</span></div>
         <div class="memo-note-body" id="ins-desc">Chưa có ghi chú hiện trường.</div>
       </div>
       <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:8px; font-family:var(--font-serif); font-style:italic;" id="ins-tags"></div>
@@ -1120,7 +473,6 @@
     </div>
   </div>
 
-  <!-- MODAL CHỈNH SỬA HỒ SƠ -->
   <div id="edit-dossier-modal">
     <div class="terminal-window">
       <button style="position:absolute; top:14px; right:16px; background:none; border:none; color:#aaa; font-size:1.5rem; cursor:pointer;" id="btn-close-edit">&times;</button>
@@ -1130,10 +482,7 @@
       <div class="field-wrap"><label>Tên nhân vật:</label><input type="text" id="edit-name"></div>
       <div class="field-wrap"><label>Tải ảnh mới để thay thế (để trống nếu giữ ảnh cũ):</label><input type="file" id="edit-file" accept="image/*"></div>
       <div class="field-wrap wanted-checkbox-wrap">
-        <label class="custom-checkbox-label">
-          <input type="checkbox" id="edit-is-wanted">
-          <span>⚠️ LIỆT VÀO DIỆN TRUY NÃ ĐẶC BIỆT (XUẤT HIỆN Ở THẺ LỆNH TRUY NÃ)</span>
-        </label>
+        <label class="custom-checkbox-label"><input type="checkbox" id="edit-is-wanted"><span>⚠️ LIỆT VÀO DIỆN TRUY NÃ ĐẶC BIỆT (XUẤT HIỆN Ở THẺ LỆNH TRUY NÃ)</span></label>
       </div>
       <div class="field-wrap"><label>Cốt truyện / Văn án vụ án:</label><textarea id="edit-plot" rows="4"></textarea></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -1145,7 +494,6 @@
     </div>
   </div>
 
-  <!-- MODAL ĐĂNG NHẬP TED -->
   <div class="modal-overlay" id="auth-overlay">
     <div class="terminal-window">
       <button style="position:absolute; top:14px; right:16px; background:none; border:none; color:#aaa; font-size:1.5rem; cursor:pointer;" id="btn-close-auth">&times;</button>
@@ -1161,14 +509,11 @@
   </div>
 
   <script>
-    /* ================= 1. ENGINE BÃO TUYẾT GIÓ THỔI + SƯƠNG MÙ + TINH LINH + TÀN TRO (SIÊU MƯỢT 60FPS) ================= */
     const fogCanvas = document.getElementById('fog-canvas');
     const fogCtx = fogCanvas.getContext('2d');
     const emberCanvas = document.getElementById('ember-canvas');
     const emberCtx = emberCanvas.getContext('2d');
-
     let viewW = window.innerWidth, viewH = window.innerHeight;
-    let pointerX = viewW / 2, pointerY = viewH / 2;
 
     function resizeCanvases() {
       viewW = window.innerWidth; viewH = window.innerHeight;
@@ -1178,50 +523,36 @@
     window.addEventListener('resize', resizeCanvases, { passive: true });
     resizeCanvases();
 
-    const fogs = Array.from({ length: 16 }, () => ({
-      x: Math.random() * viewW, y: Math.random() * viewH,
-      r: 75 + Math.random() * 100, dx: (Math.random() - 0.5) * 0.3, dy: (Math.random() - 0.5) * 0.2,
-      alpha: 0.03 + Math.random() * 0.04
+    const fogs = Array.from({ length: 15 }, () => ({
+      x: Math.random() * viewW, y: Math.random() * viewH, r: 75 + Math.random() * 95,
+      dx: (Math.random() - 0.5) * 0.3, dy: (Math.random() - 0.5) * 0.2, alpha: 0.03 + Math.random() * 0.04
     }));
-
-    // Bão tuyết dày đặc có gió thổi mạnh
-    const snowflakes = Array.from({ length: 85 }, () => ({
-      x: Math.random() * viewW, y: Math.random() * viewH,
-      r: 1 + Math.random() * 3.2,
-      vy: 1.1 + Math.random() * 2.4,
-      vxFactor: 0.7 + Math.random() * 1.4,
-      phase: Math.random() * Math.PI * 2,
-      alpha: 0.35 + Math.random() * 0.65
+    const snowflakes = Array.from({ length: 90 }, () => ({
+      x: Math.random() * viewW, y: Math.random() * viewH, r: 1 + Math.random() * 3.2,
+      vy: 1.2 + Math.random() * 2.5, vxFactor: 0.8 + Math.random() * 1.5,
+      phase: Math.random() * Math.PI * 2, alpha: 0.35 + Math.random() * 0.65
     }));
-
-    const embers = Array.from({ length: 22 }, () => ({
-      x: Math.random() * viewW, y: Math.random() * viewH,
-      r: 1.2 + Math.random() * 2.2, dy: -(0.45 + Math.random() * 0.8),
-      dx: (Math.random() - 0.5) * 0.4, alpha: 0.3 + Math.random() * 0.6
+    const embers = Array.from({ length: 20 }, () => ({
+      x: Math.random() * viewW, y: Math.random() * viewH, r: 1.2 + Math.random() * 2.2,
+      dy: -(0.45 + Math.random() * 0.8), dx: (Math.random() - 0.5) * 0.4, alpha: 0.3 + Math.random() * 0.6
     }));
-
     const spirits = Array.from({ length: 6 }, (_, i) => ({
-      x: Math.random() * viewW, y: Math.random() * viewH,
-      vx: (Math.random() - 0.5) * 1.3, vy: (Math.random() - 0.5) * 1.1,
-      size: 3.5 + (i % 3) * 1.2, wing: Math.random() * 6.28,
-      isIce: i % 2 === 0
+      x: Math.random() * viewW, y: Math.random() * viewH, vx: (Math.random() - 0.5) * 1.3,
+      vy: (Math.random() - 0.5) * 1.1, size: 3.5 + (i % 3) * 1.2, wing: Math.random() * 6.28, isIce: i % 2 === 0
     }));
 
     const spotlight = document.getElementById('spotlight');
     function updateSpotlight(x, y) {
-      pointerX = x; pointerY = y;
       spotlight.style.setProperty('--spot-x', `${x}px`);
       spotlight.style.setProperty('--spot-y', `${y}px`);
     }
     window.addEventListener('mousemove', (e) => updateSpotlight(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches[0]) updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (e.touches[0]) updateSpotlight(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
     let windClock = 0;
     function drawAtmosphereLoop() {
-      windClock += 0.022;
-      const windGustX = Math.sin(windClock * 0.8) * 2.2 + Math.cos(windClock * 0.35) * 1.1;
+      windClock += 0.024;
+      const windGustX = Math.sin(windClock * 0.85) * 2.4 + Math.cos(windClock * 0.35) * 1.2;
 
       fogCtx.clearRect(0, 0, viewW, viewH);
       for (let i = 0; i < fogs.length; i++) {
@@ -1230,31 +561,23 @@
         if (p.x < -p.r) p.x = viewW + p.r; else if (p.x > viewW + p.r) p.x = -p.r;
         if (p.y < -p.r) p.y = viewH + p.r; else if (p.y > viewH + p.r) p.y = -p.r;
         const g = fogCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, `rgba(215, 230, 250, ${p.alpha})`);
-        g.addColorStop(1, 'rgba(215, 230, 250, 0)');
-        fogCtx.fillStyle = g;
-        fogCtx.beginPath(); fogCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fogCtx.fill();
+        g.addColorStop(0, `rgba(215, 230, 250, ${p.alpha})`); g.addColorStop(1, 'rgba(215, 230, 250, 0)');
+        fogCtx.fillStyle = g; fogCtx.beginPath(); fogCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fogCtx.fill();
       }
 
       emberCtx.clearRect(0, 0, viewW, viewH);
-
-      // Vẽ bão tuyết thổi xiên theo gió
       emberCtx.fillStyle = '#edf6ff';
       for (let i = 0; i < snowflakes.length; i++) {
         const s = snowflakes[i];
         s.phase += 0.04;
-        const vx = windGustX * s.vxFactor + Math.sin(s.phase) * 0.6;
-        s.x += vx; s.y += s.vy;
+        s.x += windGustX * s.vxFactor + Math.sin(s.phase) * 0.65;
+        s.y += s.vy;
         if (s.y > viewH + 10) { s.y = -10; s.x = Math.random() * viewW; }
         if (s.x > viewW + 10) s.x = -10; else if (s.x < -10) s.x = viewW + 10;
-
         emberCtx.globalAlpha = s.alpha;
-        emberCtx.beginPath();
-        emberCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        emberCtx.fill();
+        emberCtx.beginPath(); emberCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); emberCtx.fill();
       }
 
-      // Vẽ tàn tro đỏ
       emberCtx.fillStyle = '#ff2a55';
       for (let i = 0; i < embers.length; i++) {
         const e = embers[i];
@@ -1265,13 +588,11 @@
         emberCtx.beginPath(); emberCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2); emberCtx.fill();
       }
 
-      // Vẽ tinh linh mùa đông bay lượn
       emberCtx.globalAlpha = 1;
       for (let i = 0; i < spirits.length; i++) {
         const sp = spirits[i];
-        sp.wing += 0.2;
-        sp.vx += Math.sin(windClock + i) * 0.03;
-        sp.vy += Math.cos(windClock * 0.9 + i) * 0.03;
+        sp.wing += 0.22;
+        sp.vx += Math.sin(windClock + i) * 0.03; sp.vy += Math.cos(windClock * 0.9 + i) * 0.03;
         const spd = Math.hypot(sp.vx, sp.vy) || 1;
         if (spd > 1.6) { sp.vx = (sp.vx / spd) * 1.6; sp.vy = (sp.vy / spd) * 1.6; }
         sp.x += sp.vx; sp.y += sp.vy;
@@ -1281,49 +602,35 @@
         const glowR = sp.size * 4;
         const g = emberCtx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, glowR);
         if (sp.isIce) {
-          g.addColorStop(0, 'rgba(235, 250, 255, 0.95)');
-          g.addColorStop(0.4, 'rgba(150, 215, 255, 0.35)');
-          g.addColorStop(1, 'rgba(150, 215, 255, 0)');
+          g.addColorStop(0, 'rgba(235, 250, 255, 0.95)'); g.addColorStop(0.4, 'rgba(150, 215, 255, 0.35)'); g.addColorStop(1, 'rgba(150, 215, 255, 0)');
         } else {
-          g.addColorStop(0, 'rgba(255, 220, 230, 0.95)');
-          g.addColorStop(0.4, 'rgba(255, 42, 85, 0.35)');
-          g.addColorStop(1, 'rgba(255, 42, 85, 0)');
+          g.addColorStop(0, 'rgba(255, 220, 230, 0.95)'); g.addColorStop(0.4, 'rgba(255, 42, 85, 0.35)'); g.addColorStop(1, 'rgba(255, 42, 85, 0)');
         }
-        emberCtx.fillStyle = g;
-        emberCtx.beginPath(); emberCtx.arc(sp.x, sp.y, glowR, 0, Math.PI * 2); emberCtx.fill();
+        emberCtx.fillStyle = g; emberCtx.beginPath(); emberCtx.arc(sp.x, sp.y, glowR, 0, Math.PI * 2); emberCtx.fill();
 
         const wingSpan = Math.sin(sp.wing) * (sp.size * 2.2);
         emberCtx.strokeStyle = sp.isIce ? 'rgba(220, 245, 255, 0.7)' : 'rgba(255, 160, 185, 0.7)';
         emberCtx.lineWidth = 1.2;
-        emberCtx.beginPath();
-        emberCtx.moveTo(sp.x - sp.size * 2, sp.y - wingSpan);
-        emberCtx.lineTo(sp.x, sp.y);
-        emberCtx.lineTo(sp.x + sp.size * 2, sp.y - wingSpan);
-        emberCtx.stroke();
+        emberCtx.beginPath(); emberCtx.moveTo(sp.x - sp.size * 2, sp.y - wingSpan); emberCtx.lineTo(sp.x, sp.y); emberCtx.lineTo(sp.x + sp.size * 2, sp.y - wingSpan); emberCtx.stroke();
       }
-
       requestAnimationFrame(drawAtmosphereLoop);
     }
     drawAtmosphereLoop();
 
-    /* ================= 2. HỆ THỐNG ÂM THANH & PLAYLIST ================= */
     let audioCtx = null;
     function initAudioContext() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
-
     const TRACK_PLAYLIST = [
       "Stract_Shiloh_Dynasty_feat._Burgettii_-_Losing_Interest_Remix_(mp3.pm).mp3",
       "I Monster - Who Is She (Lyrics) Immortal She Return To Me [TikTok Song].mp3",
       "Lizz_Robinett_-_Hide_and_Seek_(mp3.pm).aac",
       "Gesaffelstein_-_Aleph_slowed_reverb_(mp3.pm).mp3"
     ];
-
     let currentTrackIdx = Math.floor(Math.random() * TRACK_PLAYLIST.length);
     const noirAudio = document.getElementById('noir-ambient-audio');
-    let isMusicPlaying = false;
-    let isUserExplicitlyPaused = false;
+    let isMusicPlaying = false, isUserExplicitlyPaused = false;
     const btnToggleAudio = document.getElementById('btn-toggle-audio');
     const tapeStateLabel = document.getElementById('tape-state-label');
 
@@ -1331,17 +638,14 @@
       initAudioContext();
       noirAudio.src = TRACK_PLAYLIST[currentTrackIdx];
       noirAudio.volume = 0.8;
-      const playPromise = noirAudio.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          isMusicPlaying = true;
-          isUserExplicitlyPaused = false;
-          btnToggleAudio.classList.add('active');
-          tapeStateLabel.innerText = "TAPE // PLAYING";
+      const p = noirAudio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          isMusicPlaying = true; isUserExplicitlyPaused = false;
+          btnToggleAudio.classList.add('active'); tapeStateLabel.innerText = "TAPE // PLAYING";
         }).catch(() => {});
       }
     }
-
     function switchNextRandomTrack() {
       if (TRACK_PLAYLIST.length > 1) {
         let nextIdx;
@@ -1350,22 +654,16 @@
       }
       playRandomTrack();
     }
-
     noirAudio.addEventListener('ended', switchNextRandomTrack);
     noirAudio.addEventListener('error', () => setTimeout(switchNextRandomTrack, 500));
 
     btnToggleAudio.addEventListener('click', (e) => {
-      e.stopPropagation();
-      playMechClickSound();
+      e.stopPropagation(); playMechClickSound();
       if (isMusicPlaying) {
-        isUserExplicitlyPaused = true;
-        noirAudio.pause();
-        isMusicPlaying = false;
-        btnToggleAudio.classList.remove('active');
-        tapeStateLabel.innerText = "TAPE // OFF";
+        isUserExplicitlyPaused = true; noirAudio.pause(); isMusicPlaying = false;
+        btnToggleAudio.classList.remove('active'); tapeStateLabel.innerText = "TAPE // OFF";
       } else {
-        isUserExplicitlyPaused = false;
-        playRandomTrack();
+        isUserExplicitlyPaused = false; playRandomTrack();
       }
     });
 
@@ -1377,87 +675,56 @@
 
     function playViolentJumpscareSound() {
       initAudioContext();
-      const subOsc = audioCtx.createOscillator();
-      const subGain = audioCtx.createGain();
-      subOsc.type = 'sine';
-      subOsc.frequency.setValueAtTime(175, audioCtx.currentTime);
+      const subOsc = audioCtx.createOscillator(), subGain = audioCtx.createGain();
+      subOsc.type = 'sine'; subOsc.frequency.setValueAtTime(175, audioCtx.currentTime);
       subOsc.frequency.exponentialRampToValueAtTime(18, audioCtx.currentTime + 0.52);
-      subGain.gain.setValueAtTime(1, audioCtx.currentTime);
-      subGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
-      subOsc.connect(subGain); subGain.connect(audioCtx.destination);
-      subOsc.start(); subOsc.stop(audioCtx.currentTime + 0.55);
+      subGain.gain.setValueAtTime(1, audioCtx.currentTime); subGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+      subOsc.connect(subGain); subGain.connect(audioCtx.destination); subOsc.start(); subOsc.stop(audioCtx.currentTime + 0.55);
 
-      const screechOsc = audioCtx.createOscillator();
-      const screechGain = audioCtx.createGain();
-      screechOsc.type = 'sawtooth';
-      screechOsc.frequency.setValueAtTime(1550, audioCtx.currentTime);
-      screechOsc.frequency.exponentialRampToValueAtTime(75, audioCtx.currentTime + 0.48);
-      screechGain.gain.setValueAtTime(0.95, audioCtx.currentTime);
-      screechGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.52);
-      screechOsc.connect(screechGain); screechGain.connect(audioCtx.destination);
-      screechOsc.start(); screechOsc.stop(audioCtx.currentTime + 0.52);
+      const scOsc = audioCtx.createOscillator(), scGain = audioCtx.createGain();
+      scOsc.type = 'sawtooth'; scOsc.frequency.setValueAtTime(1550, audioCtx.currentTime);
+      scOsc.frequency.exponentialRampToValueAtTime(75, audioCtx.currentTime + 0.48);
+      scGain.gain.setValueAtTime(0.95, audioCtx.currentTime); scGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.52);
+      scOsc.connect(scGain); scGain.connect(audioCtx.destination); scOsc.start(); scOsc.stop(audioCtx.currentTime + 0.52);
     }
-
     function playStampImpactSound() {
       initAudioContext();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(140, audioCtx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(18, audioCtx.currentTime + 0.48);
-      gain.gain.setValueAtTime(1, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.52);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.52);
+      gain.gain.setValueAtTime(1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.52);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.52);
     }
-
     function playMechClickSound() {
       initAudioContext();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(450, audioCtx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.08);
     }
-
     function playLightSwitchSound() {
       initAudioContext();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.4, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.1);
     }
-
     function playCameraShutterSound() {
       initAudioContext();
-      const bufferSize = audioCtx.sampleRate * 0.06;
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const output = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
-      const whiteNoise = audioCtx.createBufferSource();
-      whiteNoise.buffer = buffer;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass'; filter.frequency.value = 1800;
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+      const bSize = audioCtx.sampleRate * 0.06, buf = audioCtx.createBuffer(1, bSize, audioCtx.sampleRate);
+      const out = buf.getChannelData(0);
+      for (let i = 0; i < bSize; i++) out[i] = Math.random() * 2 - 1;
+      const wn = audioCtx.createBufferSource(); wn.buffer = buf;
+      const filter = audioCtx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 1800;
+      const gain = audioCtx.createGain(); gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.06);
-      whiteNoise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-      whiteNoise.start();
+      wn.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); wn.start();
     }
 
-    /* ================= 3. ĐỒNG BỘ FIREBASE ================= */
     const FIREBASE_DB_URL = "https://ften2-bdaff-default-rtdb.asia-southeast1.firebasedatabase.app";
     const MASTER_KEY = "TED_PERMANENT_IMMORTAL_VAULT";
-
     let dossiers = JSON.parse(localStorage.getItem(MASTER_KEY)) || [];
     let feedbacks = JSON.parse(localStorage.getItem('TED_PERMANENT_FEEDBACKS')) || [];
 
@@ -1471,9 +738,7 @@
             feedbacks = vault.feedbacks ? (Array.isArray(vault.feedbacks) ? vault.feedbacks : Object.values(vault.feedbacks)) : [];
             localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
             localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
-            currentFilteredList = dossiers;
-            renderCurrentView();
-            renderFeedbacks();
+            currentFilteredList = dossiers; renderCurrentView(); renderFeedbacks();
           }
         }
       } catch (err) {}
@@ -1484,15 +749,12 @@
       const sse = new EventSource(`${FIREBASE_DB_URL}/california_vault.json`);
       sse.addEventListener('put', (e) => {
         try {
-          const streamData = JSON.parse(e.data);
-          if (streamData && streamData.path === '/' && streamData.data) {
-            dossiers = streamData.data.cases || [];
-            feedbacks = streamData.data.feedbacks || [];
+          const s = JSON.parse(e.data);
+          if (s && s.path === '/' && s.data) {
+            dossiers = s.data.cases || []; feedbacks = s.data.feedbacks || [];
             localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
             localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
-            currentFilteredList = dossiers;
-            renderCurrentView();
-            renderFeedbacks();
+            currentFilteredList = dossiers; renderCurrentView(); renderFeedbacks();
           }
         } catch(err){}
       });
@@ -1501,14 +763,12 @@
     async function pushMasterVaultToFirebase() {
       try {
         await fetch(`${FIREBASE_DB_URL}/california_vault.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ cases: dossiers, feedbacks: feedbacks, lastUpdated: Date.now() })
         });
       } catch (err) {}
     }
 
-    /* ================= 4. MỞ CỔNG 18+ & JUMPSCARE MỚI ================= */
     const gate18 = document.getElementById('gate-18');
     const btnPassGate = document.getElementById('btn-pass-gate');
     const letterScreen = document.getElementById('letter-screen');
@@ -1521,7 +781,6 @@
       initAudioContext();
       playViolentJumpscareSound();
       jumpscareOverlay.classList.add('strobe-violent-active');
-
       setTimeout(() => {
         playRandomTrack();
         gate18.style.display = 'none';
@@ -1537,7 +796,6 @@
       playStampImpactSound();
       artSeal.classList.add('seal-slamming');
       letterPaperElm.classList.add('letter-rumble');
-
       setTimeout(() => {
         if (!isMusicPlaying) playRandomTrack();
         letterScreen.style.transform = "translateY(-100%)";
@@ -1549,11 +807,8 @@
       }, 500);
     });
 
-    /* ================= 5. PHÂN TRANG & VẼ BẢNG HỒ SƠ (DÙNG DOCUMENT FRAGMENT CHỐNG LAG) ================= */
     const ITEMS_PER_PAGE = 8;
-    let currentPage = 1;
-    let currentFilteredList = dossiers;
-
+    let currentPage = 1, currentFilteredList = dossiers;
     const btnPrevPage = document.getElementById('btn-prev-page');
     const btnNextPage = document.getElementById('btn-next-page');
     const currentPageNum = document.getElementById('current-page-num');
@@ -1564,40 +819,26 @@
       const totalPages = Math.max(1, Math.ceil(currentFilteredList.length / ITEMS_PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
       if (currentPage < 1) currentPage = 1;
-
-      currentPageNum.innerText = currentPage;
-      totalPageNum.innerText = totalPages;
-      btnPrevPage.disabled = (currentPage === 1);
-      btnNextPage.disabled = (currentPage === totalPages);
-
+      currentPageNum.innerText = currentPage; totalPageNum.innerText = totalPages;
+      btnPrevPage.disabled = (currentPage === 1); btnNextPage.disabled = (currentPage === totalPages);
       const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-      const paginatedItems = currentFilteredList.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-      renderCasesWall(paginatedItems, startIndex);
+      renderCasesWall(currentFilteredList.slice(startIndex, startIndex + ITEMS_PER_PAGE), startIndex);
     }
 
     btnPrevPage.addEventListener('click', () => {
-      if (currentPage > 1) {
-        playMechClickSound(); currentPage--; renderCurrentView();
-        window.scrollTo({ top: 300, behavior: 'smooth' });
-      }
+      if (currentPage > 1) { playMechClickSound(); currentPage--; renderCurrentView(); window.scrollTo({ top: 300, behavior: 'smooth' }); }
     });
-
     btnNextPage.addEventListener('click', () => {
       const totalPages = Math.ceil(currentFilteredList.length / ITEMS_PER_PAGE);
-      if (currentPage < totalPages) {
-        playMechClickSound(); currentPage++; renderCurrentView();
-        window.scrollTo({ top: 300, behavior: 'smooth' });
-      }
+      if (currentPage < totalPages) { playMechClickSound(); currentPage++; renderCurrentView(); window.scrollTo({ top: 300, behavior: 'smooth' }); }
     });
 
     function renderCasesWall(itemsToRender, globalOffset) {
       casesWall.innerHTML = "";
       if (itemsToRender.length === 0) {
         casesWall.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: #999; font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; padding: 40px 0;">[ Chưa có hồ sơ nào được lưu trữ trên Firebase ]</div>`;
-        renderRedThreads();
-        return;
+        renderRedThreads(); return;
       }
-
       const frag = document.createDocumentFragment();
       itemsToRender.forEach((item, localIdx) => {
         const actualIdx = globalOffset + localIdx;
@@ -1605,7 +846,6 @@
         const isLiked = localStorage.getItem('cali_liked_' + item.code + '_' + item.name);
         const isWanted = (item.isWanted === true) || (item.tags && item.tags.some(t => t.toLowerCase() === 'active' || t.toLowerCase().includes('truy nã')));
         card.className = "polaroid-evidence-card" + (isWanted ? " wanted-evidence-card" : "");
-
         card.innerHTML = `
           ${isWanted ? `<div class="wanted-red-notice-badge">RED NOTICE</div>` : ''}
           <div class="red-pushpin pin-node"></div>
@@ -1620,4 +860,162 @@
           <div class="polaroid-meta">
             <span>Mã: ${item.code}</span>
             <div class="stamp-like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLikeChar(${actualIdx}, event)">
-              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>${item.likes || 0}</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <button type="button" class="link-tag plot-btn" onclick="openPlotDossier(${actualIdx}, event)">Văn Án</button>
+            <a href="${item.ggai}" target="_blank" class="link-tag ggai" onclick="event.stopPropagation()">GGAI</a>
+          </div>
+          <div class="ted-card-controls">
+            <button class="btn-card-order" onclick="moveCaseOrder(${actualIdx}, -1, event)">▲ LÊN</button>
+            <button class="btn-card-order" onclick="moveCaseOrder(${actualIdx}, 1, event)">▼ XUỐNG</button>
+            <button class="btn-card-edit" onclick="openEditModal(${actualIdx}, event)">✏️ SỬA</button>
+            <button class="btn-card-del" onclick="deleteCase(${actualIdx}, event)">🗑️ XOÁ</button>
+          </div>
+        `;
+        card.addEventListener('click', () => inspectDossier(item));
+        frag.appendChild(card);
+      });
+      casesWall.appendChild(frag);
+      renderRedThreads();
+    }
+
+    window.moveCaseOrder = async function(idx, direction, event) {
+      event.stopPropagation();
+      if (!isTedLoggedIn) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= dossiers.length) return;
+      playMechClickSound();
+      const temp = dossiers[idx]; dossiers[idx] = dossiers[targetIdx]; dossiers[targetIdx] = temp;
+      localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
+      currentFilteredList = dossiers; renderCurrentView();
+      await pushMasterVaultToFirebase();
+    };
+
+    window.toggleLikeChar = function(idx, event) {
+      event.stopPropagation(); playMechClickSound();
+      const item = dossiers[idx];
+      const key = 'cali_liked_' + item.code + '_' + item.name;
+      if (!localStorage.getItem(key)) { item.likes = (item.likes || 0) + 1; localStorage.setItem(key, 'true'); }
+      else { item.likes = Math.max(0, (item.likes || 1) - 1); localStorage.removeItem(key); }
+      localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
+      renderCurrentView(); pushMasterVaultToFirebase();
+    };
+
+    const navCards = document.querySelectorAll('.archive-card');
+    navCards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.hasAttribute('href')) return;
+        playMechClickSound();
+        navCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const filter = card.getAttribute('data-filter');
+        currentPage = 1;
+        if (filter === 'all') currentFilteredList = dossiers;
+        else if (filter === 'Active') currentFilteredList = dossiers.filter(c => c.isWanted === true || (c.tags && c.tags.some(t => t.toLowerCase() === 'active' || t.toLowerCase().includes('truy nã'))));
+        renderCurrentView();
+      });
+    });
+
+    const caseSearchInput = document.getElementById('case-search-input');
+    caseSearchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      currentPage = 1;
+      if (!q) currentFilteredList = dossiers;
+      else currentFilteredList = dossiers.filter(c => c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || (c.tags && c.tags.some(t => t.toLowerCase().includes(q))));
+      renderCurrentView();
+    });
+
+    const inspectModal = document.getElementById('inspect-modal');
+    const btnCloseInspect = document.getElementById('btn-close-inspect');
+    let currentInspectedCase = null;
+
+    function inspectDossier(data) {
+      playCameraShutterSound();
+      currentInspectedCase = data;
+      document.getElementById('ins-code').innerText = data.code;
+      document.getElementById('ins-name').innerText = data.name;
+      document.getElementById('ins-img').src = data.img;
+      document.getElementById('ins-tags').innerText = data.tags ? data.tags.map(t => `#${t.trim()}`).join(' ') : "";
+      document.getElementById('ins-desc').innerText = data.desc || "Không có ghi chú thêm.";
+      document.getElementById('ins-link-ggai').href = data.ggai;
+      inspectModal.style.display = 'flex';
+    }
+    btnCloseInspect.addEventListener('click', () => { playMechClickSound(); inspectModal.style.display = 'none'; });
+    document.getElementById('btn-inspect-plot-open').addEventListener('click', () => {
+      if (currentInspectedCase) displayPlotModal(currentInspectedCase.name, currentInspectedCase.code, currentInspectedCase.plot);
+    });
+
+    const plotDossierModal = document.getElementById('plot-dossier-modal');
+    const btnClosePlot = document.getElementById('btn-close-plot');
+    window.openPlotDossier = function(idx, event) {
+      event.stopPropagation(); playMechClickSound();
+      const item = dossiers[idx];
+      displayPlotModal(item.name, item.code, item.plot);
+    };
+    function displayPlotModal(name, code, plotContent) {
+      document.getElementById('plot-scroll-title').innerText = name;
+      document.getElementById('plot-scroll-code').innerText = "Mã: " + code;
+      const bodyElm = document.getElementById('plot-scroll-body');
+      if (!plotContent || plotContent.trim() === "" || plotContent === "#") {
+        bodyElm.innerText = "Chưa có nội dung văn án hoặc cốt truyện được ghi chép cho đối tượng này.";
+      } else if (plotContent.startsWith("http://") || plotContent.startsWith("https://")) {
+        bodyElm.innerHTML = `Văn án được lưu trữ tại liên kết ngoài:<br><br><a href="${plotContent}" target="_blank" style="color:var(--crimson); font-weight:bold; word-break:break-all;">[ TRUY CẬP TÀI LIỆU GỐC ↗ ]</a>`;
+      } else {
+        bodyElm.innerText = plotContent;
+      }
+      plotDossierModal.style.display = 'flex';
+    }
+    btnClosePlot.addEventListener('click', () => { playMechClickSound(); plotDossierModal.style.display = 'none'; });
+
+    const threadCanvas = document.getElementById('thread-canvas');
+    const threadCtx = threadCanvas.getContext('2d');
+    let threadAnimFrame = null;
+
+    function renderRedThreads() {
+      if (boardMain.style.display !== 'block') return;
+      if (threadAnimFrame) cancelAnimationFrame(threadAnimFrame);
+      threadAnimFrame = requestAnimationFrame(() => {
+        threadCanvas.width = boardMain.scrollWidth;
+        threadCanvas.height = boardMain.scrollHeight;
+        threadCtx.clearRect(0, 0, threadCanvas.width, threadCanvas.height);
+        const hubPin = document.getElementById('hub-pin');
+        if (!hubPin) return;
+        const hubRect = hubPin.getBoundingClientRect();
+        const boardRect = boardMain.getBoundingClientRect();
+        const hubX = hubRect.left - boardRect.left + hubRect.width / 2;
+        const hubY = hubRect.top - boardRect.top + hubRect.height / 2;
+        const pins = document.querySelectorAll('.pin-node');
+        const pinCoords = [];
+        pins.forEach(pin => {
+          const r = pin.getBoundingClientRect();
+          pinCoords.push({ x: r.left - boardRect.left + r.width / 2, y: r.top - boardRect.top + r.height / 2 });
+        });
+        pinCoords.forEach(pos => {
+          threadCtx.beginPath(); threadCtx.moveTo(hubX, hubY);
+          threadCtx.quadraticCurveTo((hubX + pos.x) / 2, (hubY + pos.y) / 2 + 12, pos.x, pos.y);
+          threadCtx.strokeStyle = "rgba(185, 10, 35, 0.72)"; threadCtx.lineWidth = 1.5; threadCtx.stroke();
+        });
+        for (let i = 0; i < pinCoords.length; i++) {
+          for (let j = i + 1; j < pinCoords.length; j++) {
+            if (Math.abs(i - j) === 1 || (i % 2 === 0 && j === i + 2)) {
+              threadCtx.beginPath(); threadCtx.moveTo(pinCoords[i].x, pinCoords[i].y); threadCtx.lineTo(pinCoords[j].x, pinCoords[j].y);
+              threadCtx.strokeStyle = "rgba(185, 10, 35, 0.32)"; threadCtx.lineWidth = 1.1; threadCtx.stroke();
+            }
+          }
+        }
+      });
+    }
+    window.addEventListener('resize', renderRedThreads, { passive: true });
+
+    const feedbackModal = document.getElementById('feedback-modal');
+    const btnTriggerFeedback = document.getElementById('btn-trigger-feedback');
+    const btnCloseFeedback = document.getElementById('btn-close-feedback');
+    const btnSendFeedback = document.getElementById('btn-send-feedback');
+    const feedbackChatList = document.getElementById('feedback-chat-list');
+
+    const ABSTRACT_DARK_AVATARS = [
+      "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='18' fill='%23110508' stroke='%23a80010' stroke-width='2'/><path d='M20 5 L20 35 M5 20 L35 20' stroke='%23a80010' stroke-width='1.5'/><circle cx='20' cy='20' r='8' fill='none' stroke='%23ff123d' stroke-width='1.5'/></svg>",
+      "
