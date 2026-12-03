@@ -44,7 +44,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
     }
 
     body {
@@ -70,13 +70,13 @@
       background:
         radial-gradient(circle at 50% 24%, rgba(220, 246, 255, 0.22) 0%, rgba(255, 165, 206, 0.14) 44%, rgba(9, 6, 18, 0.94) 100%),
         #07050d;
-      transition: opacity 0.68s var(--ease-luxury), transform 0.78s var(--ease-luxury);
+      transition: opacity 0.45s var(--ease-luxury), transform 0.45s var(--ease-luxury);
       contain: layout style paint;
     }
 
     #snow-preloader.preloader-done {
       opacity: 0;
-      transform: translate3d(0, -18px, 0) scale3d(1.02, 1.02, 1);
+      transform: translate3d(0, -14px, 0);
       pointer-events: none;
     }
 
@@ -90,13 +90,12 @@
       background:
         radial-gradient(circle at 50% 0%, rgba(235, 250, 255, 0.25), transparent 64%),
         radial-gradient(circle at 80% 90%, rgba(255, 165, 208, 0.16), transparent 70%),
-        linear-gradient(160deg, rgba(24, 18, 42, 0.88), rgba(13, 10, 26, 0.94));
+        linear-gradient(160deg, rgba(24, 18, 42, 0.9), rgba(13, 10, 26, 0.95));
       border: 1px solid rgba(255, 240, 248, 0.58);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
-        0 0 34px rgba(210, 244, 255, 0.26),
-        0 0 22px rgba(255, 160, 202, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        0 18px 44px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(210, 244, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .snow-loader-ring {
@@ -109,7 +108,7 @@
       justify-content: center;
       align-items: center;
       background: radial-gradient(circle at 50% 45%, rgba(225, 248, 255, 0.22), rgba(255, 155, 198, 0.08) 70%, transparent 100%);
-      box-shadow: 0 0 26px rgba(215, 244, 255, 0.36);
+      box-shadow: 0 0 24px rgba(215, 244, 255, 0.32);
     }
 
     .snow-loader-ring::before {
@@ -185,7 +184,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #cceeff 0%, #fff4fa 52%, #ff9ec6 100%);
       box-shadow: 0 0 14px rgba(220, 246, 255, 0.8), 0 0 10px rgba(255, 155, 198, 0.65);
-      transition: width 0.22s var(--ease-luxury);
+      transition: width 0.2s var(--ease-luxury);
     }
 
     .snow-loader-percent {
@@ -207,10 +206,9 @@
         radial-gradient(circle at 50% 18%, rgba(215, 244, 255, 0.18) 0%, rgba(255, 155, 198, 0.12) 36%, rgba(120, 12, 42, 0.14) 64%, rgba(7, 5, 13, 0.56) 100%),
         var(--custom-bg-url) center/cover no-repeat;
       transform: translate3d(0, 0, 0);
-      transition: filter 0.55s var(--ease-luxury);
+      transition: filter 0.4s var(--ease-luxury);
     }
 
-    /* Màu sắc dịu mắt của đèn trắng, không ám vàng */
     body.room-light-on .fixed-bg-backdrop {
       background:
         radial-gradient(circle at 50% 28%, rgba(244, 250, 255, 0.28) 0%, rgba(220, 238, 255, 0.12) 52%, rgba(18, 22, 34, 0.28) 100%),
@@ -224,7 +222,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 26;
-      box-shadow: inset 0 0 72px rgba(220, 246, 255, 0.24), inset 0 0 28px rgba(255, 185, 218, 0.16);
+      box-shadow: inset 0 0 64px rgba(220, 246, 255, 0.2), inset 0 0 24px rgba(255, 185, 218, 0.14);
     }
 
     .top-velvet-drapery {
@@ -240,7 +238,7 @@
       border-bottom: 1px solid rgba(225, 240, 255, 0.28);
     }
 
-    /* ================= ĐÈN TRẦN & ÁNH SÁNG ĐÈN TRẮNG DỊU MẮT KHÔNG ÁM VÀNG ================= */
+    /* ================= ĐÈN TRẦN & ÁNH SÁNG ĐÈN TRẮNG DỊU MẮT ================= */
     .ceiling-lamp-fixture {
       position: fixed;
       top: -260px;
@@ -252,7 +250,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: top 0.7s var(--ease-luxury);
+      transition: top 0.55s var(--ease-luxury);
     }
     .ceiling-lamp-chain {
       width: 2px;
@@ -272,7 +270,7 @@
       height: auto;
       object-fit: contain;
       filter: drop-shadow(0 10px 25px rgba(0,0,0,0.88));
-      transition: filter 0.4s ease;
+      transition: filter 0.35s ease;
     }
     .ceiling-triangular-beam {
       display: none !important;
@@ -287,31 +285,22 @@
       background: radial-gradient(circle at 50% 18%, rgba(242, 250, 255, 0.16), rgba(226, 242, 255, 0.06) 65%, transparent 100%) !important;
       pointer-events: none !important;
       z-index: 34 !important;
-      animation: roomLightFlicker 0.5s ease-out forwards;
+      animation: roomLightFlicker 0.4s ease-out forwards;
     }
 
     @keyframes roomLightFlicker {
       0% { opacity: 0; }
-      25% { opacity: 0.85; }
-      45% { opacity: 0.35; }
-      70% { opacity: 0.92; }
+      35% { opacity: 0.85; }
       100% { opacity: 1; }
     }
 
     body.room-light-on .ceiling-lamp-fixture {
       top: -12px !important;
-      animation: lampDropSway 0.95s var(--ease-luxury) forwards;
-    }
-    @keyframes lampDropSway {
-      0% { top: -260px; transform: translate3d(-50%, 0, 0) rotate(0deg); }
-      60% { top: -8px; transform: translate3d(-50%, 0, 0) rotate(2.4deg); }
-      75% { top: -14px; transform: translate3d(-50%, 0, 0) rotate(-1.2deg); }
-      90% { top: -11px; transform: translate3d(-50%, 0, 0) rotate(0.5deg); }
-      100% { top: -12px; transform: translate3d(-50%, 0, 0) rotate(0deg); }
+      transform: translate3d(-50%, 0, 0);
     }
 
     body.room-light-on .ceiling-lamp-img {
-      filter: drop-shadow(0 0 24px rgba(225, 245, 255, 0.78)) drop-shadow(0 14px 32px rgba(0,0,0,0.85)) !important;
+      filter: drop-shadow(0 0 22px rgba(225, 245, 255, 0.75)) drop-shadow(0 14px 30px rgba(0,0,0,0.85)) !important;
     }
     body.room-light-on .spotlight-layer {
       opacity: 0 !important;
@@ -320,14 +309,11 @@
 
     /* ================= ĐÈN UV TỬ NGOẠI ================= */
     body.uv-mode-on .spotlight-layer {
-      background: radial-gradient(circle 380px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(165, 45, 255, 0.28) 0%, rgba(36, 4, 64, 0.68) 62%, rgba(8, 2, 16, 0.94) 100%) !important;
-    }
-    body.uv-mode-on #thread-canvas {
-      filter: drop-shadow(0 0 10px #ff0055) drop-shadow(0 0 20px #b84dff) hue-rotate(285deg);
+      background: radial-gradient(circle 360px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(165, 45, 255, 0.26) 0%, rgba(36, 4, 64, 0.64) 62%, rgba(8, 2, 16, 0.92) 100%) !important;
     }
     body.uv-mode-on .uv-glow-trace {
       opacity: 0.95 !important;
-      filter: drop-shadow(0 0 10px #b84dff) drop-shadow(0 0 22px #ff0055) !important;
+      filter: drop-shadow(0 0 10px #b84dff) drop-shadow(0 0 20px #ff0055) !important;
     }
 
     .uv-glow-trace {
@@ -335,7 +321,7 @@
       pointer-events: none;
       z-index: 5;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.35s ease;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
     }
@@ -343,7 +329,7 @@
     .uv-trace-2 { top: 35%; right: 4%; font-size: 0.72rem; color: #ff3c7e; letter-spacing: 2px; transform: rotate(14deg); }
     .uv-trace-3 { bottom: 28%; left: 8%; font-size: 0.7rem; color: #c468ff; letter-spacing: 2.5px; transform: rotate(-6deg); }
 
-    /* ================= HIỆU ỨNG MỞ CỔNG BĂNG TUYẾT LUNG LINH SLOW CINEMATIC ================= */
+    /* ================= HIỆU ỨNG MỞ CỔNG BĂNG TUYẾT NHẸ MƯỢT KHÔNG KHỰNG ================= */
     #frost-portal-flash {
       position: fixed;
       inset: 0;
@@ -354,36 +340,34 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(242, 251, 255, 0.52), rgba(255, 182, 215, 0.25) 52%, rgba(12, 8, 22, 0.48) 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(242, 251, 255, 0.34), rgba(255, 182, 215, 0.16) 55%, transparent 82%);
       transform: translate3d(0, 0, 0);
     }
 
     .frost-portal-active {
       visibility: visible !important;
-      animation: dreamyFrostBloom 0.92s var(--ease-luxury) forwards;
+      animation: dreamyFrostBloom 0.55s var(--ease-luxury) forwards;
     }
 
     .frost-portal-emblem {
-      padding: 18px 34px;
+      padding: 14px 28px;
       border-radius: 999px;
-      background: rgba(255, 245, 250, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 0 42px rgba(215, 242, 255, 0.6), inset 0 0 20px rgba(255, 185, 215, 0.38);
+      background: rgba(25, 18, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 0 28px rgba(215, 242, 255, 0.5);
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.35rem, 3.8vw, 2.05rem);
-      letter-spacing: 2.5px;
+      font-size: clamp(1.25rem, 3.5vw, 1.85rem);
+      letter-spacing: 2px;
       color: #ffffff;
-      text-shadow: 0 0 18px rgba(255, 225, 238, 0.95);
+      text-shadow: 0 0 14px rgba(255, 225, 238, 0.9);
       transform: translate3d(0, 0, 0);
     }
 
     @keyframes dreamyFrostBloom {
-      0%   { opacity: 0; transform: scale3d(0.95, 0.95, 1); }
-      32%  { opacity: 1; transform: scale3d(1.01, 1.01, 1); }
-      68%  { opacity: 0.88; transform: scale3d(1.03, 1.03, 1); }
-      100% { opacity: 0; transform: scale3d(1.06, 1.06, 1); visibility: hidden; }
+      0%   { opacity: 0; transform: scale3d(0.96, 0.96, 1); }
+      35%  { opacity: 1; transform: scale3d(1, 1, 1); }
+      100% { opacity: 0; transform: scale3d(1.03, 1.03, 1); visibility: hidden; }
     }
 
     /* SPOTLIGHT & CANVAS TỔNG HỢP SIÊU NHẸ */
@@ -392,8 +376,8 @@
       inset: 0;
       pointer-events: none;
       z-index: 35;
-      background: radial-gradient(circle 360px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(225, 244, 255, 0.08) 0%, rgba(14, 14, 26, 0.12) 60%, rgba(5, 4, 12, 0.5) 100%);
-      transition: opacity 0.45s ease;
+      background: radial-gradient(circle 340px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(225, 244, 255, 0.07) 0%, rgba(14, 14, 26, 0.09) 60%, rgba(5, 4, 12, 0.42) 100%);
+      transition: opacity 0.35s ease;
     }
 
     #ambient-master-canvas {
@@ -402,7 +386,7 @@
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 30;
+      z-index: 25;
       transform: translate3d(0, 0, 0);
     }
 
@@ -422,8 +406,8 @@
     .tactical-btn {
       background:
         radial-gradient(circle at 50% 0%, rgba(235, 250, 255, 0.2), transparent 75%),
-        linear-gradient(145deg, rgba(255, 232, 244, 0.14), rgba(205, 234, 255, 0.08), rgba(18, 14, 34, 0.58));
-      border: 1px solid rgba(255, 242, 248, 0.44);
+        linear-gradient(145deg, rgba(255, 232, 244, 0.16), rgba(205, 234, 255, 0.1), rgba(18, 14, 34, 0.78));
+      border: 1px solid rgba(255, 242, 248, 0.46);
       padding: 4px 9px;
       display: flex;
       align-items: center;
@@ -437,27 +421,23 @@
       color: #fff9fc;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65), 0 0 8px rgba(255, 195, 224, 0.4);
       box-shadow:
-        0 3px 12px rgba(0, 0, 0, 0.24),
-        0 0 12px rgba(220, 246, 255, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        0 3px 10px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
       border-radius: 999px;
-      transition: transform 0.2s var(--ease-luxury), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      transition: transform 0.18s var(--ease-luxury), border-color 0.2s ease, background 0.2s ease;
       touch-action: manipulation;
     }
     .tactical-btn:hover {
-      transform: translate3d(0, -1px, 0) scale(1.03);
+      transform: translate3d(0, -1px, 0);
       border-color: rgba(255, 255, 255, 0.9);
       color: #ffffff;
-      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), 0 0 18px rgba(225, 246, 255, 0.45);
     }
     .tactical-btn:active { transform: scale3d(0.95, 0.95, 1); }
     .tactical-btn.active {
       border-color: rgba(255, 245, 250, 0.95) !important;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 245, 250, 0.3), transparent 72%),
-        linear-gradient(135deg, rgba(255, 120, 172, 0.46), rgba(195, 145, 255, 0.34), rgba(145, 24, 62, 0.52)) !important;
+        linear-gradient(135deg, rgba(255, 120, 172, 0.52), rgba(195, 145, 255, 0.38), rgba(145, 24, 62, 0.6)) !important;
       color: #ffffff !important;
-      box-shadow: 0 0 16px rgba(255, 130, 180, 0.52), 0 0 12px rgba(225, 246, 255, 0.38) !important;
     }
 
     .tape-reel-dot {
@@ -469,10 +449,10 @@
     }
     .tactical-btn.active .tape-reel-dot {
       background: #fff0f6;
-      box-shadow: 0 0 8px rgba(255, 150, 195, 0.95), 0 0 4px #fff;
+      box-shadow: 0 0 8px rgba(255, 150, 195, 0.95);
     }
 
-    /* ================= 1. RÈM CẢNH BÁO 18+ FULL MÀN HÌNH (MƯỢT TUYỆT ĐỐI TRÊN MỌI NỀN MỞ) ================= */
+    /* ================= 1. RÈM CẢNH BÁO 18+ FULL MÀN HÌNH (MƯỢT KHÔNG KHỰNG) ================= */
     #gate-18 {
       position: fixed;
       inset: 0;
@@ -486,9 +466,10 @@
       transform: translate3d(0, 0, 0);
       opacity: 1;
       transition:
-        transform 0.92s var(--ease-luxury),
-        opacity 0.78s var(--ease-luxury);
+        transform 0.52s var(--ease-luxury),
+        opacity 0.45s var(--ease-luxury);
       contain: layout style paint;
+      will-change: transform, opacity;
     }
 
     #gate-18.curtain-opening {
@@ -507,42 +488,12 @@
 
     .gate-curtain-img {
       position: absolute;
-      inset: -1.5%;
-      width: 103%;
-      height: 103%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center 42%;
-      animation: gatePortraitBreathe 18s ease-in-out infinite alternate;
       transform: translate3d(0, 0, 0);
-    }
-
-    @keyframes gatePortraitBreathe {
-      0%   { transform: scale3d(1.01, 1.01, 1) translate3d(0px, 0px, 0); }
-      50%  { transform: scale3d(1.03, 1.03, 1) translate3d(-0.5%, -0.4%, 0); }
-      100% { transform: scale3d(1.015, 1.015, 1) translate3d(0.35%, -0.25%, 0); }
-    }
-
-    .gate-wind-gust {
-      position: absolute;
-      inset: -12%;
-      pointer-events: none;
-      z-index: 2;
-      background:
-        linear-gradient(108deg, transparent 18%, rgba(255, 240, 247, 0.1) 33%, transparent 48%, rgba(255, 175, 200, 0.06) 64%, transparent 82%);
-      animation: blizzardWindSweep 8s ease-in-out infinite;
-      transform: translate3d(0, 0, 0);
-    }
-    .gate-wind-gust.gust-2 {
-      background:
-        linear-gradient(114deg, transparent 20%, rgba(230, 244, 255, 0.09) 42%, transparent 60%);
-      animation: blizzardWindSweep 10s ease-in-out infinite reverse;
-      opacity: 0.62;
-    }
-
-    @keyframes blizzardWindSweep {
-      0%   { transform: translate3d(-24%, -3%, 0); opacity: 0.25; }
-      50%  { transform: translate3d(8%, 2.5%, 0); opacity: 0.72; }
-      100% { transform: translate3d(26%, 8%, 0); opacity: 0.22; }
     }
 
     .gate-frost-vignette {
@@ -550,8 +501,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 3;
-      background: radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(10, 2, 8, 0.44) 100%);
-      box-shadow: inset 0 0 50px rgba(255, 224, 236, 0.12);
+      background: radial-gradient(ellipse at 50% 42%, transparent 50%, rgba(10, 2, 8, 0.42) 100%);
     }
 
     #gate-blizzard-canvas {
@@ -579,8 +529,7 @@
       align-items: center;
       width: clamp(114px, 30vw, 156px);
       outline: none;
-      animation: agreeBtnFloatClean 4s ease-in-out infinite;
-      transition: transform 0.25s var(--ease-luxury), filter 0.25s ease;
+      transition: transform 0.18s var(--ease-luxury), filter 0.2s ease;
       touch-action: manipulation;
     }
 
@@ -590,31 +539,18 @@
       display: block;
       object-fit: contain;
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
-      transition: filter 0.25s ease, transform 0.25s var(--ease-luxury);
       pointer-events: none;
     }
 
     .gate-agree-img-btn:hover {
-      transform: translate3d(-50%, -50%, 0) scale(1.06);
-    }
-    .gate-agree-img-btn:hover img {
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 14px rgba(255, 125, 165, 0.58));
+      transform: translate3d(-50%, -50%, 0) scale(1.05);
     }
     .gate-agree-img-btn:active,
     .gate-agree-img-btn.agree-clicked {
-      animation: none !important;
-      transform: translate3d(-50%, -50%, 0) scale(0.93);
-    }
-    .gate-agree-img-btn.agree-clicked img {
-      filter: drop-shadow(0 0 20px rgba(255, 195, 224, 0.9));
+      transform: translate3d(-50%, -50%, 0) scale(0.94);
     }
 
-    @keyframes agreeBtnFloatClean {
-      0%, 100% { transform: translate3d(-50%, -50%, 0) translate3d(0px, 0px, 0) rotate(-1.4deg); }
-      50% { transform: translate3d(-50%, -50%, 0) translate3d(0px, -4px, 0) rotate(1.3deg); }
-    }
-
-    /* ================= 2. BỨC THƯ HOÀNG GIA BĂNG GIÁ (TRÔI LÊN MƯỢT KHÔNG CÀ GIỰT) ================= */
+    /* ================= 2. BỨC THƯ HOÀNG GIA BĂNG GIÁ (CUỘN & CHUYỂN CẢNH MƯỢT) ================= */
     #letter-screen {
       position: fixed;
       inset: 0;
@@ -622,16 +558,18 @@
       z-index: 150;
       display: none;
       justify-content: center;
-      align-items: center;
-      padding: 18px;
+      align-items: flex-start;
+      padding: 24px 18px 36px;
       overflow-y: auto;
       opacity: 0;
       transform: translate3d(0, 0, 0);
       transition:
-        opacity 0.78s var(--ease-luxury),
-        transform 0.9s var(--ease-luxury);
+        opacity 0.45s var(--ease-luxury),
+        transform 0.52s var(--ease-luxury);
       contain: layout style paint;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      will-change: transform, opacity;
     }
 
     #letter-screen.letter-visible {
@@ -640,7 +578,7 @@
 
     #letter-screen.letter-exiting {
       opacity: 0;
-      transform: translate3d(0, -100%, 0);
+      transform: translate3d(0, -18%, 0);
       pointer-events: none;
     }
 
@@ -649,41 +587,26 @@
       max-width: 520px;
       background:
         radial-gradient(circle at 86% 10%, rgba(235, 250, 255, 0.45), transparent 48%),
-        radial-gradient(circle at 12% 90%, rgba(255, 72, 118, 0.2), transparent 55%),
-        linear-gradient(155deg, rgba(248, 244, 254, 0.96) 0%, rgba(226, 218, 240, 0.95) 55%, rgba(204, 184, 214, 0.96) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
-      outline: 1px solid rgba(225, 24, 64, 0.38);
-      padding: 40px 28px 34px;
+        radial-gradient(circle at 12% 90%, rgba(255, 72, 118, 0.18), transparent 55%),
+        linear-gradient(155deg, rgba(248, 244, 254, 0.97) 0%, rgba(226, 218, 240, 0.96) 55%, rgba(204, 184, 214, 0.97) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      outline: 1px solid rgba(225, 24, 64, 0.35);
+      padding: 36px 26px 32px;
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.68),
-        0 0 36px rgba(255, 72, 118, 0.22),
-        inset 0 0 32px rgba(235, 250, 255, 0.45);
+        0 20px 50px rgba(0, 0, 0, 0.62),
+        inset 0 0 28px rgba(235, 250, 255, 0.42);
       position: relative;
       margin: auto;
       color: #181118;
-      transform-origin: center center;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
-      opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      transition:
-        opacity 0.78s var(--ease-luxury),
-        transform 0.85s var(--ease-luxury);
-    }
-
-    #letter-screen.letter-visible .forensic-dossier-letter {
-      opacity: 1;
       transform: translate3d(0, 0, 0);
-    }
-
-    .forensic-dossier-letter.letter-float-ready {
-      animation: etherealLetterDrift 7.5s ease-in-out infinite alternate;
     }
 
     .letter-inner-filigree {
       position: absolute;
       inset: 8px;
-      border-radius: 16px;
+      border-radius: 18px;
       border: 1px solid rgba(176, 16, 48, 0.24);
       pointer-events: none;
       z-index: 1;
@@ -699,30 +622,6 @@
     .letter-inner-filigree::before { bottom: 6px; left: 10px; }
     .letter-inner-filigree::after { bottom: 6px; right: 10px; }
 
-    .letter-light-sheen {
-      position: absolute;
-      top: -40%;
-      left: -80%;
-      width: 55%;
-      height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
-      transform: rotate(22deg) translate3d(0, 0, 0);
-      animation: letterPaperSheen 8.8s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    @keyframes letterPaperSheen {
-      0%, 70% { transform: rotate(22deg) translate3d(0, 0, 0); opacity: 0; }
-      84% { opacity: 0.85; }
-      100% { transform: rotate(22deg) translate3d(380%, 0, 0); opacity: 0; }
-    }
-
-    @keyframes etherealLetterDrift {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(0, -4px, 0); }
-    }
-
     .forensic-dossier-letter::after {
       content: "❄ ✦ ❄";
       position: absolute;
@@ -736,17 +635,9 @@
     }
 
     .letter-reveal-item {
-      opacity: 0;
-      transform: translate3d(0, 10px, 0);
-      transition: opacity 0.6s var(--ease-luxury), transform 0.6s var(--ease-luxury);
       position: relative;
       z-index: 3;
     }
-
-    #letter-screen.letter-visible .letter-reveal-1 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.1s; }
-    #letter-screen.letter-visible .letter-reveal-2 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.18s; }
-    #letter-screen.letter-visible .letter-reveal-3 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.26s; }
-    #letter-screen.letter-visible .letter-reveal-4 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.34s; }
 
     .dossier-barcode {
       font-family: 'JetBrains Mono', monospace;
@@ -768,7 +659,6 @@
       letter-spacing: 0.5px;
       line-height: 1.1;
       margin-bottom: 5px;
-      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
     }
 
     .dossier-headline .sub {
@@ -787,7 +677,6 @@
       color: #231924;
       margin-bottom: 24px;
       text-align: justify;
-      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.65);
     }
 
     .letter-quote-ribbon {
@@ -795,7 +684,7 @@
       margin-top: 12px;
       padding: 9px 13px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(184, 0, 36, 0.08), rgba(255, 255, 255, 0.45));
+      background: linear-gradient(135deg, rgba(184, 0, 36, 0.08), rgba(255, 255, 255, 0.48));
       border-left: 3px solid #b80024;
       color: #9e001c;
       font-weight: 700;
@@ -815,21 +704,20 @@
     }
 
     .authentic-seal-stage {
-      width: 176px;
-      height: 176px;
+      width: 170px;
+      height: 170px;
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      animation: realSealIdleFloat 4.6s ease-in-out infinite;
-      transition: transform 0.28s var(--ease-luxury), filter 0.28s ease;
+      transition: transform 0.2s var(--ease-luxury), filter 0.2s ease;
       touch-action: manipulation;
     }
 
     .authentic-seal-stage:hover {
-      transform: scale3d(1.05, 1.05, 1) rotate(-2deg);
-      filter: drop-shadow(0 0 24px rgba(255, 26, 72, 0.6));
+      transform: scale3d(1.04, 1.04, 1);
+      filter: drop-shadow(0 0 18px rgba(255, 26, 72, 0.52));
     }
 
     .seal-ring-aura {
@@ -837,29 +725,12 @@
       inset: 4px;
       border-radius: 50%;
       border: 1.5px dashed rgba(176, 12, 44, 0.52);
-      box-shadow: inset 0 0 18px rgba(255, 65, 110, 0.28), 0 0 22px rgba(255, 42, 85, 0.22);
-      animation: sealHaloRotate 18s linear infinite;
       pointer-events: none;
     }
 
-    .seal-ring-aura::after {
-      content: "✦";
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.72rem;
-      color: #b80024;
-    }
-
-    @keyframes sealHaloRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
     .authentic-seal-img-box {
-      width: 148px;
-      height: 148px;
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
       position: relative;
       z-index: 2;
@@ -869,9 +740,8 @@
       overflow: hidden;
       background: radial-gradient(circle at 38% 32%, rgba(255, 130, 165, 0.28), rgba(90, 0, 20, 0.38));
       box-shadow:
-        0 12px 26px rgba(45, 0, 12, 0.65),
-        inset 0 2px 8px rgba(255, 255, 255, 0.52),
-        inset 0 -6px 14px rgba(32, 0, 8, 0.75);
+        0 10px 22px rgba(45, 0, 12, 0.62),
+        inset 0 2px 8px rgba(255, 255, 255, 0.5);
       border: 2px solid rgba(255, 220, 232, 0.78);
     }
 
@@ -880,75 +750,34 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.08) saturate(1.12) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
-      transition: transform 0.28s var(--ease-luxury);
-    }
-
-    .authentic-seal-stage:hover .authentic-seal-img-box img {
-      transform: scale(1.05);
-    }
-
-    .seal-shimmer-sweep {
-      position: absolute;
-      top: -40%;
-      left: -65%;
-      width: 45%;
-      height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      transform: rotate(24deg) translate3d(0, 0, 0);
-      animation: sealLightSweep 5.4s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes sealLightSweep {
-      0%, 72% { transform: rotate(24deg) translate3d(0, 0, 0); opacity: 0; }
-      84% { opacity: 0.9; }
-      100% { transform: rotate(24deg) translate3d(420%, 0, 0); opacity: 0; }
-    }
-
-    @keyframes realSealIdleFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
-      50% { transform: translate3d(0, -3px, 0) rotate(1.4deg); }
     }
 
     .seal-slamming {
-      animation: realStampSlamBounce 0.66s var(--ease-luxury) forwards !important;
+      animation: realStampSlamBounce 0.36s var(--ease-luxury) forwards !important;
     }
     @keyframes realStampSlamBounce {
-      0%   { transform: scale3d(1, 1, 1) translate3d(0, 0, 0) rotate(-2deg); }
-      24%  { transform: scale3d(1.36, 1.36, 1) translate3d(0, -16px, 0) rotate(-12deg); }
-      56%  { transform: scale3d(0.9, 0.9, 1) translate3d(0, 4px, 0) rotate(2deg); }
-      80%  { transform: scale3d(1.03, 1.03, 1) translate3d(0, -2px, 0) rotate(-2.5deg); }
-      100% { transform: scale3d(1, 1, 1) translate3d(0, 0, 0) rotate(-2deg); }
+      0%   { transform: scale3d(1, 1, 1); }
+      40%  { transform: scale3d(1.22, 1.22, 1) rotate(-6deg); }
+      75%  { transform: scale3d(0.94, 0.94, 1) rotate(2deg); }
+      100% { transform: scale3d(1, 1, 1); }
     }
 
     .seal-shockwave-ring {
       position: absolute;
       bottom: 34px;
-      width: 146px;
-      height: 146px;
+      width: 142px;
+      height: 142px;
       border-radius: 50%;
-      border: 2px solid rgba(225, 24, 64, 0.82);
-      box-shadow: 0 0 22px rgba(255, 85, 130, 0.6);
+      border: 2px solid rgba(225, 24, 64, 0.75);
       opacity: 0;
       pointer-events: none;
     }
     .seal-shockwave-active {
-      animation: stampShockwaveOut 0.8s var(--ease-luxury) forwards;
+      animation: stampShockwaveOut 0.42s var(--ease-luxury) forwards;
     }
     @keyframes stampShockwaveOut {
-      0% { transform: scale3d(0.8, 0.8, 1); opacity: 0.95; }
-      100% { transform: scale3d(1.85, 1.85, 1); opacity: 0; }
-    }
-
-    .letter-rumble {
-      animation: paperRumble 0.46s var(--ease-luxury) forwards !important;
-    }
-    @keyframes paperRumble {
-      0% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
-      28% { transform: translate3d(0, 5px, 0) scale3d(0.988, 0.988, 1) rotate(-0.6deg); }
-      62% { transform: translate3d(0, -3px, 0) scale3d(1.004, 1.004, 1) rotate(0.4deg); }
-      100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      0% { transform: scale3d(0.85, 0.85, 1); opacity: 0.9; }
+      100% { transform: scale3d(1.65, 1.65, 1); opacity: 0; }
     }
 
     /* ================= 3. BẢNG ÁN MẠNG WINTER GOTHIC MƠ MỘNG ================= */
@@ -961,8 +790,8 @@
       position: relative;
       z-index: 20;
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.72s var(--ease-luxury), transform 0.72s var(--ease-luxury);
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.42s var(--ease-luxury), transform 0.42s var(--ease-luxury);
     }
 
     #board-main.board-revealed {
@@ -970,16 +799,8 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Chỉ đỏ bị ẩn sau các khung char để khung char đục và không lộ chỉ đỏ phía sau */
     #thread-canvas {
       display: none !important;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
     }
 
     .redesigned-header {
@@ -1000,13 +821,7 @@
       letter-spacing: 2.5px;
       color: #fff6fa;
       margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 16px rgba(220, 246, 255, 0.85), 0 0 14px rgba(255, 110, 160, 0.55);
-      animation: eyebrowAuroraPulse 4.5s ease-in-out infinite alternate;
-    }
-
-    @keyframes eyebrowAuroraPulse {
-      0% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 14px rgba(220, 246, 255, 0.75); }
-      100% { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 185, 224, 0.9), 0 0 16px rgba(205, 242, 255, 0.85); }
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 14px rgba(220, 246, 255, 0.78);
     }
 
     .brand-headline {
@@ -1018,7 +833,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 5px;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 22px rgba(215, 244, 255, 0.5));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(215, 244, 255, 0.45));
     }
 
     .brand-sub {
@@ -1030,7 +845,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78);
     }
 
-    /* ================= 4. KHUNG 3 NÚT ĐIỀU HƯỚNG: ĐỤC HƠN & LUNG LINH ÁNH SÁNG ================= */
+    /* ================= 4. KHUNG 3 NÚT ĐIỀU HƯỚNG MỀM MẠI & LUNG LINH ================= */
     .archive-navigation {
       width: min(100% - 10px, 980px);
       margin: 10px auto 20px;
@@ -1060,19 +875,18 @@
       background:
         radial-gradient(circle at 50% 8%, rgba(220, 246, 255, 0.24), transparent 64%),
         radial-gradient(circle at 50% 78%, rgba(255, 175, 215, 0.16), transparent 76%),
-        linear-gradient(162deg, rgba(20, 17, 36, 0.92), rgba(11, 9, 22, 0.96));
+        linear-gradient(162deg, rgba(22, 18, 40, 0.9), rgba(12, 10, 24, 0.94));
 
-      border: 1px solid rgba(255, 242, 248, 0.62);
-      border-radius: 74px 74px 20px 20px;
+      border: 1px solid rgba(255, 242, 248, 0.64);
+      border-radius: 80px 80px 26px 26px;
 
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.52),
-        inset 0 0 22px rgba(215, 244, 255, 0.18),
-        0 10px 28px rgba(0, 0, 0, 0.52),
-        0 0 28px rgba(220, 246, 255, 0.28),
-        0 0 20px rgba(255, 165, 208, 0.2);
+        inset 0 0 20px rgba(215, 244, 255, 0.16),
+        0 10px 24px rgba(0, 0, 0, 0.46),
+        0 0 22px rgba(220, 246, 255, 0.24);
 
-      transition: transform 0.24s var(--ease-luxury), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      transition: transform 0.2s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
     }
 
@@ -1082,28 +896,8 @@
       inset: 5px;
       z-index: -1;
       border: 1px solid rgba(255, 240, 248, 0.34);
-      border-radius: 69px 69px 15px 15px;
+      border-radius: 75px 75px 21px 21px;
       pointer-events: none;
-    }
-
-    .archive-card::after {
-      content: "";
-      position: absolute;
-      top: -60%;
-      left: -80%;
-      width: 55%;
-      height: 220%;
-      z-index: -1;
-      background: linear-gradient(90deg, transparent, rgba(255, 250, 255, 0.42), rgba(215, 246, 255, 0.22), transparent);
-      transform: rotate(22deg) translate3d(0, 0, 0);
-      transition: transform 0.65s var(--ease-luxury), opacity 0.4s ease;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .archive-card:hover::after {
-      transform: rotate(22deg) translate3d(380%, 0, 0);
-      opacity: 1;
     }
 
     .card-index {
@@ -1133,21 +927,19 @@
       justify-content: center;
       align-items: center;
       position: relative;
-      transition: transform 0.28s var(--ease-luxury);
+      transition: transform 0.22s var(--ease-luxury);
     }
 
     .custom-card-art-frame img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 0 16px rgba(255, 150, 195, 0.72)) drop-shadow(0 0 12px rgba(215, 246, 255, 0.55));
-      transition: transform 0.28s var(--ease-luxury), filter 0.28s ease;
+      filter: drop-shadow(0 0 14px rgba(255, 150, 195, 0.68)) drop-shadow(0 0 10px rgba(215, 246, 255, 0.5));
+      transition: transform 0.22s var(--ease-luxury);
     }
 
-    .archive-card:hover .custom-card-art-frame img,
-    .archive-card.active .custom-card-art-frame img {
-      transform: scale3d(1.08, 1.08, 1);
-      filter: drop-shadow(0 0 22px rgba(255, 190, 222, 0.95)) drop-shadow(0 0 16px rgba(220, 246, 255, 0.78));
+    .archive-card:hover .custom-card-art-frame img {
+      transform: scale3d(1.06, 1.06, 1);
     }
 
     .card-content {
@@ -1174,7 +966,7 @@
       letter-spacing: 0.7px;
       line-height: 1.25;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82), 0 0 16px rgba(255, 185, 218, 0.72);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82), 0 0 14px rgba(255, 185, 218, 0.65);
     }
 
     .card-enter {
@@ -1188,34 +980,24 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 8px;
       letter-spacing: 1px;
-      transition: 0.22s ease;
       margin-top: 5px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
     .card-enter b { font-size: 10.5px; font-weight: 700; }
 
     .archive-card:hover, .archive-card.active {
-      transform: translate3d(0, -4px, 0);
+      transform: translate3d(0, -3px, 0);
       border-color: rgba(255, 255, 255, 0.92);
-      background:
-        radial-gradient(circle at 50% 15%, rgba(235, 250, 255, 0.32), transparent 66%),
-        radial-gradient(circle at 50% 70%, rgba(255, 160, 205, 0.22), transparent 78%),
-        linear-gradient(162deg, rgba(26, 21, 46, 0.94), rgba(15, 11, 28, 0.97));
       box-shadow:
-        0 0 30px rgba(220, 246, 255, 0.56),
-        0 0 42px rgba(255, 140, 188, 0.36),
-        inset 0 0 24px rgba(255, 230, 242, 0.22);
-    }
-    .archive-card:hover .card-enter, .archive-card.active .card-enter {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.78);
+        0 0 26px rgba(220, 246, 255, 0.45),
+        0 0 32px rgba(255, 140, 188, 0.3);
     }
     .archive-card:active { transform: scale3d(0.96, 0.96, 1); }
 
     @media (max-width: 600px) {
       .archive-navigation { width: 100%; gap: 7px; margin: 8px auto 14px; }
-      .archive-card { min-height: 174px; padding: 9px 3px 11px; border-radius: 52px 52px 14px 14px; }
-      .archive-card::before { inset: 4px; border-radius: 48px 48px 10px 10px; }
+      .archive-card { min-height: 174px; padding: 9px 3px 11px; border-radius: 56px 56px 18px 18px; }
+      .archive-card::before { inset: 4px; border-radius: 52px 52px 14px 14px; }
       .card-decoration { height: 64px; }
       .custom-card-art-frame { width: 54px; height: 54px; }
       .card-content h3 { font-size: 11px; }
@@ -1223,7 +1005,7 @@
       .card-enter { font-size: 6.5px; padding: 3px 2px; }
     }
 
-    /* KÍNH LÚP TÌM KIẾM ĐỤC MỊN */
+    /* KÍNH LÚP TÌM KIẾM */
     .dossier-search-wrapper {
       width: 100%;
       max-width: 450px;
@@ -1233,8 +1015,8 @@
     }
     .search-input-field {
       width: 100%;
-      background: rgba(16, 14, 28, 0.92);
-      border: 1px solid rgba(240, 248, 255, 0.52);
+      background: rgba(18, 15, 32, 0.88);
+      border: 1px solid rgba(240, 248, 255, 0.54);
       color: #fff;
       padding: 11px 16px 11px 40px;
       border-radius: 999px;
@@ -1242,13 +1024,13 @@
       font-size: 0.76rem;
       letter-spacing: 0.4px;
       outline: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.28), 0 0 18px rgba(215, 244, 255, 0.2);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .search-input-field::placeholder { color: #dce6fa; }
     .search-input-field:focus {
       border-color: #ffe2ee;
-      box-shadow: 0 0 24px rgba(255, 110, 160, 0.48), 0 0 18px rgba(215, 244, 255, 0.34);
+      box-shadow: 0 0 20px rgba(255, 110, 160, 0.42);
     }
     .search-lens-icon {
       position: absolute;
@@ -1260,7 +1042,7 @@
       pointer-events: none;
     }
 
-    /* PHÂN TRANG ĐỤC MỊN */
+    /* PHÂN TRANG */
     .pagination-bar {
       display: flex;
       justify-content: center;
@@ -1271,23 +1053,21 @@
       z-index: 15;
     }
     .page-nav-btn {
-      background: linear-gradient(135deg, rgba(24, 20, 44, 0.92), rgba(14, 11, 26, 0.96));
-      border: 1px solid rgba(240, 248, 255, 0.52);
+      background: linear-gradient(135deg, rgba(26, 22, 48, 0.88), rgba(15, 12, 28, 0.94));
+      border: 1px solid rgba(240, 248, 255, 0.54);
       color: #fff8fc;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
       padding: 6px 15px;
       cursor: pointer;
       border-radius: 999px;
-      transition: transform 0.2s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.32), 0 0 14px rgba(215, 244, 255, 0.16);
+      transition: transform 0.18s var(--ease-luxury), border-color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.38);
       touch-action: manipulation;
     }
     .page-nav-btn:hover:not(:disabled) {
       transform: translate3d(0, -1px, 0);
       border-color: #ffffff;
-      color: #fff;
-      box-shadow: 0 0 18px rgba(225, 245, 255, 0.45), 0 0 16px rgba(255, 110, 160, 0.42);
     }
     .page-nav-btn:active:not(:disabled) { transform: scale(0.95); }
     .page-nav-btn:disabled { opacity: 0.34; cursor: not-allowed; }
@@ -1302,16 +1082,16 @@
     }
     .page-indicator-text span { color: #ff94be; }
 
-    /* ================= KHUNG PAGE MƠ MỘNG: ĐỤC HƠN & LUNG LINH ================= */
+    /* ================= 1. KHUNG PAGE HƠI MỜ ẢO NHƯNG RÕ ẢNH ================= */
     .ted-page-intro-card {
       text-align: center;
       margin: 14px auto 28px;
       position: relative;
       z-index: 10;
       width: min(94vw, 460px);
-      min-height: 220px;
+      min-height: 224px;
       padding: 24px 22px 22px;
-      border-radius: 34px;
+      border-radius: 36px;
       overflow: hidden;
       isolation: isolate;
       display: flex;
@@ -1320,17 +1100,15 @@
       justify-content: center;
 
       background:
-        radial-gradient(circle at 50% 12%, rgba(225, 248, 255, 0.22), transparent 62%),
-        radial-gradient(circle at 50% 88%, rgba(255, 175, 212, 0.16), transparent 72%),
-        linear-gradient(162deg, rgba(18, 14, 32, 0.92), rgba(10, 8, 20, 0.96));
+        radial-gradient(circle at 50% 15%, rgba(225, 248, 255, 0.22), transparent 62%),
+        linear-gradient(162deg, rgba(24, 18, 42, 0.42), rgba(14, 10, 26, 0.52));
 
-      border: 1px solid rgba(255, 240, 248, 0.65);
+      border: 1.2px solid rgba(255, 244, 250, 0.72);
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.52),
-        0 0 34px rgba(215, 244, 255, 0.3),
-        0 0 22px rgba(255, 165, 208, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.52);
-      animation: introCardGentleFloat 5.6s ease-in-out infinite alternate;
+        0 14px 32px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(215, 244, 255, 0.28),
+        0 0 18px rgba(255, 175, 212, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
     .ted-page-bg-art {
@@ -1339,33 +1117,30 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 25%;
+      object-position: center 22%;
       z-index: -2;
-      opacity: 0.36;
-      filter: saturate(1.1) contrast(1.04);
+      opacity: 0.68;
+      filter: saturate(1.12) contrast(1.05);
       pointer-events: none;
-      transition: transform 0.45s var(--ease-luxury), opacity 0.35s ease;
+      transition: transform 0.35s var(--ease-luxury), opacity 0.3s ease;
     }
 
     .ted-page-intro-card:hover .ted-page-bg-art {
       transform: scale3d(1.03, 1.03, 1);
-      opacity: 0.46;
+      opacity: 0.78;
     }
 
+    /* Lớp sương mờ ảo nhẹ để giữ rõ ảnh mà chữ vẫn nổi */
     .ted-page-intro-card::before {
       content: "";
       position: absolute;
-      inset: 6px;
+      inset: 5px;
       z-index: -1;
-      border-radius: 28px;
-      border: 1px solid rgba(255, 240, 248, 0.34);
-      background: radial-gradient(circle at 50% 45%, rgba(14, 10, 24, 0.48), rgba(10, 7, 18, 0.68));
+      border-radius: 31px;
+      border: 1px solid rgba(255, 244, 250, 0.42);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(16, 12, 28, 0.26), rgba(12, 8, 22, 0.44) 85%);
       pointer-events: none;
-    }
-
-    @keyframes introCardGentleFloat {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(0, -4px, 0); }
     }
 
     .hub-pin-node {
@@ -1385,31 +1160,31 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.6rem;
       letter-spacing: 2px;
-      color: #fff0f6;
+      color: #fff4f8;
       text-transform: uppercase;
       margin-top: 8px;
       margin-bottom: 5px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88), 0 0 12px rgba(215, 244, 255, 0.5);
     }
 
     .intro-title {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.52rem;
+      font-size: 1.56rem;
       color: #ffffff;
       margin-bottom: 7px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 185, 218, 0.68);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92), 0 0 18px rgba(255, 185, 218, 0.72);
     }
 
     .intro-desc {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 600;
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       line-height: 1.52;
-      color: #fff5fa;
+      color: #fff8fb;
       margin-bottom: 16px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 14px rgba(220, 246, 255, 0.42);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 0 14px rgba(220, 246, 255, 0.45);
     }
 
     .ted-fb-page-btn {
@@ -1426,146 +1201,170 @@
       font-size: 1.24rem;
       letter-spacing: 1.5px;
       color: #fff8fc;
-      background: linear-gradient(135deg, rgba(255, 125, 175, 0.54), rgba(185, 226, 255, 0.36));
-      border: 1px solid rgba(255, 240, 248, 0.76);
+      background: linear-gradient(135deg, rgba(255, 125, 175, 0.62), rgba(185, 226, 255, 0.44));
+      border: 1px solid rgba(255, 244, 250, 0.82);
       box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.42),
-        0 0 22px rgba(255, 175, 212, 0.48),
-        0 0 16px rgba(215, 244, 255, 0.34),
+        0 6px 18px rgba(0, 0, 0, 0.38),
+        0 0 20px rgba(255, 175, 212, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.56);
-      transition: transform 0.22s var(--ease-luxury), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      transition: transform 0.2s var(--ease-luxury), box-shadow 0.2s ease, border-color 0.2s ease;
       touch-action: manipulation;
     }
 
     .ted-fb-page-btn:hover {
-      transform: translate3d(0, -2px, 0) scale(1.04);
+      transform: translate3d(0, -2px, 0) scale(1.03);
       border-color: #ffffff;
-      background: linear-gradient(135deg, rgba(255, 140, 185, 0.66), rgba(220, 242, 255, 0.46));
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48), 0 0 28px rgba(255, 190, 222, 0.72), 0 0 20px rgba(225, 246, 255, 0.48);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 190, 222, 0.68);
     }
 
     .ted-fb-page-btn:active {
       transform: scale3d(0.96, 0.96, 1);
     }
 
-    /* ================= KHUNG NHÂN VẬT (CHAR): ĐỤC RÕ, KHÔNG CHỈ ĐỎ PHÍA SAU & LUNG LINH ================= */
+    /* ================= 2 & 3. KHUNG NHÂN VẬT MỀM MẠI, LUNG LINH & TRANG TRÍ PHÍA SAU ================= */
     .conspiracy-board-wall {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 18px;
       position: relative;
       z-index: 10;
       margin-bottom: 32px;
       align-items: stretch;
     }
 
+    /* Lớp trang trí lung linh phía sau toàn bộ dãy khung nhân vật */
+    .conspiracy-board-wall::before {
+      content: "";
+      position: absolute;
+      inset: -14px -10px;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(210, 244, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 30%, rgba(255, 180, 218, 0.15), transparent 44%),
+        radial-gradient(circle at 35% 78%, rgba(215, 200, 255, 0.14), transparent 46%),
+        radial-gradient(circle at 76% 84%, rgba(200, 242, 255, 0.15), transparent 42%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .conspiracy-board-wall::after {
+      content: "✦   ❄   ✧   ❄   ✦";
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.78rem;
+      letter-spacing: 10px;
+      color: rgba(235, 250, 255, 0.72);
+      text-shadow: 0 0 12px rgba(215, 246, 255, 0.75), 0 0 18px rgba(255, 175, 212, 0.55);
+      pointer-events: none;
+      z-index: -1;
+    }
+
     @media (min-width: 768px) {
       .conspiracy-board-wall {
         grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
+        gap: 22px;
       }
     }
 
     @keyframes cardGentleAppear {
-      0% { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.985, 0.985, 1); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .char-frost-card {
       position: relative;
       height: 100%;
       min-height: 338px;
-      border-radius: 24px;
-      padding: 12px;
+      border-radius: 30px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       overflow: hidden;
       isolation: isolate;
+
       background:
-        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.24), transparent 56%),
-        radial-gradient(circle at 88% 95%, rgba(255, 180, 218, 0.14), transparent 64%),
-        linear-gradient(165deg, rgba(20, 17, 36, 0.94), rgba(11, 9, 20, 0.98));
-      border: 1.2px solid rgba(255, 244, 250, 0.68);
+        radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.28), transparent 58%),
+        radial-gradient(circle at 88% 95%, rgba(255, 180, 218, 0.18), transparent 64%),
+        linear-gradient(165deg, rgba(24, 20, 44, 0.92), rgba(13, 10, 24, 0.96));
+
+      border: 1.5px solid rgba(255, 244, 250, 0.74);
       box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.58),
-        0 0 28px rgba(215, 246, 255, 0.26),
-        0 0 18px rgba(255, 180, 218, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.52);
-      transition: transform 0.24s var(--ease-luxury), border-color 0.22s ease, box-shadow 0.22s ease;
-      animation: cardGentleAppear 0.44s var(--ease-luxury) both;
+        0 12px 28px rgba(0, 0, 0, 0.5),
+        0 0 24px rgba(215, 246, 255, 0.28),
+        0 0 16px rgba(255, 180, 218, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.58);
+
+      transition: transform 0.22s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
+      animation: cardGentleAppear 0.36s var(--ease-luxury) both;
       contain: layout style paint;
       touch-action: manipulation;
     }
 
+    /* Viền ren băng tuyết mềm mại bên trong từng khung char */
     .char-frost-card::before {
       content: "";
       position: absolute;
-      inset: 4px;
-      border-radius: 20px;
-      border: 1px solid rgba(235, 250, 255, 0.34);
+      inset: 5px;
+      border-radius: 25px;
+      border: 1px dashed rgba(235, 250, 255, 0.38);
       pointer-events: none;
       z-index: 1;
     }
 
+    /* Điểm sáng lấp lánh trang trí ở góc khung char */
     .char-frost-card::after {
-      content: "";
+      content: "✦";
       position: absolute;
-      top: -50%;
-      left: -85%;
-      width: 50%;
-      height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 252, 255, 0.38), rgba(215, 246, 255, 0.22), transparent);
-      transform: rotate(20deg) translate3d(0, 0, 0);
-      transition: transform 0.6s var(--ease-luxury), opacity 0.4s ease;
-      opacity: 0;
+      top: 10px;
+      right: 14px;
+      font-size: 0.72rem;
+      color: rgba(255, 245, 250, 0.78);
+      text-shadow: 0 0 10px rgba(215, 246, 255, 0.9), 0 0 14px rgba(255, 165, 208, 0.7);
       pointer-events: none;
-      z-index: 1;
-    }
-
-    .char-frost-card:hover::after {
-      transform: rotate(20deg) translate3d(380%, 0, 0);
-      opacity: 1;
+      z-index: 3;
     }
 
     .char-frost-card:hover {
-      transform: translate3d(0, -5px, 0);
+      transform: translate3d(0, -4px, 0);
       z-index: 40 !important;
-      border-color: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(255, 255, 255, 0.98) !important;
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.64),
-        0 0 34px rgba(220, 246, 255, 0.5),
-        0 0 24px rgba(255, 165, 208, 0.34) !important;
+        0 16px 36px rgba(0, 0, 0, 0.56),
+        0 0 32px rgba(220, 246, 255, 0.52),
+        0 0 22px rgba(255, 165, 208, 0.34) !important;
     }
 
     .char-frost-card.wanted-evidence-card {
-      border-color: rgba(255, 135, 175, 0.9) !important;
+      border-color: rgba(255, 155, 190, 0.92) !important;
       box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.58),
-        0 0 28px rgba(255, 120, 165, 0.34);
+        0 12px 28px rgba(0, 0, 0, 0.5),
+        0 0 26px rgba(255, 130, 175, 0.34);
     }
 
     .wanted-red-notice-badge {
       position: absolute;
       top: 18px;
       left: 16px;
-      background: linear-gradient(135deg, rgba(195, 18, 56, 0.94), rgba(125, 10, 38, 0.98));
+      background: linear-gradient(135deg, rgba(210, 28, 68, 0.92), rgba(145, 16, 48, 0.96));
       color: #fff8fc;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.54rem;
       font-weight: 700;
       letter-spacing: 1.6px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 225, 238, 0.78);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 125, 168, 0.42);
+      border: 1px solid rgba(255, 225, 238, 0.82);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 125, 168, 0.42);
       z-index: 8;
       pointer-events: none;
       text-transform: uppercase;
     }
 
-    /* Ẩn chấm chỉ đỏ trên khung char để không gợi chỉ đỏ */
     .red-pushpin.pin-node {
       display: none !important;
     }
@@ -1574,13 +1373,14 @@
       width: 100%;
       height: 168px;
       flex-shrink: 0;
-      background: rgba(9, 6, 16, 0.94);
+      background: rgba(12, 9, 22, 0.92);
       overflow: hidden;
       margin-bottom: 10px;
-      border: 1px solid rgba(240, 248, 255, 0.42);
-      border-radius: 16px;
+      border: 1.2px solid rgba(240, 248, 255, 0.52);
+      border-radius: 22px;
       position: relative;
       z-index: 2;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), 0 0 14px rgba(215, 246, 255, 0.16);
     }
 
     .char-portrait-box img {
@@ -1588,13 +1388,12 @@
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      filter: contrast(1.08) saturate(1.06);
-      transition: transform 0.38s var(--ease-luxury), filter 0.3s ease;
+      filter: contrast(1.06) saturate(1.06);
+      transition: transform 0.28s var(--ease-luxury);
     }
 
     .char-frost-card:hover .char-portrait-box img {
-      transform: scale3d(1.05, 1.05, 1);
-      filter: contrast(1.14) saturate(1.15);
+      transform: scale3d(1.04, 1.04, 1);
     }
 
     .char-info-body {
@@ -1608,20 +1407,20 @@
     .polaroid-title {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       line-height: 1.22;
       color: #ffffff;
       margin-bottom: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 12px rgba(220, 246, 255, 0.32);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 12px rgba(220, 246, 255, 0.35);
     }
 
     .polaroid-meta {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
-      color: #ffc2da;
+      color: #ffc8de;
       letter-spacing: 0.5px;
       display: flex;
       justify-content: space-between;
@@ -1644,10 +1443,10 @@
     .char-tag-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.55rem;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: rgba(255, 245, 250, 0.14);
-      border: 1px solid rgba(235, 248, 255, 0.34);
+      border: 1px solid rgba(235, 248, 255, 0.36);
       color: #f8faff;
       letter-spacing: 0.3px;
       max-width: 100%;
@@ -1660,19 +1459,19 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(255, 245, 250, 0.14);
-      border: 1px solid rgba(240, 248, 255, 0.34);
+      border: 1px solid rgba(240, 248, 255, 0.36);
       cursor: pointer;
       color: #f2ecff;
       font-size: 0.66rem;
       font-family: 'JetBrains Mono', monospace;
-      transition: transform 0.18s var(--ease-luxury), color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s var(--ease-luxury), color 0.16s ease, border-color 0.16s ease;
       touch-action: manipulation;
     }
-    .stamp-like-btn:active { transform: scale3d(0.86, 0.86, 1); }
-    .stamp-like-btn.liked { color: #ff94be; border-color: rgba(255, 148, 190, 0.72); font-weight: 700; }
+    .stamp-like-btn:active { transform: scale3d(0.88, 0.88, 1); }
+    .stamp-like-btn.liked { color: #ff94be; border-color: rgba(255, 148, 190, 0.75); font-weight: 700; }
     .stamp-like-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
     .stamp-like-btn.liked svg { fill: #ff94be; stroke: #ff94be; filter: drop-shadow(0 0 6px rgba(255, 148, 190, 0.75)); }
 
@@ -1689,39 +1488,37 @@
       flex: 1;
       text-align: center;
       background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(235,248,255,0.4);
+      border: 1px solid rgba(235,248,255,0.44);
       color: #f8faff;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
       font-weight: 700;
-      padding: 6px 4px;
+      padding: 6px 6px;
       text-decoration: none;
       border-radius: 999px;
-      transition: transform 0.18s var(--ease-luxury), background 0.18s, color 0.18s, box-shadow 0.18s;
+      transition: transform 0.16s var(--ease-luxury), background 0.16s, color 0.16s;
       cursor: pointer;
       touch-action: manipulation;
     }
     .link-tag:hover { transform: translate3d(0, -1px, 0); background: #fff; color: #120c1c; }
     .link-tag:active { transform: scale(0.95); }
     .link-tag.plot-btn {
-      border-color: rgba(220, 246, 255, 0.76);
+      border-color: rgba(220, 246, 255, 0.78);
       color: #f2fbff;
       background: rgba(190, 232, 255, 0.18);
     }
     .link-tag.plot-btn:hover {
       background: #e8f7ff;
       color: #111624;
-      box-shadow: 0 0 14px rgba(215, 246, 255, 0.6);
     }
     .link-tag.ggai {
-      border-color: rgba(255, 165, 205, 0.72);
+      border-color: rgba(255, 165, 205, 0.76);
       color: #ffe0ee;
       background: rgba(255, 110, 160, 0.22);
     }
     .link-tag.ggai:hover {
       background: #ff94be;
       color: #140812;
-      box-shadow: 0 0 14px rgba(255, 148, 190, 0.6);
     }
 
     .ted-card-controls {
@@ -1753,7 +1550,7 @@
     .btn-card-order:hover { background: #dff3ff; color: #0b101d; }
     .btn-card-del { background: rgba(140, 14, 42, 0.9); border-color: rgba(255, 140, 175, 0.45); }
 
-    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) NỔI BẬT LUNG LINH PHA LÊ TUYẾT (KHÔNG EMOJI) ================= */
+    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) PHA LÊ TUYẾT ================= */
     #husband-rank-modal {
       position: fixed;
       inset: 0;
@@ -1777,22 +1574,18 @@
       isolation: isolate;
 
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 34%),
-        linear-gradient(225deg, rgba(185, 240, 255, 0.2) 0%, transparent 40%),
-        radial-gradient(circle at 50% 0%, rgba(225, 250, 255, 0.34), transparent 62%),
-        radial-gradient(circle at 14% 88%, rgba(255, 205, 232, 0.22), transparent 62%),
-        radial-gradient(circle at 88% 84%, rgba(175, 235, 255, 0.28), transparent 64%),
-        linear-gradient(162deg, rgba(20, 28, 52, 0.95), rgba(10, 15, 32, 0.98));
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 34%),
+        radial-gradient(circle at 50% 0%, rgba(225, 250, 255, 0.32), transparent 62%),
+        radial-gradient(circle at 88% 84%, rgba(175, 235, 255, 0.24), transparent 64%),
+        linear-gradient(162deg, rgba(20, 28, 52, 0.96), rgba(10, 15, 32, 0.98));
 
       border: 1.8px solid rgba(242, 252, 255, 0.88);
       box-shadow:
-        0 26px 76px rgba(0, 0, 0, 0.66),
-        0 0 54px rgba(185, 240, 255, 0.46),
-        0 0 32px rgba(255, 205, 232, 0.28),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.8),
-        inset 0 0 42px rgba(215, 248, 255, 0.24);
+        0 24px 68px rgba(0, 0, 0, 0.64),
+        0 0 42px rgba(185, 240, 255, 0.38),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.75);
       color: #ffffff;
-      animation: rankModalReveal 0.34s var(--ease-luxury) forwards;
+      animation: rankModalReveal 0.24s var(--ease-luxury) forwards;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -1802,29 +1595,8 @@
       inset: 6px;
       border-radius: 30px;
       border: 1px solid rgba(235, 252, 255, 0.42);
-      box-shadow: inset 0 0 18px rgba(205, 246, 255, 0.16);
       pointer-events: none;
       z-index: 2;
-    }
-
-    .winter-rank-atelier::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -80%;
-      width: 52%;
-      height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(245, 253, 255, 0.38), rgba(255, 225, 240, 0.2), transparent);
-      transform: rotate(24deg) translate3d(0, 0, 0);
-      animation: crystalFacetGlint 5.6s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    @keyframes crystalFacetGlint {
-      0%, 66% { transform: rotate(24deg) translate3d(0, 0, 0); opacity: 0; }
-      80% { opacity: 0.95; }
-      100% { transform: rotate(24deg) translate3d(420%, 0, 0); opacity: 0; }
     }
 
     #rank-snow-vortex-canvas {
@@ -1853,16 +1625,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 20px rgba(175, 236, 255, 0.55);
-      transition: transform 0.2s var(--ease-luxury), background 0.2s ease;
       touch-action: manipulation;
-    }
-    .winter-rank-close-btn:hover {
-      transform: scale(1.08);
-      background: linear-gradient(135deg, rgba(205, 244, 255, 0.58), rgba(42, 64, 104, 0.9));
-    }
-    .winter-rank-close-btn:active {
-      transform: scale(0.92);
     }
 
     .winter-rank-header,
@@ -1873,7 +1636,7 @@
     }
 
     @keyframes rankModalReveal {
-      0% { opacity: 0; transform: scale3d(0.95, 0.95, 1) translate3d(0, 12px, 0); }
+      0% { opacity: 0; transform: scale3d(0.96, 0.96, 1) translate3d(0, 10px, 0); }
       100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
     }
 
@@ -1894,9 +1657,7 @@
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(195, 242, 255, 0.28), rgba(255, 205, 232, 0.2));
       border: 1px solid rgba(242, 252, 255, 0.78);
-      box-shadow: 0 0 22px rgba(185, 240, 255, 0.44), 0 2px 8px rgba(0,0,0,0.45);
       margin-bottom: 8px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     .winter-rank-header h3 {
@@ -1908,7 +1669,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 4px;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 24px rgba(190, 242, 255, 0.75));
     }
 
     .winter-rank-sub-hint {
@@ -1916,7 +1676,6 @@
       font-style: italic;
       font-size: 0.96rem;
       color: #f2fbff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.88);
     }
 
     .winter-rank-list {
@@ -1931,31 +1690,21 @@
       gap: 12px;
       padding: 10px 14px;
       border-radius: 24px;
-      background:
-        linear-gradient(120deg, rgba(220, 248, 255, 0.18) 0%, transparent 48%),
-        radial-gradient(circle at 86% 18%, rgba(255, 215, 236, 0.16), transparent 55%),
-        linear-gradient(135deg, rgba(22, 32, 56, 0.86), rgba(13, 19, 38, 0.92));
+      background: linear-gradient(135deg, rgba(22, 32, 56, 0.88), rgba(13, 19, 38, 0.94));
       border: 1px solid rgba(235, 250, 255, 0.56);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 8px 22px rgba(0, 0, 0, 0.42), 0 0 18px rgba(185, 240, 255, 0.18);
       cursor: pointer;
-      transition: transform 0.2s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s var(--ease-luxury), border-color 0.18s ease;
       touch-action: manipulation;
     }
 
     .winter-rank-card:hover {
-      transform: translate3d(0, -3px, 0);
+      transform: translate3d(0, -2px, 0);
       border-color: rgba(248, 254, 255, 0.98);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 32px rgba(190, 242, 255, 0.56), 0 0 20px rgba(255, 205, 232, 0.3);
     }
-    .winter-rank-card:active { transform: scale(0.98); }
 
     .winter-rank-card.rank-crown-1 {
       border-color: rgba(235, 252, 255, 0.98);
-      background:
-        linear-gradient(125deg, rgba(245, 253, 255, 0.32) 0%, transparent 52%),
-        radial-gradient(circle at 50% 0%, rgba(205, 246, 255, 0.3), transparent 65%),
-        linear-gradient(135deg, rgba(44, 68, 104, 0.9), rgba(66, 36, 66, 0.88));
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 38px rgba(190, 242, 255, 0.64), 0 0 22px rgba(255, 205, 232, 0.34);
+      background: linear-gradient(135deg, rgba(44, 68, 104, 0.92), rgba(66, 36, 66, 0.9));
     }
 
     .winter-pos-pill {
@@ -1968,20 +1717,10 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 700;
       font-size: 1.08rem;
-      letter-spacing: 0.6px;
       flex-shrink: 0;
       color: #ffffff;
       background: linear-gradient(145deg, rgba(205, 244, 255, 0.34), rgba(32, 48, 82, 0.72));
       border: 1px solid rgba(242, 252, 255, 0.76);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.56), 0 2px 8px rgba(0,0,0,0.45), 0 0 16px rgba(190, 242, 255, 0.32);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-    }
-
-    .winter-rank-card.rank-crown-1 .winter-pos-pill {
-      background: linear-gradient(145deg, rgba(230, 250, 255, 0.56), rgba(155, 224, 255, 0.42));
-      border-color: rgba(255, 255, 255, 0.98);
-      color: #ffffff;
-      box-shadow: 0 0 24px rgba(195, 244, 255, 0.75);
     }
 
     .winter-rank-avatar {
@@ -1991,7 +1730,6 @@
       object-fit: cover;
       object-position: center 20%;
       border: 1.5px solid rgba(242, 252, 255, 0.95);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.52), 0 0 20px rgba(190, 242, 255, 0.42);
       flex-shrink: 0;
       background: rgba(10, 14, 28, 0.85);
     }
@@ -2009,7 +1747,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.88), 0 0 16px rgba(205, 246, 255, 0.55);
     }
 
     .winter-rank-sub {
@@ -2020,7 +1757,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
     }
 
     .winter-heart-vote-btn {
@@ -2037,47 +1773,31 @@
       font-size: 0.76rem;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 0 20px rgba(190, 242, 255, 0.36), 0 2px 8px rgba(0,0,0,0.45);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-      transition: transform 0.18s var(--ease-luxury), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       touch-action: manipulation;
-    }
-
-    .winter-heart-vote-btn:hover {
-      transform: scale3d(1.06, 1.06, 1);
-      border-color: #ffffff;
-      box-shadow: 0 0 24px rgba(205, 246, 255, 0.58);
-    }
-
-    .winter-heart-vote-btn:active {
-      transform: scale3d(0.92, 0.92, 1);
     }
 
     .winter-heart-vote-btn.liked {
       background: linear-gradient(135deg, rgba(255, 120, 170, 0.62), rgba(165, 226, 255, 0.48));
       border-color: #ffffff;
-      color: #ffffff;
-      box-shadow: 0 0 24px rgba(205, 246, 255, 0.62), 0 0 14px rgba(255, 120, 170, 0.48);
     }
 
-    /* ================= DIỄN ĐÀN PHẢN HỒI: THU NHỎ MỀM MẠI HƠN & LUNG LINH ================= */
+    /* ================= DIỄN ĐÀN PHẢN HỒI MỀM MẠI & LUNG LINH ================= */
     .forum-winter-salon {
       width: min(100%, 640px);
       margin: 24px auto 0;
       background:
         radial-gradient(circle at 50% 0%, rgba(235, 250, 255, 0.24), transparent 56%),
         radial-gradient(circle at 88% 92%, rgba(255, 175, 212, 0.16), transparent 62%),
-        linear-gradient(165deg, rgba(20, 17, 36, 0.92), rgba(11, 9, 22, 0.96));
-      border: 1px solid rgba(255, 242, 248, 0.62);
+        linear-gradient(165deg, rgba(22, 18, 40, 0.92), rgba(12, 10, 24, 0.96));
+      border: 1.2px solid rgba(255, 242, 248, 0.66);
       padding: 15px 15px;
-      border-radius: 26px;
+      border-radius: 28px;
       position: relative;
       overflow: hidden;
       z-index: 15;
       box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.5),
-        0 0 28px rgba(215, 244, 255, 0.24),
-        0 0 18px rgba(255, 165, 208, 0.16),
+        0 12px 28px rgba(0, 0, 0, 0.48),
+        0 0 24px rgba(215, 244, 255, 0.22),
         inset 0 1px 0 rgba(255, 255, 255, 0.48);
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
@@ -2086,28 +1806,9 @@
       content: "";
       position: absolute;
       inset: 4px;
-      border-radius: 22px;
+      border-radius: 24px;
       border: 1px solid rgba(255, 240, 248, 0.28);
       pointer-events: none;
-    }
-
-    .forum-winter-salon::after {
-      content: "";
-      position: absolute;
-      top: -45%;
-      left: -75%;
-      width: 45%;
-      height: 190%;
-      background: linear-gradient(90deg, transparent, rgba(255, 250, 255, 0.28), transparent);
-      transform: rotate(22deg) translate3d(0, 0, 0);
-      animation: salonGlintSweep 8s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes salonGlintSweep {
-      0%, 72% { transform: rotate(22deg) translate3d(0, 0, 0); opacity: 0; }
-      84% { opacity: 0.85; }
-      100% { transform: rotate(22deg) translate3d(420%, 0, 0); opacity: 0; }
     }
 
     .forum-top-bar {
@@ -2133,7 +1834,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82), 0 0 16px rgba(255, 185, 218, 0.55);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82), 0 0 14px rgba(255, 185, 218, 0.5);
     }
 
     .soft-name-note {
@@ -2149,13 +1850,12 @@
       color: rgba(255, 238, 246, 0.96);
       background: linear-gradient(135deg, rgba(255, 245, 250, 0.14), rgba(215, 244, 255, 0.1));
       border: 1px solid rgba(240, 248, 255, 0.36);
-      box-shadow: 0 0 14px rgba(215, 244, 255, 0.18);
       position: relative;
       z-index: 2;
     }
 
     .btn-open-feedback-modal {
-      background: linear-gradient(135deg, rgba(255, 110, 160, 0.52), rgba(165, 22, 60, 0.64));
+      background: linear-gradient(135deg, rgba(255, 110, 160, 0.56), rgba(165, 22, 60, 0.68));
       border: 1px solid rgba(255, 232, 242, 0.78);
       color: #fff;
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -2166,14 +1866,7 @@
       cursor: pointer;
       border-radius: 999px;
       letter-spacing: 0.5px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36), 0 0 18px rgba(255, 130, 175, 0.38);
-      transition: transform 0.2s var(--ease-luxury), box-shadow 0.2s ease, border-color 0.2s ease;
       touch-action: manipulation;
-    }
-    .btn-open-feedback-modal:hover {
-      transform: translate3d(0, -1px, 0) scale(1.02);
-      border-color: #ffffff;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42), 0 0 22px rgba(255, 165, 208, 0.52);
     }
     .btn-open-feedback-modal:active { transform: scale(0.95); }
 
@@ -2187,6 +1880,7 @@
       position: relative;
       z-index: 2;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
@@ -2204,20 +1898,10 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background:
-        radial-gradient(circle at 95% 10%, rgba(215, 244, 255, 0.14), transparent 48%),
-        radial-gradient(circle at 5% 90%, rgba(255, 165, 208, 0.12), transparent 52%),
-        linear-gradient(145deg, rgba(26, 21, 44, 0.88), rgba(15, 11, 28, 0.94));
+      background: linear-gradient(145deg, rgba(26, 21, 44, 0.88), rgba(15, 11, 28, 0.94));
       padding: 9px 12px;
       border-radius: 18px;
       border: 1px solid rgba(240, 248, 255, 0.38);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36), 0 0 16px rgba(215, 244, 255, 0.14), inset 0 1px 0 rgba(255,255,255,0.22);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .forum-post-card:hover {
-      border-color: rgba(255, 236, 246, 0.64);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 22px rgba(220, 246, 255, 0.24);
     }
 
     .discord-message-item {
@@ -2233,7 +1917,6 @@
       object-fit: cover;
       flex-shrink: 0;
       border: 1.5px solid rgba(255, 236, 246, 0.85);
-      box-shadow: 0 0 14px rgba(255, 165, 208, 0.4), 0 0 8px rgba(215, 244, 255, 0.28);
       background: rgba(24, 12, 24, 0.8);
     }
 
@@ -2257,7 +1940,6 @@
       font-weight: 700;
       font-size: 0.98rem;
       color: #fff;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.8);
     }
     .author-badge {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -2297,8 +1979,6 @@
       border-radius: 13px;
       background: linear-gradient(135deg, rgba(16, 12, 28, 0.72), rgba(28, 18, 38, 0.68));
       border: 1px solid rgba(235, 248, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     }
 
     .comment-actions-row {
@@ -2319,13 +1999,7 @@
       cursor: pointer;
       padding: 2px 10px;
       border-radius: 999px;
-      transition: color 0.18s, border-color 0.18s, background 0.18s;
       touch-action: manipulation;
-    }
-    .btn-reply-comment:hover {
-      color: #ffffff;
-      border-color: rgba(255, 220, 236, 0.65);
-      background: rgba(255, 140, 185, 0.18);
     }
 
     .comment-replies-list {
@@ -2365,9 +2039,6 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 0.92rem;
       outline: none;
-    }
-    .reply-composer-input:focus {
-      border-color: #ffe0ec;
     }
 
     .reply-send-btn {
@@ -2410,7 +2081,7 @@
       padding: 20px;
     }
 
-    /* ================= TẬP HỒ SƠ ĐỌC CHAR: BẢNG RỘNG ĐỌC HOÀN TOÀN MỚI ================= */
+    /* ================= TẬP HỒ SƠ ĐỌC CHAR ================= */
     .dossier-inspect-overlay {
       position: fixed;
       inset: 0;
@@ -2427,23 +2098,20 @@
       max-width: 720px;
       background:
         radial-gradient(circle at 50% 0%, rgba(225, 248, 255, 0.22), transparent 58%),
-        radial-gradient(circle at 90% 90%, rgba(255, 195, 224, 0.14), transparent 60%),
         linear-gradient(162deg, rgba(20, 26, 48, 0.97) 0%, rgba(11, 14, 28, 0.99) 100%);
       border: 1.5px solid rgba(235, 250, 255, 0.76);
       padding: 28px 26px 26px;
       position: relative;
-      box-shadow:
-        0 26px 76px rgba(0, 0, 0, 0.74),
-        0 0 44px rgba(190, 242, 255, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.52);
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 32px;
-      animation: inspectCardOpen 0.3s var(--ease-luxury) forwards;
+      animation: inspectCardOpen 0.24s var(--ease-luxury) forwards;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     @keyframes inspectCardOpen {
-      0% { opacity: 0; transform: scale3d(0.96, 0.96, 1) translate3d(0, 12px, 0); }
+      0% { opacity: 0; transform: scale3d(0.96, 0.96, 1) translate3d(0, 10px, 0); }
       100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
     }
 
@@ -2467,7 +2135,6 @@
       letter-spacing: 1.8px;
       font-weight: 700;
       display: inline-block;
-      box-shadow: 0 0 14px rgba(185, 238, 255, 0.25);
     }
 
     .close-inspect-btn {
@@ -2486,11 +2153,8 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.2s var(--ease-luxury), background 0.2s ease, border-color 0.2s ease;
       touch-action: manipulation;
     }
-    .close-inspect-btn:hover { transform: scale(1.06); background: rgba(190, 242, 255, 0.3); border-color: #fff; }
-    .close-inspect-btn:active { transform: scale(0.94); }
 
     .inspect-name-heading {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
@@ -2499,7 +2163,6 @@
       color: #fff;
       margin: 4px 0 12px;
       line-height: 1.15;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.78), 0 0 18px rgba(195, 244, 255, 0.45);
     }
 
     .hazard-meter-line {
@@ -2516,7 +2179,6 @@
       width: 85%;
       height: 100%;
       background: linear-gradient(90deg, #8fd8ff, #ffffff, #ff9ec6);
-      box-shadow: 0 0 12px rgba(210, 245, 255, 0.8);
     }
 
     .inspect-reading-grid {
@@ -2541,7 +2203,6 @@
       border-radius: 22px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.55), 0 0 22px rgba(190, 242, 255, 0.22);
     }
     .inspect-mugshot img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 
@@ -2552,10 +2213,10 @@
       margin: 0 0 12px;
       position: relative;
       color: #141a26;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.45), 0 0 18px rgba(210, 244, 255, 0.24);
       border-radius: 20px;
       max-height: 280px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .memo-note-header {
       font-family: 'JetBrains Mono', monospace;
@@ -2594,14 +2255,14 @@
       letter-spacing: 1px;
       cursor: pointer;
       border-radius: 999px;
-      transition: transform 0.2s var(--ease-luxury), box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.16s var(--ease-luxury), background 0.16s ease, color 0.16s ease;
       touch-action: manipulation;
     }
     .inspect-actions a:active, .inspect-actions button:active { transform: scale(0.95); }
     .btn-act-plot { background: rgba(190, 240, 255, 0.2); border: 1px solid #ccefff; color: #f2fbff; }
-    .btn-act-plot:hover { transform: translate3d(0, -2px, 0); background: #dff5ff; color: #101828; box-shadow: 0 0 18px rgba(190, 240, 255, 0.55); }
+    .btn-act-plot:hover { background: #dff5ff; color: #101828; }
     .btn-act-ggai { background: rgba(255, 130, 175, 0.22); border: 1px solid #ff9ec6; color: #ffe0ee; }
-    .btn-act-ggai:hover { transform: translate3d(0, -2px, 0); background: #ff94be; color: #140812; box-shadow: 0 0 18px rgba(255, 148, 190, 0.55); }
+    .btn-act-ggai:hover { background: #ff94be; color: #140812; }
 
     /* ================= BẢN GIẤY ĐIỀU TRA / PLOT VĂN ÁN CUỘN DỌC ================= */
     #plot-dossier-modal {
@@ -2621,28 +2282,14 @@
       max-height: 85vh;
       background: linear-gradient(170deg, rgba(248, 251, 255, 0.98) 0%, rgba(226, 236, 248, 0.96) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 25px 80px rgba(0,0,0,0.75), inset 0 0 50px rgba(190, 232, 255, 0.28);
+      box-shadow: 0 24px 72px rgba(0,0,0,0.72), inset 0 0 40px rgba(190, 232, 255, 0.24);
       padding: 35px 28px;
       color: #141923;
       position: relative;
       display: flex;
       flex-direction: column;
-      border-radius: 24px;
-      animation: inspectCardOpen 0.3s var(--ease-luxury) forwards;
-    }
-
-    .plot-scroll-paper::before {
-      content: "";
-      position: absolute;
-      top: -12px;
-      left: 30px;
-      width: 16px;
-      height: 44px;
-      border: 3px solid #5a687a;
-      border-radius: 8px;
-      background: transparent;
-      box-shadow: 1px 1px 3px rgba(0,0,0,0.45);
-      transform: rotate(-6deg);
+      border-radius: 26px;
+      animation: inspectCardOpen 0.24s var(--ease-luxury) forwards;
     }
 
     .plot-scroll-header {
@@ -2666,9 +2313,9 @@
       color: #1a202c;
       text-align: justify;
       white-space: pre-wrap;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
-    .plot-body-scroll-area::-webkit-scrollbar { width: 5px; }
-    .plot-body-scroll-area::-webkit-scrollbar-thumb { background: #3b7aa8; border-radius: 3px; }
 
     .close-plot-btn {
       position: absolute;
@@ -2701,11 +2348,12 @@
       overflow-y: auto;
       background: linear-gradient(165deg, rgba(24, 22, 46, 0.97) 0%, rgba(12, 11, 24, 0.99) 100%);
       border: 1px solid rgba(240, 248, 255, 0.56);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 28px 22px;
-      box-shadow: 0 0 50px rgba(210, 20, 58, 0.24), 0 0 24px rgba(215, 244, 255, 0.2);
+      box-shadow: 0 0 40px rgba(210, 20, 58, 0.22);
       position: relative;
-      animation: inspectCardOpen 0.3s var(--ease-luxury) forwards;
+      animation: inspectCardOpen 0.24s var(--ease-luxury) forwards;
+      -webkit-overflow-scrolling: touch;
     }
 
     .field-wrap { margin-bottom: 14px; }
@@ -2769,7 +2417,7 @@
 
     .btn-terminal-submit {
       width: 100%;
-      background: linear-gradient(135deg, rgba(200, 18, 60, 0.9) 0%, rgba(255, 85, 138, 0.92) 100%);
+      background: linear-gradient(135deg, rgba(200, 18, 60, 0.92) 0%, rgba(255, 85, 138, 0.94) 100%);
       border: 1px solid rgba(255, 225, 238, 0.68);
       border-radius: 999px;
       color: #fff;
@@ -2780,22 +2428,17 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36), 0 0 18px rgba(255, 110, 160, 0.35);
-      transition: transform 0.2s var(--ease-luxury), filter 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s var(--ease-luxury), filter 0.16s ease;
       touch-action: manipulation;
     }
-    .btn-terminal-submit:hover {
-      transform: translate3d(0, -1px, 0);
-      filter: brightness(1.08);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 140, 185, 0.55);
-    }
+    .btn-terminal-submit:hover { filter: brightness(1.06); }
     .btn-terminal-submit:active { transform: scale(0.96); }
 
     #ted-active-desk {
       display: none;
       background: rgba(20, 18, 36, 0.94);
       border: 1px solid rgba(240, 248, 255, 0.56);
-      border-radius: 26px;
+      border-radius: 28px;
       padding: 22px 18px;
       margin-bottom: 25px;
       position: relative;
@@ -2858,7 +2501,7 @@
   <div class="uv-glow-trace uv-trace-2">LIES. LIES. LIES. // CHẠY TRỐN VÔ ÍCH</div>
   <div class="uv-glow-trace uv-trace-3">EVIDENCE #042719 // KHÔNG MỘT AI SỐNG SÓT</div>
 
-  <!-- HIỆU ỨNG MỞ CỔNG BĂNG TUYẾT LUNG LINH -->
+  <!-- HIỆU ỨNG MỞ CỔNG BĂNG TUYẾT NHẸ MƯỢT -->
   <div id="frost-portal-flash">
     <div class="frost-portal-emblem">✦ Entering Winter Archive ✦</div>
   </div>
@@ -2867,7 +2510,7 @@
   <audio id="noir-ambient-audio" preload="auto"></audio>
 
   <div class="spotlight-layer" id="spotlight"></div>
-  <!-- CANVAS HỢP NHẤT 1 LAYER DUY NHẤT (SƯƠNG MÙ + TUYẾT + SAO BĂNG + TINH LINH + VỆT CHẠM + GỢN SÁNG) -->
+  <!-- CANVAS HỢP NHẤT 1 LAYER DUY NHẤT -->
   <canvas id="ambient-master-canvas"></canvas>
 
   <!-- ================= NÚT ĐÈN, NHẠC, TED, XÓA CACHE NHỎ GỌN & MỀM MẠI ================= -->
@@ -2898,8 +2541,6 @@
   <section id="gate-18">
     <div class="gate-curtain-stage">
       <img src="file_000000000fa0821183912277a9d4f3b9.png" alt="Cảnh báo 18+" class="gate-curtain-img" decoding="async">
-      <div class="gate-wind-gust"></div>
-      <div class="gate-wind-gust gust-2"></div>
       <div class="gate-frost-vignette"></div>
       <canvas id="gate-blizzard-canvas"></canvas>
     </div>
@@ -2913,30 +2554,28 @@
   <section id="letter-screen">
     <div class="forensic-dossier-letter" id="letter-paper-elm">
       <div class="letter-inner-filigree"></div>
-      <div class="letter-light-sheen"></div>
 
-      <div class="dossier-barcode letter-reveal-item letter-reveal-1">
+      <div class="dossier-barcode letter-reveal-item">
         <span>MEMORANDUM // DEPT-04</span>
         <span>FROST-THREAT // CLASSIFIED</span>
       </div>
 
-      <div class="dossier-headline letter-reveal-item letter-reveal-2">
+      <div class="dossier-headline letter-reveal-item">
         <h2>Welcome to California</h2>
         <span class="sub">CHIEF CUSTODIAN OF RECORDS: TED</span>
       </div>
 
-      <div class="dossier-body letter-reveal-item letter-reveal-3">
+      <div class="dossier-body letter-reveal-item">
         Chào mừng bạn đã bước vào hệ thống điều tra đen của California giữa cơn bão tuyết mờ ảo. Mọi bức ảnh, vết nứt tâm thần và chuỗi sự kiện tại đây đều là <em>những manh mối còn sót lại từ bóng tối</em>. Mỗi nạn nhân và kẻ thủ ác đều được nối với nhau qua một sợi chỉ định mệnh.
         <span class="letter-quote-ribbon">"Trust the facts, not the rumors. Not every story has a happy ending."</span>
       </div>
 
-      <div class="seal-permit-zone letter-reveal-item letter-reveal-4">
+      <div class="seal-permit-zone letter-reveal-item">
         <div class="seal-shockwave-ring" id="seal-shockwave"></div>
         <div class="authentic-seal-stage" id="art-seal" title="Chạm con dấu để đóng & mở hồ sơ">
           <div class="seal-ring-aura"></div>
           <div class="authentic-seal-img-box">
             <img src="3db528aa495fc9bb744225717959df4397e2032afbaf3a16464bc99387664be6 (1).png" alt="Con dấu đóng" decoding="async">
-            <div class="seal-shimmer-sweep"></div>
           </div>
         </div>
         <div style="font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:#4b1626; font-weight:700; margin-top:2px;">[ CHẠM CON DẤU ĐỂ ĐÓNG &amp; MỞ HỒ SƠ ]</div>
@@ -3090,7 +2729,7 @@
       </div>
     </section>
 
-    <!-- KHUNG PAGE MƠ MỘNG CÓ ẢNH NỀN 'media_1795839373 (1).png' & NÚT FONT MỀM 'page' -->
+    <!-- KHUNG PAGE HƠI MỜ ẢO NHƯNG RÕ ẢNH -->
     <div class="ted-page-intro-card">
       <img src="media_1795839373 (1).png" alt="Ted Page Background" class="ted-page-bg-art" loading="lazy" decoding="async">
       <div class="hub-pin-node" id="hub-pin"></div>
@@ -3105,7 +2744,7 @@
       </a>
     </div>
 
-    <!-- BẢNG HỒ SƠ NHÂN VẬT ĐỒNG ĐỀU & LUNG LINH -->
+    <!-- BẢNG HỒ SƠ NHÂN VẬT MỀM MẠI, LUNG LINH & CÓ TRANG TRÍ PHÍA SAU -->
     <div class="conspiracy-board-wall" id="cases-wall"></div>
 
     <!-- DIỄN ĐÀN PHẢN HỒI & KHUNG MANH MỐI MỀM MẠI — KHÔNG ICON -->
@@ -3168,7 +2807,7 @@
     </div>
   </div>
 
-  <!-- MODAL XEM CHI TIẾT HỒ SƠ PHÓNG TO (BẢNG RỘNG ĐỌC HOÀN TOÀN MỚI) -->
+  <!-- MODAL XEM CHI TIẾT HỒ SƠ PHÓNG TO -->
   <div class="dossier-inspect-overlay" id="inspect-modal">
     <div class="dossier-inspect-card">
       <button class="close-inspect-btn" id="btn-close-inspect" aria-label="Đóng hồ sơ">&times;</button>
@@ -3280,7 +2919,7 @@
   </div>
 
   <script>
-    /* ================= 1. HỆ THỐNG ĐỒ HỌA HỢP NHẤT & HIỆU ỨNG MỚI MƯỢT MÀ ================= */
+    /* ================= 1. HỆ THỐNG ĐỒ HỌA HỢP NHẤT CHỐNG LAG TOÀN PROMPT ================= */
     const IS_MOBILE = window.innerWidth < 768;
     let isSceneTransitioning = false;
     let isPreloadingBoot = true;
@@ -3336,15 +2975,8 @@
       const cy = size / 2;
       const r = size * 0.36;
 
-      const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 0.48);
-      halo.addColorStop(0, 'rgba(235, 252, 255, 0.85)');
-      halo.addColorStop(0.55, 'rgba(180, 234, 255, 0.28)');
-      halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, size, size);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.lineWidth = 1.2;
       ctx.lineCap = 'round';
       for (let i = 0; i < 6; i++) {
         const ang = (i * Math.PI) / 3;
@@ -3354,70 +2986,21 @@
         ctx.moveTo(cx, cy);
         ctx.lineTo(ex, ey);
         ctx.stroke();
-
-        const bx = cx + Math.cos(ang) * r * 0.62;
-        const by = cy + Math.sin(ang) * r * 0.62;
-        const branchLen = r * 0.26;
-        for (const side of [-0.65, 0.65]) {
-          ctx.beginPath();
-          ctx.moveTo(bx, by);
-          ctx.lineTo(bx + Math.cos(ang + side) * branchLen, by + Math.sin(ang + side) * branchLen);
-          ctx.stroke();
-        }
       }
       return c;
     }
 
-    function createSnowSpiritSprite(size) {
-      const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
-      const ctx = c.getContext('2d');
-      const cx = size / 2;
-      const cy = size / 2;
+    const SNOW_SPRITE = createSoftGlowSprite(22, 'rgba(255,254,255,0.96)', 'rgba(220,242,255,0.48)');
+    const CRIMSON_SPRITE = createSoftGlowSprite(22, 'rgba(255,120,164,0.94)', 'rgba(215,32,74,0.34)');
+    const SPARKLE_SPRITE = createSparkleDiamondSprite(28);
+    const CRYSTAL_FLAKE_SPRITE = createCrystalFlakeSprite(30);
 
-      const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 0.48);
-      halo.addColorStop(0, 'rgba(255, 252, 255, 0.99)');
-      halo.addColorStop(0.42, 'rgba(202, 240, 255, 0.65)');
-      halo.addColorStop(0.76, 'rgba(255, 185, 218, 0.3)');
-      halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, size, size);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.99)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(cx - size * 0.31, cy);
-      ctx.lineTo(cx + size * 0.31, cy);
-      ctx.moveTo(cx, cy - size * 0.31);
-      ctx.lineTo(cx, cy + size * 0.31);
-      ctx.moveTo(cx - size * 0.18, cy - size * 0.18);
-      ctx.lineTo(cx + size * 0.18, cy + size * 0.18);
-      ctx.moveTo(cx + size * 0.18, cy - size * 0.18);
-      ctx.lineTo(cx - size * 0.18, cy + size * 0.18);
-      ctx.stroke();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-      return c;
-    }
-
-    const SNOW_SPRITE = createSoftGlowSprite(24, 'rgba(255,254,255,0.98)', 'rgba(220,242,255,0.54)');
-    const CRIMSON_SPRITE = createSoftGlowSprite(24, 'rgba(255,120,164,0.96)', 'rgba(215,32,74,0.38)');
-    const MIST_SPRITE = createSoftGlowSprite(96, 'rgba(224,242,255,0.14)', 'rgba(255,190,218,0.06)');
-    const SPIRIT_SPRITE = createSnowSpiritSprite(42);
-    const SPARKLE_SPRITE = createSparkleDiamondSprite(32);
-    const CRYSTAL_FLAKE_SPRITE = createCrystalFlakeSprite(36);
-
-    /* ---------- BÃO TUYẾT CỔNG 18+ (TỰ DỪNG KHI ĐÃ QUA CỔNG ĐỂ TIẾT KIỆM GPU) ---------- */
+    /* ---------- BÃO TUYẾT CỔNG 18+ (TỰ DỪNG NGAY KHI BẤM ĐỒNG Ý) ---------- */
     const gateBlizzardCanvas = document.getElementById('gate-blizzard-canvas');
     const gateCtx = gateBlizzardCanvas.getContext('2d');
     let gateBlizzardRunning = true;
     let gateBlizzardAnimId = null;
     let gateFlakes = [];
-    let gateStreaks = [];
     let windPhase = 0;
 
     function resizeGateBlizzard() {
@@ -3427,42 +3010,37 @@
     }
     resizeGateBlizzard();
 
-    const GATE_FLAKE_COUNT = IS_MOBILE ? 22 : 44;
+    const GATE_FLAKE_COUNT = IS_MOBILE ? 14 : 26;
     for (let i = 0; i < GATE_FLAKE_COUNT; i++) {
       const depth = Math.random();
       gateFlakes.push({
         x: Math.random() * gateBlizzardCanvas.width,
         y: Math.random() * gateBlizzardCanvas.height,
-        size: 3 + depth * 10,
-        vx: 1.7 + depth * 4.2,
-        vy: 0.8 + depth * 2.4,
+        size: 3 + depth * 8,
+        vx: 1.6 + depth * 3.4,
+        vy: 0.7 + depth * 2.0,
         sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.024 + Math.random() * 0.036,
-        alpha: 0.36 + depth * 0.64,
-        isCrimson: Math.random() < 0.16,
-        isSparkle: i % 6 === 0,
-        isCrystal: i % 7 === 0
+        swaySpeed: 0.024 + Math.random() * 0.03,
+        alpha: 0.38 + depth * 0.58,
+        isCrimson: Math.random() < 0.15,
+        isSparkle: i % 5 === 0
       });
     }
 
-    const GATE_STREAK_COUNT = IS_MOBILE ? 6 : 12;
-    for (let i = 0; i < GATE_STREAK_COUNT; i++) {
-      gateStreaks.push({
-        x: Math.random() * gateBlizzardCanvas.width,
-        y: Math.random() * gateBlizzardCanvas.height,
-        len: 32 + Math.random() * 72,
-        speed: 8 + Math.random() * 9.5,
-        alpha: 0.1 + Math.random() * 0.18
-      });
+    function stopGateBlizzardImmediate() {
+      gateBlizzardRunning = false;
+      if (gateBlizzardAnimId) {
+        cancelAnimationFrame(gateBlizzardAnimId);
+        gateBlizzardAnimId = null;
+      }
+      if (gateCtx && gateBlizzardCanvas) {
+        gateCtx.clearRect(0, 0, gateBlizzardCanvas.width, gateBlizzardCanvas.height);
+      }
     }
 
     function drawGateBlizzard() {
-      if (!gateBlizzardRunning || document.visibilityState === 'hidden') {
+      if (!gateBlizzardRunning || document.visibilityState === 'hidden' || isSceneTransitioning) {
         gateBlizzardAnimId = null;
-        return;
-      }
-      if (isSceneTransitioning || isPreloadingBoot) {
-        gateBlizzardAnimId = requestAnimationFrame(drawGateBlizzard);
         return;
       }
       const w = gateBlizzardCanvas.width;
@@ -3470,50 +3048,23 @@
       gateCtx.clearRect(0, 0, w, h);
 
       windPhase += 0.017;
-      const gustBoost = 1 + Math.sin(windPhase) * 0.65 + Math.cos(windPhase * 2.1) * 0.25;
-      const vortexX = w * 0.62;
-      const vortexY = h * 0.44;
-
-      gateCtx.lineWidth = 1.3;
-      gateCtx.lineCap = 'round';
-      for (let i = 0; i < gateStreaks.length; i++) {
-        const s = gateStreaks[i];
-        s.x += s.speed * gustBoost;
-        s.y += s.speed * 0.32 + Math.sin(windPhase + i) * 0.8;
-        if (s.x > w + s.len || s.y > h + s.len) {
-          s.x = -s.len - Math.random() * w * 0.35;
-          s.y = Math.random() * h * 0.9;
-        }
-        gateCtx.strokeStyle = `rgba(255, 246, 252, ${s.alpha})`;
-        gateCtx.beginPath();
-        gateCtx.moveTo(s.x, s.y);
-        gateCtx.lineTo(s.x + s.len, s.y + s.len * 0.32);
-        gateCtx.stroke();
-      }
+      const gustBoost = 1 + Math.sin(windPhase) * 0.55;
 
       for (let i = 0; i < gateFlakes.length; i++) {
         const f = gateFlakes[i];
         f.sway += f.swaySpeed;
-        const dx = f.x - vortexX;
-        const dy = f.y - vortexY;
-        const dist = Math.hypot(dx, dy) || 1;
-        const swirlForce = dist < 250 ? (1 - dist / 250) * 1.55 : 0.28;
-
-        f.x += f.vx * gustBoost + Math.cos(f.sway) * 0.88 - (dy / dist) * swirlForce;
-        f.y += f.vy + Math.sin(f.sway) * 0.56 + (dx / dist) * swirlForce * 0.68;
+        f.x += f.vx * gustBoost + Math.cos(f.sway) * 0.75;
+        f.y += f.vy + Math.sin(f.sway) * 0.45;
 
         if (f.x > w + f.size) f.x = -f.size;
-        if (f.x < -f.size * 2) f.x = w + f.size;
         if (f.y > h + f.size) {
           f.y = -f.size;
           f.x = Math.random() * w;
         }
-        if (f.y < -f.size * 2) f.y = h + f.size;
 
-        const sparklePulse = 0.65 + 0.35 * Math.sin(f.sway * 2.4);
-        gateCtx.globalAlpha = Math.min(1, f.alpha * sparklePulse);
-        const sprite = f.isCrystal ? CRYSTAL_FLAKE_SPRITE : (f.isSparkle ? SPARKLE_SPRITE : (f.isCrimson ? CRIMSON_SPRITE : SNOW_SPRITE));
-        const drawSize = f.isCrystal ? f.size * 1.9 : (f.isSparkle ? f.size * 1.65 : f.size);
+        gateCtx.globalAlpha = f.alpha;
+        const sprite = f.isSparkle ? SPARKLE_SPRITE : (f.isCrimson ? CRIMSON_SPRITE : SNOW_SPRITE);
+        const drawSize = f.isSparkle ? f.size * 1.5 : f.size;
         gateCtx.drawImage(sprite, f.x - drawSize * 0.5, f.y - drawSize * 0.5, drawSize, drawSize);
       }
       gateCtx.globalAlpha = 1;
@@ -3521,25 +3072,23 @@
     }
     gateBlizzardAnimId = requestAnimationFrame(drawGateBlizzard);
 
-    /* ---------- CANVAS TỔNG HỢP 1 LAYER DUY NHẤT (SƯƠNG MÙ + TUYẾT + SAO BĂNG + TINH LINH + VỆT CHẠM + GỢN SÁNG) ---------- */
+    /* ---------- CANVAS TỔNG HỢP 1 LAYER DUY NHẤT (NHẸ MƯỢT KHI CUỘN) ---------- */
     const masterCanvas = document.getElementById('ambient-master-canvas');
     const masterCtx = masterCanvas.getContext('2d');
 
-    let fogs = [];
     let ambientParticles = [];
-    let snowSpirits = [];
-    let shootingStars = [];
     let touchSparkles = [];
     let tapHaloRipples = [];
     let ambientWind = 0;
     let isScrollingFast = false;
     let scrollStopTimer = null;
-    let masterLoopRunning = true;
+    let masterLoopRunning = false;
+    let masterAnimId = null;
 
     window.addEventListener('scroll', () => {
       isScrollingFast = true;
       clearTimeout(scrollStopTimer);
-      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 90);
+      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 110);
     }, { passive: true });
 
     function resizeAmbientCanvases() {
@@ -3550,246 +3099,91 @@
     window.addEventListener('resize', resizeAmbientCanvases, { passive: true });
     resizeAmbientCanvases();
 
-    const FOG_COUNT = IS_MOBILE ? 2 : 4;
-    for (let i = 0; i < FOG_COUNT; i++) {
-      fogs.push({
-        x: Math.random() * masterCanvas.width,
-        y: Math.random() * masterCanvas.height,
-        r: 130 + Math.random() * 140,
-        dx: 0.28 + Math.random() * 0.42,
-        dy: (Math.random() - 0.5) * 0.2,
-        alpha: 0.28 + Math.random() * 0.3
-      });
-    }
-
-    const AMBIENT_COUNT = IS_MOBILE ? 28 : 54;
+    const AMBIENT_COUNT = IS_MOBILE ? 16 : 30;
     for (let i = 0; i < AMBIENT_COUNT; i++) {
-      const isEmber = i < (IS_MOBILE ? 3 : 6);
       const depth = Math.random();
       ambientParticles.push({
         x: Math.random() * masterCanvas.width,
         y: Math.random() * masterCanvas.height,
-        size: isEmber ? (4 + depth * 5.5) : (3.5 + depth * 10),
-        vx: isEmber ? (Math.random() - 0.5) * 0.5 : (0.68 + depth * 1.85),
-        vy: isEmber ? -(0.42 + depth * 0.7) : (0.48 + depth * 1.48),
+        size: 3.5 + depth * 8,
+        vx: 0.55 + depth * 1.4,
+        vy: 0.45 + depth * 1.25,
         sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.02 + Math.random() * 0.03,
-        alpha: 0.38 + depth * 0.62,
-        isEmber,
-        isSparkle: !isEmber && (i % 5 === 0),
-        isCrystal: !isEmber && (i % 6 === 0)
-      });
-    }
-
-    const SPIRIT_COUNT = IS_MOBILE ? 6 : 12;
-    for (let i = 0; i < SPIRIT_COUNT; i++) {
-      snowSpirits.push({
-        x: Math.random() * masterCanvas.width,
-        y: Math.random() * masterCanvas.height,
-        size: 16 + Math.random() * 16,
-        vx: (Math.random() - 0.5) * 0.85,
-        vy: -0.24 - Math.random() * 0.45,
-        phase: Math.random() * Math.PI * 2,
-        phaseSpeed: 0.028 + Math.random() * 0.026
+        swaySpeed: 0.02 + Math.random() * 0.025,
+        alpha: 0.35 + depth * 0.55,
+        isSparkle: i % 4 === 0,
+        isCrystal: i % 6 === 0
       });
     }
 
     function spawnFrostHaloRipple(x, y) {
       if (isScrollingFast || isSceneTransitioning || isPreloadingBoot) return;
-      if (tapHaloRipples.length >= 6) tapHaloRipples.shift();
+      if (tapHaloRipples.length >= 4) tapHaloRipples.shift();
       tapHaloRipples.push({
         x,
         y,
         r: 6,
-        maxR: IS_MOBILE ? 44 : 62,
+        maxR: IS_MOBILE ? 38 : 52,
         life: 0,
-        maxLife: 22
+        maxLife: 18
       });
     }
 
     function spawnTouchSparkle(x, y, burstCount = 1) {
       if (isScrollingFast || isSceneTransitioning || isPreloadingBoot) return;
-      const maxCap = IS_MOBILE ? 20 : 34;
+      const maxCap = IS_MOBILE ? 14 : 24;
       for (let k = 0; k < burstCount; k++) {
         if (touchSparkles.length >= maxCap) touchSparkles.shift();
         const angle = Math.random() * Math.PI * 2;
-        const speed = burstCount > 1 ? (0.8 + Math.random() * 2.2) : (0.2 + Math.random() * 0.7);
+        const speed = burstCount > 1 ? (0.7 + Math.random() * 1.8) : (0.2 + Math.random() * 0.5);
         touchSparkles.push({
-          x: x + (Math.random() - 0.5) * 8,
-          y: y + (Math.random() - 0.5) * 8,
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 6,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.35,
-          size: (burstCount > 1 ? 14 : 11) + Math.random() * 9,
+          vy: Math.sin(angle) * speed - 0.3,
+          size: (burstCount > 1 ? 13 : 10) + Math.random() * 7,
           life: 0,
-          maxLife: 22 + Math.floor(Math.random() * 12),
-          isCrystal: Math.random() < 0.45
+          maxLife: 18 + Math.floor(Math.random() * 8),
+          isCrystal: Math.random() < 0.4
         });
       }
     }
 
-    function spawnDreamyShootingStar() {
-      const w = masterCanvas.width || window.innerWidth;
-      const h = masterCanvas.height || window.innerHeight;
-      const startX = Math.random() * w * 0.85 + w * 0.05;
-      const startY = Math.random() * h * 0.45;
-      const angle = (22 + Math.random() * 18) * (Math.PI / 180);
-      const speed = 5.5 + Math.random() * 4.2;
-      const tailLen = 160 + Math.random() * 190;
-      const tintChoice = Math.random();
-      const headColor = tintChoice < 0.45
-        ? 'rgba(255, 252, 255, 0.95)'
-        : (tintChoice < 0.78 ? 'rgba(215, 246, 255, 0.92)' : 'rgba(255, 212, 232, 0.9)');
-      const midColor = tintChoice < 0.45
-        ? 'rgba(210, 242, 255, 0.42)'
-        : (tintChoice < 0.78 ? 'rgba(255, 185, 220, 0.38)' : 'rgba(225, 215, 255, 0.36)');
-
-      shootingStars.push({
-        x: startX,
-        y: startY,
-        vx: -Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        tailLen,
-        alpha: 0,
-        maxAlpha: 0.46 + Math.random() * 0.32,
-        life: 0,
-        maxLife: 78 + Math.random() * 52,
-        headColor,
-        midColor
-      });
-    }
-
-    let starSpawnCooldown = 75;
-
     function drawMasterAmbientLoop() {
-      if (!masterLoopRunning || document.visibilityState === 'hidden') {
+      if (document.visibilityState === 'hidden' || isSceneTransitioning || isPreloadingBoot) {
         masterLoopRunning = false;
+        masterAnimId = null;
         return;
       }
-      if (isSceneTransitioning || isPreloadingBoot) {
-        requestAnimationFrame(drawMasterAmbientLoop);
-        return;
-      }
+
       const w = masterCanvas.width;
       const h = masterCanvas.height;
       masterCtx.clearRect(0, 0, w, h);
 
+      if (isScrollingFast) {
+        masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
+        return;
+      }
+
       ambientWind += 0.014;
-      const breeze = 1 + Math.sin(ambientWind) * 0.72;
-      const swirlCenterX = w * 0.5;
-      const swirlCenterY = h * 0.48;
+      const breeze = 1 + Math.sin(ambientWind) * 0.55;
 
-      if (!isScrollingFast) {
-        for (let i = 0; i < fogs.length; i++) {
-          const p = fogs[i];
-          p.x += p.dx * breeze;
-          p.y += p.dy + Math.sin(ambientWind + i) * 0.14;
-          if (p.x > w + p.r) p.x = -p.r;
-          if (p.y < -p.r) p.y = h + p.r;
-          if (p.y > h + p.r) p.y = -p.r;
-          masterCtx.globalAlpha = p.alpha * 0.44;
-          masterCtx.drawImage(MIST_SPRITE, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-        }
-      }
-
-      if (!isScrollingFast) {
-        starSpawnCooldown--;
-        if (starSpawnCooldown <= 0 && shootingStars.length < 2) {
-          spawnDreamyShootingStar();
-          starSpawnCooldown = IS_MOBILE ? (220 + Math.floor(Math.random() * 170)) : (160 + Math.floor(Math.random() * 145));
-        }
-      }
-
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const st = shootingStars[i];
-        st.life++;
-        st.x += st.vx;
-        st.y += st.vy;
-
-        const progress = st.life / st.maxLife;
-        if (progress < 0.25) {
-          st.alpha = (progress / 0.25) * st.maxAlpha;
-        } else if (progress > 0.65) {
-          st.alpha = Math.max(0, ((1 - progress) / 0.35) * st.maxAlpha);
-        } else {
-          st.alpha = st.maxAlpha;
-        }
-
-        const normLen = Math.hypot(st.vx, st.vy) || 1;
-        const dxNorm = st.vx / normLen;
-        const dyNorm = st.vy / normLen;
-        const tailX = st.x - dxNorm * st.tailLen;
-        const tailY = st.y - dyNorm * st.tailLen;
-
-        masterCtx.globalAlpha = st.alpha;
-        const grad = masterCtx.createLinearGradient(st.x, st.y, tailX, tailY);
-        grad.addColorStop(0, st.headColor);
-        grad.addColorStop(0.35, st.midColor);
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-        masterCtx.strokeStyle = grad;
-        masterCtx.lineWidth = 2.1;
-        masterCtx.lineCap = 'round';
-        masterCtx.beginPath();
-        masterCtx.moveTo(st.x, st.y);
-        masterCtx.lineTo(tailX, tailY);
-        masterCtx.stroke();
-
-        masterCtx.drawImage(SPARKLE_SPRITE, st.x - 11, st.y - 11, 22, 22);
-
-        if (st.life >= st.maxLife || st.x < -st.tailLen || st.y > h + st.tailLen) {
-          shootingStars.splice(i, 1);
-        }
-      }
-
-      const step = isScrollingFast ? 2 : 1;
-      for (let i = 0; i < ambientParticles.length; i += step) {
+      for (let i = 0; i < ambientParticles.length; i++) {
         const p = ambientParticles[i];
         p.sway += p.swaySpeed;
-        if (p.isEmber) {
-          p.x += p.vx + Math.sin(p.sway) * 0.4;
-          p.y += p.vy;
-          if (p.y < -p.size) {
-            p.y = h + p.size;
-            p.x = Math.random() * w;
-          }
-        } else {
-          const dx = p.x - swirlCenterX;
-          const dy = p.y - swirlCenterY;
-          const dist = Math.hypot(dx, dy) || 1;
-          const vortexPull = dist < 280 ? (1 - dist / 280) * 1.25 : 0.25;
-          p.x += p.vx * breeze + Math.cos(p.sway) * 0.76 - (dy / dist) * vortexPull;
-          p.y += p.vy + Math.sin(p.sway) * 0.5 + (dx / dist) * vortexPull * 0.65;
-          if (p.x > w + p.size) p.x = -p.size;
-          if (p.x < -p.size * 2) p.x = w + p.size;
-          if (p.y > h + p.size) {
-            p.y = -p.size;
-            p.x = Math.random() * w;
-          }
+        p.x += p.vx * breeze + Math.cos(p.sway) * 0.55;
+        p.y += p.vy + Math.sin(p.sway) * 0.35;
+
+        if (p.x > w + p.size) p.x = -p.size;
+        if (p.y > h + p.size) {
+          p.y = -p.size;
+          p.x = Math.random() * w;
         }
-        const shimmer = 0.65 + 0.35 * Math.sin(p.sway * 2.6);
-        masterCtx.globalAlpha = Math.min(1, p.alpha * shimmer);
-        const sprite = p.isCrystal ? CRYSTAL_FLAKE_SPRITE : (p.isSparkle ? SPARKLE_SPRITE : (p.isEmber ? CRIMSON_SPRITE : SNOW_SPRITE));
-        const sz = p.isCrystal ? p.size * 1.85 : (p.isSparkle ? p.size * 1.55 : p.size);
+
+        masterCtx.globalAlpha = p.alpha;
+        const sprite = p.isCrystal ? CRYSTAL_FLAKE_SPRITE : (p.isSparkle ? SPARKLE_SPRITE : SNOW_SPRITE);
+        const sz = p.isSparkle ? p.size * 1.45 : p.size;
         masterCtx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
-      }
-
-      if (!isScrollingFast) {
-        for (let i = 0; i < snowSpirits.length; i++) {
-          const sp = snowSpirits[i];
-          sp.phase += sp.phaseSpeed;
-          sp.x += sp.vx * breeze + Math.sin(sp.phase) * 0.68;
-          sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.36;
-          if (sp.y < -sp.size) {
-            sp.y = h + sp.size;
-            sp.x = Math.random() * w;
-          }
-          if (sp.x < -sp.size) sp.x = w + sp.size;
-          if (sp.x > w + sp.size) sp.x = -sp.size;
-
-          const twinkle = 0.45 + 0.55 * Math.sin(sp.phase * 2.2);
-          masterCtx.globalAlpha = twinkle;
-          masterCtx.drawImage(SPIRIT_SPRITE, sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
-        }
       }
 
       for (let i = tapHaloRipples.length - 1; i >= 0; i--) {
@@ -3797,9 +3191,9 @@
         rp.life++;
         const ratio = rp.life / rp.maxLife;
         const curR = rp.r + (rp.maxR - rp.r) * ratio;
-        masterCtx.globalAlpha = Math.max(0, (1 - ratio) * 0.55);
-        masterCtx.strokeStyle = 'rgba(235, 250, 255, 0.9)';
-        masterCtx.lineWidth = 1.4;
+        masterCtx.globalAlpha = Math.max(0, (1 - ratio) * 0.5);
+        masterCtx.strokeStyle = 'rgba(235, 250, 255, 0.88)';
+        masterCtx.lineWidth = 1.3;
         masterCtx.beginPath();
         masterCtx.arc(rp.x, rp.y, curR, 0, Math.PI * 2);
         masterCtx.stroke();
@@ -3819,23 +3213,32 @@
       }
 
       masterCtx.globalAlpha = 1;
-      requestAnimationFrame(drawMasterAmbientLoop);
+      masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
     }
-    requestAnimationFrame(drawMasterAmbientLoop);
+
+    function ensureMasterLoop() {
+      if (!masterLoopRunning && !isSceneTransitioning && !isPreloadingBoot && document.visibilityState === 'visible') {
+        masterLoopRunning = true;
+        masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
+      }
+    }
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        if (!masterLoopRunning) {
-          masterLoopRunning = true;
-          requestAnimationFrame(drawMasterAmbientLoop);
-        }
+        ensureMasterLoop();
         if (gateBlizzardRunning && !gateBlizzardAnimId) {
           gateBlizzardAnimId = requestAnimationFrame(drawGateBlizzard);
+        }
+      } else {
+        masterLoopRunning = false;
+        if (masterAnimId) {
+          cancelAnimationFrame(masterAnimId);
+          masterAnimId = null;
         }
       }
     });
 
-    /* ================= GIÓ LỐC TUYẾT TRONG BẢNG XẾP HẠNG PHA LÊ (CHỈ CHẠY KHI MỞ MODAL) ================= */
+    /* ================= GIÓ LỐC TUYẾT TRONG BẢNG XẾP HẠNG PHA LÊ ================= */
     const rankSnowCanvas = document.getElementById('rank-snow-vortex-canvas');
     const rankSnowCtx = rankSnowCanvas ? rankSnowCanvas.getContext('2d') : null;
     let rankVortexParticles = [];
@@ -3848,15 +3251,14 @@
       rankSnowCanvas.width = parent ? parent.clientWidth || 620 : 620;
       rankSnowCanvas.height = parent ? parent.clientHeight || 520 : 520;
       rankVortexParticles = [];
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 22; i++) {
         rankVortexParticles.push({
           x: Math.random() * rankSnowCanvas.width,
           y: Math.random() * rankSnowCanvas.height,
-          size: 3.5 + Math.random() * 9,
-          vx: 1.5 + Math.random() * 2.8,
-          vy: 0.4 + Math.random() * 1.4,
+          size: 3.5 + Math.random() * 7.5,
+          vx: 1.4 + Math.random() * 2.2,
+          vy: 0.4 + Math.random() * 1.2,
           phase: Math.random() * Math.PI * 2,
-          spirit: i % 6 === 0,
           sparkle: i % 3 === 0,
           crystal: i % 4 === 0
         });
@@ -3884,29 +3286,19 @@
       const h = rankSnowCanvas.height;
       rankSnowCtx.clearRect(0, 0, w, h);
       rankVortexPhase += 0.025;
-      const cx = w * 0.5;
-      const cy = h * 0.46;
 
       for (let i = 0; i < rankVortexParticles.length; i++) {
         const p = rankVortexParticles[i];
-        p.phase += 0.036;
-        const dx = p.x - cx;
-        const dy = p.y - cy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const swirl = dist < 250 ? (1 - dist / 250) * 1.85 : 0.48;
-        const gust = 1 + Math.sin(rankVortexPhase) * 0.5;
-
-        p.x += p.vx * gust + Math.cos(p.phase) * 0.85 - (dy / dist) * swirl;
-        p.y += p.vy + Math.sin(p.phase) * 0.58 + (dx / dist) * swirl * 0.72;
+        p.phase += 0.035;
+        p.x += p.vx + Math.cos(p.phase) * 0.7;
+        p.y += p.vy + Math.sin(p.phase) * 0.45;
 
         if (p.x > w + p.size) p.x = -p.size;
-        if (p.x < -p.size) p.x = w + p.size;
         if (p.y > h + p.size) { p.y = -p.size; p.x = Math.random() * w; }
-        if (p.y < -p.size) p.y = h + p.size;
 
-        rankSnowCtx.globalAlpha = 0.6 + 0.4 * Math.sin(p.phase * 2.1);
-        const spr = p.crystal ? CRYSTAL_FLAKE_SPRITE : (p.spirit ? SPIRIT_SPRITE : (p.sparkle ? SPARKLE_SPRITE : SNOW_SPRITE));
-        const sz = p.crystal ? p.size * 2.0 : (p.spirit ? p.size * 2.2 : (p.sparkle ? p.size * 1.65 : p.size));
+        rankSnowCtx.globalAlpha = 0.75;
+        const spr = p.crystal ? CRYSTAL_FLAKE_SPRITE : (p.sparkle ? SPARKLE_SPRITE : SNOW_SPRITE);
+        const sz = p.sparkle ? p.size * 1.45 : p.size;
         rankSnowCtx.drawImage(spr, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
       }
       rankSnowCtx.globalAlpha = 1;
@@ -3930,9 +3322,10 @@
       latestSpotY = y;
       if (emitTrail && !isScrollingFast && !isSceneTransitioning && !isPreloadingBoot) {
         const now = performance.now();
-        if (now - lastSparkleTime > 65) {
+        if (now - lastSparkleTime > 95) {
           lastSparkleTime = now;
           spawnTouchSparkle(x, y, 1);
+          ensureMasterLoop();
         }
       }
       if (!spotRafPending) {
@@ -3945,15 +3338,10 @@
       scheduleSpotlight(e.clientX, e.clientY, true);
     }, { passive: true });
 
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches[0] && !isScrollingFast && !isSceneTransitioning && !isPreloadingBoot) {
-        scheduleSpotlight(e.touches[0].clientX, e.touches[0].clientY, true);
-      }
-    }, { passive: true });
-
     window.addEventListener('pointerdown', (e) => {
-      spawnTouchSparkle(e.clientX, e.clientY, 4);
+      spawnTouchSparkle(e.clientX, e.clientY, 3);
       spawnFrostHaloRipple(e.clientX, e.clientY);
+      ensureMasterLoop();
     }, { passive: true });
 
     /* ================= 2. HỆ THỐNG ÂM THANH LUÔN PHÁT & RANDOM NỐI TIẾP ================= */
@@ -4080,7 +3468,7 @@
           playRandomTrack();
         }
       }
-    }, 1500);
+    }, 1800);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !isUserExplicitlyPaused && noirAudio.paused) {
@@ -4122,13 +3510,13 @@
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(155, now);
-      osc.frequency.exponentialRampToValueAtTime(20, now + 0.48);
-      gain.gain.setValueAtTime(1, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+      osc.frequency.exponentialRampToValueAtTime(20, now + 0.36);
+      gain.gain.setValueAtTime(0.9, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.52);
+      osc.stop(now + 0.4);
     }
 
     function playFrostChimeSound() {
@@ -4140,14 +3528,14 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, now + idx * 0.055);
-        gain.gain.setValueAtTime(0.001, now + idx * 0.055);
-        gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.055 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.55);
+        osc.frequency.setValueAtTime(f, now + idx * 0.045);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+        gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.045 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.42);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.055);
-        osc.stop(now + idx * 0.055 + 0.56);
+        osc.start(now + idx * 0.045);
+        osc.stop(now + idx * 0.045 + 0.44);
       });
     }
 
@@ -4159,13 +3547,13 @@
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(450, now);
-      osc.frequency.exponentialRampToValueAtTime(120, now + 0.08);
-      gain.gain.setValueAtTime(0.3, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(120, now + 0.07);
+      gain.gain.setValueAtTime(0.26, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.08);
+      osc.stop(now + 0.07);
     }
 
     function playLightSwitchSound() {
@@ -4176,19 +3564,19 @@
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(1200, now);
-      osc.frequency.exponentialRampToValueAtTime(150, now + 0.09);
-      gain.gain.setValueAtTime(0.4, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(150, now + 0.08);
+      gain.gain.setValueAtTime(0.35, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.1);
+      osc.stop(now + 0.09);
     }
 
     function playCameraShutterSound() {
       initAudioContext();
       if (!audioCtx) return;
-      const bufferSize = Math.floor(audioCtx.sampleRate * 0.06);
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.05);
       const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const output = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
@@ -4198,8 +3586,8 @@
       filter.type = 'bandpass';
       filter.frequency.value = 1800;
       const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.06);
+      gain.gain.setValueAtTime(0.7, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
       whiteNoise.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
@@ -4247,7 +3635,6 @@
       } catch (e) {}
 
       touchSparkles = [];
-      shootingStars = [];
       tapHaloRipples = [];
 
       if (typeof caches !== 'undefined' && caches.keys) {
@@ -4271,7 +3658,7 @@
           setTimeout(() => {
             if (span) span.innerText = orig;
             btnClean.classList.remove('active');
-          }, 1400);
+          }, 1200);
         }
       }
     }
@@ -4395,7 +3782,7 @@
       } catch (err) {}
     }
 
-    /* ================= MÀN HÌNH LOADING HOA TUYẾT: NẠP DỮ LIỆU & ẢNH XONG MỚI VÀO 18+ ================= */
+    /* ================= MÀN HÌNH LOADING HOA TUYẾT ================= */
     const snowPreloader = document.getElementById('snow-preloader');
     const snowProgressFill = document.getElementById('snow-progress-fill');
     const snowLoaderPercent = document.getElementById('snow-loader-percent');
@@ -4420,7 +3807,7 @@
     }
 
     async function runSnowBootLoader() {
-      setPreloaderProgress(12, "Đang gom sương tuyết & ảnh cổng...");
+      setPreloaderProgress(15, "Đang gom sương tuyết & ảnh cổng...");
       const bootImages = [
         customWebBackground || '971ee68bc729f0a3eafda236ea0abd87.jpg',
         'file_000000000fa0821183912277a9d4f3b9.png',
@@ -4433,38 +3820,34 @@
       await Promise.all(bootImages.map(async (src) => {
         await preloadSingleImage(src);
         loadedCount++;
-        setPreloaderProgress(12 + (loadedCount / bootImages.length) * 44, "Đang tải lớp băng tuyết...");
+        setPreloaderProgress(15 + (loadedCount / bootImages.length) * 42, "Đang tải lớp băng tuyết...");
       }));
 
-      setPreloaderProgress(66, "Đang đồng bộ kho lưu trữ...");
+      setPreloaderProgress(68, "Đang đồng bộ kho lưu trữ...");
       await Promise.race([
         syncFromFirebase(),
-        new Promise((r) => setTimeout(r, 1400))
+        new Promise((r) => setTimeout(r, 1100))
       ]);
 
-      setPreloaderProgress(88, "Đang hoàn tất hoa tuyết...");
-      await new Promise((r) => setTimeout(r, 180));
       setPreloaderProgress(100, "Sẵn sàng bước vào cổng 18+");
-
       initFirebaseStream();
 
       setTimeout(() => {
-        if (snowPreloader) {
-          snowPreloader.classList.add('preloader-done');
-        }
+        if (snowPreloader) snowPreloader.classList.add('preloader-done');
         setTimeout(() => {
           isPreloadingBoot = false;
           if (snowPreloader) {
             snowPreloader.style.display = 'none';
             snowPreloader.remove();
           }
-        }, 720);
-      }, 180);
+          ensureMasterLoop();
+        }, 420);
+      }, 120);
     }
 
     runSnowBootLoader();
 
-    /* ================= 4. CHUYỂN CẢNH MƯỢT TUYỆT ĐỐI: RÈM 18+ -> BỨC THƯ -> BẢNG HỒ SƠ ================= */
+    /* ================= 4. CHUYỂN CẢNH CHỐNG LAG KHI ẤN ĐỒNG Ý, ĐÓNG DẤU & CUỘN LÁ THƯ ================= */
     const gate18 = document.getElementById('gate-18');
     const btnPassGate = document.getElementById('btn-pass-gate');
     const letterScreen = document.getElementById('letter-screen');
@@ -4481,38 +3864,35 @@
       gateOpened = true;
       isSceneTransitioning = true;
 
-      initAudioContext();
-      playFrostChimeSound();
+      stopGateBlizzardImmediate();
+      if (masterAnimId) {
+        cancelAnimationFrame(masterAnimId);
+        masterAnimId = null;
+        masterLoopRunning = false;
+      }
+
       btnPassGate.classList.add('agree-clicked');
-
-      frostPortalFlash.classList.remove('frost-portal-active');
-      void frostPortalFlash.offsetWidth;
-      frostPortalFlash.classList.add('frost-portal-active');
-
+      letterScreen.scrollTop = 0;
       letterScreen.style.display = 'flex';
-      playRandomTrack();
 
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          gate18.classList.add('curtain-opening');
-          letterScreen.classList.add('letter-visible');
-        });
+        gate18.classList.add('curtain-opening');
+        letterScreen.classList.add('letter-visible');
       });
 
       setTimeout(() => {
-        isSceneTransitioning = false;
-        letterPaperElm.classList.add('letter-float-ready');
-      }, 900);
+        playFrostChimeSound();
+        playRandomTrack();
+      }, 40);
 
       setTimeout(() => {
-        gateBlizzardRunning = false;
-        if (gateBlizzardAnimId) {
-          cancelAnimationFrame(gateBlizzardAnimId);
-          gateBlizzardAnimId = null;
+        isSceneTransitioning = false;
+        ensureMasterLoop();
+        if (gate18 && gate18.parentNode) {
+          gate18.style.display = 'none';
+          gate18.remove();
         }
-        gate18.style.display = 'none';
-        gate18.remove();
-      }, 1020);
+      }, 540);
     });
 
     let sealStampLocked = false;
@@ -4521,46 +3901,42 @@
       sealStampLocked = true;
       isSceneTransitioning = true;
 
+      if (masterAnimId) {
+        cancelAnimationFrame(masterAnimId);
+        masterAnimId = null;
+        masterLoopRunning = false;
+      }
+
       playStampImpactSound();
-      letterPaperElm.classList.remove('letter-float-ready');
-      letterPaperElm.style.transform = '';
 
       artSeal.classList.remove('seal-slamming');
       void artSeal.offsetWidth;
       artSeal.classList.add('seal-slamming');
 
-      setTimeout(() => {
-        if (sealShockwave) {
-          sealShockwave.classList.remove('seal-shockwave-active');
-          void sealShockwave.offsetWidth;
-          sealShockwave.classList.add('seal-shockwave-active');
-        }
-        letterPaperElm.classList.remove('letter-rumble');
-        void letterPaperElm.offsetWidth;
-        letterPaperElm.classList.add('letter-rumble');
-      }, 260);
+      if (sealShockwave) {
+        sealShockwave.classList.remove('seal-shockwave-active');
+        void sealShockwave.offsetWidth;
+        sealShockwave.classList.add('seal-shockwave-active');
+      }
 
       setTimeout(() => {
         if (!isUserExplicitlyPaused && noirAudio.paused) playRandomTrack();
-        boardMain.style.display = "block";
         renderCurrentView();
         renderFeedbacks();
+        boardMain.style.display = "block";
 
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            letterScreen.classList.add('letter-exiting');
-            boardMain.classList.add('board-revealed');
-            renderRedThreads();
-          });
+          letterScreen.classList.add('letter-exiting');
+          boardMain.classList.add('board-revealed');
         });
 
         setTimeout(() => {
           letterScreen.style.display = "none";
           isSceneTransitioning = false;
-          renderRedThreads();
           sealStampLocked = false;
-        }, 950);
-      }, 640);
+          ensureMasterLoop();
+        }, 460);
+      }, 240);
     });
 
     /* ================= 5. QUẢN LÝ PHÂN TRANG (8 CHAR / TRANG) ================= */
@@ -4595,7 +3971,7 @@
         playMechClickSound();
         currentPage--;
         renderCurrentView();
-        window.scrollTo({ top: 300, behavior: 'smooth' });
+        window.scrollTo({ top: 300, behavior: 'auto' });
       }
     });
 
@@ -4605,20 +3981,21 @@
         playMechClickSound();
         currentPage++;
         renderCurrentView();
-        window.scrollTo({ top: 300, behavior: 'smooth' });
+        window.scrollTo({ top: 300, behavior: 'auto' });
       }
     });
 
-    /* ================= 6. VẼ BẢNG HỒ SƠ NHÂN VẬT ĐỒNG ĐỀU & HIỆU ỨNG MỚI ================= */
+    /* ================= 6. VẼ BẢNG HỒ SƠ NHÂN VẬT MỀM MẠI & LUNG LINH ================= */
     const casesWall = document.getElementById('cases-wall');
 
     function renderCasesWall(itemsToRender, globalOffset) {
       casesWall.innerHTML = "";
       if (itemsToRender.length === 0) {
         casesWall.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: #e8e0f6; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 40px 0;">[ CHƯA CÓ HỒ SƠ NÀO ĐƯỢC LƯU TRỮ TRÊN FIREBASE ]</div>`;
-        renderRedThreads();
         return;
       }
+
+      const fragment = document.createDocumentFragment();
 
       itemsToRender.forEach((item, localIdx) => {
         const realIdx = dossiers.indexOf(item);
@@ -4628,7 +4005,7 @@
 
         const isWanted = (item.isWanted === true) || (item.tags && item.tags.some(t => t.toLowerCase() === 'active' || t.toLowerCase().includes('truy nã')));
         card.className = "char-frost-card" + (isWanted ? " wanted-evidence-card" : "");
-        card.style.animationDelay = `${Math.min(localIdx, 5) * 0.04}s`;
+        card.style.animationDelay = `${Math.min(localIdx, 4) * 0.03}s`;
 
         const tagList = Array.isArray(item.tags) && item.tags.length > 0 ? item.tags : ["Classified"];
         const tagsHtml = tagList
@@ -4670,9 +4047,10 @@
         `;
 
         card.addEventListener('click', () => inspectDossier(item));
-        casesWall.appendChild(card);
+        fragment.appendChild(card);
       });
-      renderRedThreads();
+
+      casesWall.appendChild(fragment);
     }
 
     /* ================= HUSBAND(RANK) PHA LÊ MÙA ĐÔNG TUYẾT ================= */
@@ -4744,7 +4122,7 @@
         playMechClickSound();
         renderHusbandRanking();
         husbandRankModal.style.display = 'flex';
-        setTimeout(initRankVortex, 25);
+        setTimeout(initRankVortex, 20);
       });
     }
 
@@ -4787,7 +4165,7 @@
       if (!localStorage.getItem(key)) {
         item.likes = (item.likes || 0) + 1;
         localStorage.setItem(key, 'true');
-        if (event && event.clientX) spawnTouchSparkle(event.clientX, event.clientY, 5);
+        if (event && event.clientX) spawnTouchSparkle(event.clientX, event.clientY, 4);
       } else {
         item.likes = Math.max(0, (item.likes || 1) - 1);
         localStorage.removeItem(key);
@@ -4857,6 +4235,7 @@
       document.getElementById('plot-scroll-title').innerText = name;
       document.getElementById('plot-scroll-code').innerText = "MÃ: " + code;
       const bodyElm = document.getElementById('plot-scroll-body');
+      bodyElm.scrollTop = 0;
 
       if (!plotContent || plotContent.trim() === "" || plotContent === "#") {
         bodyElm.innerText = "Chưa có nội dung văn án hoặc cốt truyện được ghi chép cho đối tượng này.";
@@ -4873,65 +4252,7 @@
       plotDossierModal.style.display = 'none';
     });
 
-    /* ================= 9. MẠNG LƯỚI CHỈ ĐỎ TỐI ƯU ================= */
-    const threadCanvas = document.getElementById('thread-canvas');
-    const threadCtx = threadCanvas.getContext('2d');
-    let threadAnimFrame = null;
-
-    function renderRedThreads() {
-      if (boardMain.style.display !== 'block') return;
-      if (threadAnimFrame) cancelAnimationFrame(threadAnimFrame);
-
-      threadAnimFrame = requestAnimationFrame(() => {
-        threadCanvas.width = boardMain.scrollWidth;
-        threadCanvas.height = boardMain.scrollHeight;
-        threadCtx.clearRect(0, 0, threadCanvas.width, threadCanvas.height);
-
-        const hubPin = document.getElementById('hub-pin');
-        if (!hubPin) return;
-        const hubRect = hubPin.getBoundingClientRect();
-        const boardRect = boardMain.getBoundingClientRect();
-
-        const hubX = hubRect.left - boardRect.left + hubRect.width / 2;
-        const hubY = hubRect.top - boardRect.top + hubRect.height / 2;
-
-        const pins = document.querySelectorAll('.pin-node');
-        const pinCoords = [];
-
-        pins.forEach(pin => {
-          const r = pin.getBoundingClientRect();
-          pinCoords.push({
-            x: r.left - boardRect.left + r.width / 2,
-            y: r.top - boardRect.top + r.height / 2
-          });
-        });
-
-        threadCtx.strokeStyle = "rgba(235, 55, 92, 0.72)";
-        threadCtx.lineWidth = 1.6;
-        pinCoords.forEach(pos => {
-          threadCtx.beginPath();
-          threadCtx.moveTo(hubX, hubY);
-          const midX = (hubX + pos.x) / 2;
-          const midY = (hubY + pos.y) / 2 + 10;
-          threadCtx.quadraticCurveTo(midX, midY, pos.x, pos.y);
-          threadCtx.stroke();
-        });
-
-        threadCtx.strokeStyle = "rgba(235, 55, 92, 0.34)";
-        threadCtx.lineWidth = 1.1;
-        for (let i = 0; i < pinCoords.length; i++) {
-          for (let j = i + 1; j < pinCoords.length; j++) {
-            if (Math.abs(i - j) === 1 || (i % 2 === 0 && j === i + 2)) {
-              threadCtx.beginPath();
-              threadCtx.moveTo(pinCoords[i].x, pinCoords[i].y);
-              threadCtx.lineTo(pinCoords[j].x, pinCoords[j].y);
-              threadCtx.stroke();
-            }
-          }
-        }
-      });
-    }
-    window.addEventListener('resize', renderRedThreads, { passive: true });
+    function renderRedThreads() {}
 
     /* ================= 10. DIỄN ĐÀN, AVT COQUETTE & TẠO TÊN 1 LẦN/MÁY & IP ================= */
     const feedbackModal = document.getElementById('feedback-modal');
@@ -5423,10 +4744,9 @@
         btnOpenTerminal.innerHTML = "<span>ted online</span>";
         tedActiveDesk.style.display = 'block';
         applyDiscordLinksToUI();
-        tedActiveDesk.scrollIntoView({ behavior: 'smooth' });
+        tedActiveDesk.scrollIntoView({ behavior: 'auto' });
         renderCurrentView();
         renderFeedbacks();
-        setTimeout(renderRedThreads, 160);
       } else {
         authAlertBox.style.display = 'block';
         authAlertBox.innerText = "TRUY CẬP BỊ TỪ CHỐI // SAI ID HOẶC MẬT MÃ";
