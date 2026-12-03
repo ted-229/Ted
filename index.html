@@ -220,10 +220,9 @@
     /* ================= HIỆU ỨNG MỚI 1: CỰC QUANG BĂNG GIÁ (AURORA FROST BOREALIS VEIL - GPU) ================= */
     .aurora-frost-veil {
       position: fixed;
-      top: -14vh;
-      left: -18vw;
-      width: 136vw;
-      height: 58vh;
+      inset: 0;
+      width: 100%;
+      height: 52vh;
       z-index: 4;
       pointer-events: none;
       opacity: 0.56;
@@ -231,7 +230,7 @@
         radial-gradient(ellipse 56% 42% at 26% 32%, rgba(164, 238, 255, 0.26) 0%, transparent 72%),
         radial-gradient(ellipse 52% 40% at 72% 28%, rgba(255, 174, 218, 0.22) 0%, transparent 74%),
         radial-gradient(ellipse 64% 34% at 50% 44%, rgba(212, 248, 255, 0.16) 0%, transparent 76%);
-      transform: translate3d(-4%, 0, 0) skewX(-8deg);
+      transform: translate3d(-2%, 0, 0);
       animation: auroraDriftGPU 18s ease-in-out infinite alternate;
       transition: opacity 0.45s var(--ease-luxury), filter 0.45s var(--ease-luxury);
       contain: layout style paint;
@@ -240,13 +239,13 @@
 
     @keyframes auroraDriftGPU {
       0% {
-        transform: translate3d(-5%, -1.5%, 0) skewX(-9deg) scale3d(1, 1, 1);
+        transform: translate3d(-3%, -1%, 0);
       }
       50% {
-        transform: translate3d(2.5%, 2%, 0) skewX(-5deg) scale3d(1.04, 1.06, 1);
+        transform: translate3d(1.5%, 1.5%, 0);
       }
       100% {
-        transform: translate3d(5.5%, -1%, 0) skewX(-10deg) scale3d(1.02, 0.98, 1);
+        transform: translate3d(3%, -0.8%, 0);
       }
     }
 
@@ -756,7 +755,7 @@
 
     #board-main.board-revealed {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: none;
     }
 
     #thread-canvas {
@@ -849,10 +848,23 @@
         0 10px 24px rgba(0, 0, 0, 0.28),
         0 0 24px rgba(220, 246, 255, 0.28);
 
-      transform: perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
       transition: transform 0.2s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
-      will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .archive-card {
+        transform: perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+        will-change: transform;
+      }
+      .archive-card:hover, .archive-card.active {
+        transform: perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, -3px, 0);
+        border-color: #ffffff;
+        box-shadow:
+          0 0 28px rgba(220, 246, 255, 0.5),
+          0 0 34px rgba(255, 150, 195, 0.35);
+      }
     }
 
     .archive-card::before {
@@ -893,11 +905,13 @@
     .ted-page-intro-card::after { z-index: 2; }
     .char-frost-card .crystal-sheen-layer { z-index: 4; }
 
-    .archive-card:hover::after,
-    .ted-page-intro-card:hover::after,
-    .char-frost-card:hover .crystal-sheen-layer {
-      left: 145%;
-      opacity: 1;
+    @media (hover: hover) and (pointer: fine) {
+      .archive-card:hover::after,
+      .ted-page-intro-card:hover::after,
+      .char-frost-card:hover .crystal-sheen-layer {
+        left: 145%;
+        opacity: 1;
+      }
     }
 
     .card-index {
@@ -938,8 +952,10 @@
       transition: transform 0.22s var(--ease-luxury);
     }
 
-    .archive-card:hover .custom-card-art-frame img {
-      transform: scale3d(1.06, 1.06, 1);
+    @media (hover: hover) and (pointer: fine) {
+      .archive-card:hover .custom-card-art-frame img {
+        transform: scale3d(1.06, 1.06, 1);
+      }
     }
 
     .card-content {
@@ -985,13 +1001,6 @@
     }
     .card-enter b { font-size: 10.5px; font-weight: 700; color: #ffe0ee; }
 
-    .archive-card:hover, .archive-card.active {
-      transform: perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, -3px, 0);
-      border-color: #ffffff;
-      box-shadow:
-        0 0 28px rgba(220, 246, 255, 0.5),
-        0 0 34px rgba(255, 150, 195, 0.35);
-    }
     .archive-card:active { transform: scale3d(0.96, 0.96, 1); }
 
     @media (max-width: 600px) {
@@ -1113,9 +1122,19 @@
         0 0 28px rgba(215, 246, 255, 0.32),
         0 0 18px rgba(255, 175, 212, 0.24),
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      transform: perspective(820px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
       transition: transform 0.22s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
-      will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ted-page-intro-card {
+        transform: perspective(820px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+        will-change: transform;
+      }
+      .ted-page-intro-card:hover .ted-page-bg-art {
+        transform: scale3d(1.03, 1.03, 1);
+        opacity: 0.82;
+      }
     }
 
     .ted-page-bg-art {
@@ -1130,11 +1149,6 @@
       filter: saturate(1.12) contrast(1.04);
       pointer-events: none;
       transition: transform 0.35s var(--ease-luxury), opacity 0.3s ease;
-    }
-
-    .ted-page-intro-card:hover .ted-page-bg-art {
-      transform: scale3d(1.03, 1.03, 1);
-      opacity: 0.82;
     }
 
     .ted-page-intro-card::before {
@@ -1274,8 +1288,8 @@
     }
 
     @keyframes cardGentleAppear {
-      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      0% { opacity: 0; }
+      100% { opacity: 1; }
     }
 
     .char-frost-card {
@@ -1306,12 +1320,29 @@
         0 0 16px rgba(255, 185, 222, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
 
-      transform: perspective(780px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
       transition: transform 0.22s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
       animation: cardGentleAppear 0.36s var(--ease-luxury) both;
-      contain: layout style paint;
       touch-action: manipulation;
-      will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .char-frost-card {
+        transform: perspective(780px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+        will-change: transform;
+      }
+      .char-frost-card:hover {
+        transform: perspective(780px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, -4px, 0);
+        z-index: 40 !important;
+        border-color: #ffffff !important;
+        box-shadow:
+          0 16px 34px rgba(0, 0, 0, 0.34),
+          0 0 32px rgba(220, 246, 255, 0.52),
+          0 0 22px rgba(255, 165, 208, 0.34) !important;
+      }
+      .char-frost-card:hover .char-portrait-box img {
+        transform: scale3d(1.04, 1.04, 1);
+      }
     }
 
     .char-frost-card::before {
@@ -1334,16 +1365,6 @@
       text-shadow: 0 0 10px rgba(215, 246, 255, 0.95), 0 0 14px rgba(255, 165, 208, 0.75);
       pointer-events: none;
       z-index: 5;
-    }
-
-    .char-frost-card:hover {
-      transform: perspective(780px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, -4px, 0);
-      z-index: 40 !important;
-      border-color: #ffffff !important;
-      box-shadow:
-        0 16px 34px rgba(0, 0, 0, 0.34),
-        0 0 32px rgba(220, 246, 255, 0.52),
-        0 0 22px rgba(255, 165, 208, 0.34) !important;
     }
 
     .char-frost-card.wanted-evidence-card {
@@ -1397,10 +1418,6 @@
       object-position: center 22%;
       filter: contrast(1.06) saturate(1.06);
       transition: transform 0.28s var(--ease-luxury);
-    }
-
-    .char-frost-card:hover .char-portrait-box img {
-      transform: scale3d(1.04, 1.04, 1);
     }
 
     .char-info-body {
@@ -3192,6 +3209,8 @@
 
     let ambientParticles = [];
     let snowSpirits = [];
+    let prismaticCrystals = [];
+    let windRibbons = [];
     let shootingStars = [];
     let touchSparkles = [];
     let tapHaloRipples = [];
@@ -3200,10 +3219,14 @@
     let scrollStopTimer = null;
     let masterLoopRunning = false;
     let masterAnimId = null;
+    let lastMasterFrameTime = 0;
     let lastViewportWidth = window.innerWidth;
     let lastViewportHeight = window.innerHeight;
 
-    /* ================= 1. HỆ THỐNG ĐỒ HỌA ĐẦY ĐỦ: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH + VỆT SÁNG ================= */
+    let lastCasesSignature = "";
+    let lastFeedbacksSignature = "";
+
+    /* ================= 1. HỆ THỐNG ĐỒ HỌA ĐẦY ĐỦ: GIÓ LỐC TUYẾT + PHA LÊ 6 CÁNH + SAO BĂNG + TINH LINH ================= */
     function createSoftGlowSprite(size, innerColor, midColor) {
       const c = document.createElement('canvas');
       c.width = size;
@@ -3278,10 +3301,66 @@
       return c;
     }
 
+    /* Hiệu ứng mới 2: Sprite tinh thể bông tuyết 6 cánh khúc xạ ánh pha lê (vẽ offscreen 1 lần) */
+    function createHexCrystalSprite(size, primaryStroke, subStroke, coreColor) {
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+      const cx = size / 2;
+      const cy = size / 2;
+      const rMain = size * 0.4;
+
+      const aura = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * 0.48);
+      aura.addColorStop(0, coreColor);
+      aura.addColorStop(0.55, 'rgba(220, 246, 255, 0.22)');
+      aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.lineCap = 'round';
+      for (let arm = 0; arm < 6; arm++) {
+        const ang = (arm * Math.PI) / 3;
+        const cosA = Math.cos(ang);
+        const sinA = Math.sin(ang);
+        const tipX = cx + cosA * rMain;
+        const tipY = cy + sinA * rMain;
+
+        ctx.strokeStyle = primaryStroke;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(tipX, tipY);
+        ctx.stroke();
+
+        const b1Dist = rMain * 0.56;
+        const b1Len = rMain * 0.28;
+        const b1X = cx + cosA * b1Dist;
+        const b1Y = cy + sinA * b1Dist;
+        ctx.strokeStyle = subStroke;
+        ctx.lineWidth = 1.1;
+        for (const side of [-1, 1]) {
+          const bAng = ang + side * (Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(b1X, b1Y);
+          ctx.lineTo(b1X + Math.cos(bAng) * b1Len, b1Y + Math.sin(bAng) * b1Len);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      return c;
+    }
+
     const SNOW_SPRITE = createSoftGlowSprite(22, 'rgba(255,254,255,0.96)', 'rgba(220,242,255,0.5)');
     const CRIMSON_SPRITE = createSoftGlowSprite(22, 'rgba(255,120,164,0.94)', 'rgba(215,32,74,0.34)');
     const SPARKLE_SPRITE = createSparkleDiamondSprite(28);
     const SPIRIT_SPRITE = createSnowSpiritSprite(36);
+    const CRYSTAL_FLAKE_ICE_SPRITE = createHexCrystalSprite(44, 'rgba(235, 252, 255, 0.95)', 'rgba(175, 236, 255, 0.85)', 'rgba(215, 248, 255, 0.42)');
+    const CRYSTAL_FLAKE_ROSE_SPRITE = createHexCrystalSprite(44, 'rgba(255, 236, 246, 0.95)', 'rgba(255, 168, 212, 0.85)', 'rgba(255, 185, 222, 0.42)');
 
     /* ---------- BÃO TUYẾT CỔNG 18+ (TỰ DỪNG NGAY KHI BẤM ĐỒNG Ý TRÁNH KHỰNG) ---------- */
     const gateBlizzardCanvas = document.getElementById('gate-blizzard-canvas');
@@ -3360,9 +3439,82 @@
     }
     gateBlizzardAnimId = requestAnimationFrame(drawGateBlizzard);
 
-    /* ---------- CANVAS TỔNG HỢP: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH BAY + VỆT SÁNG & GỢN SÁNG ---------- */
+    /* ---------- CANVAS TỔNG HỢP: GIÓ LỐC TUYẾT + PHA LÊ 6 CÁNH + SAO BĂNG + TINH LINH BAY + VỆT SÁNG & GỢN SÁNG ---------- */
     const masterCanvas = document.getElementById('ambient-master-canvas');
     const masterCtx = masterCanvas ? masterCanvas.getContext('2d') : null;
+
+    /* Hiệu ứng mới 1: Bộ điều khiển cơn gió lốc thổi mạnh tuyết (Blizzard Vortex Gusts) */
+    const blizzardGustState = {
+      phase: 'calm', // 'calm' | 'rising' | 'gust' | 'easing'
+      timer: 0,
+      calmDuration: 280,
+      risingDuration: 72,
+      gustDuration: 185,
+      easingDuration: 90,
+      power: 0,
+      angleRad: (26 * Math.PI) / 180
+    };
+
+    function updateBlizzardGustState() {
+      blizzardGustState.timer++;
+      if (blizzardGustState.phase === 'calm') {
+        blizzardGustState.power = 0;
+        if (blizzardGustState.timer >= blizzardGustState.calmDuration) {
+          blizzardGustState.phase = 'rising';
+          blizzardGustState.timer = 0;
+          blizzardGustState.risingDuration = 66 + Math.floor(Math.random() * 14);
+          blizzardGustState.angleRad = ((22 + Math.random() * 10) * Math.PI) / 180;
+        }
+      } else if (blizzardGustState.phase === 'rising') {
+        blizzardGustState.power = Math.min(1, blizzardGustState.timer / blizzardGustState.risingDuration);
+        if (blizzardGustState.timer >= blizzardGustState.risingDuration) {
+          blizzardGustState.phase = 'gust';
+          blizzardGustState.timer = 0;
+          blizzardGustState.gustDuration = 150 + Math.floor(Math.random() * 60);
+          spawnWindRibbonsBurst();
+        }
+      } else if (blizzardGustState.phase === 'gust') {
+        blizzardGustState.power = 0.92 + Math.sin(blizzardGustState.timer * 0.14) * 0.08;
+        if (blizzardGustState.timer >= blizzardGustState.gustDuration) {
+          blizzardGustState.phase = 'easing';
+          blizzardGustState.timer = 0;
+          blizzardGustState.easingDuration = 80 + Math.floor(Math.random() * 30);
+        }
+      } else if (blizzardGustState.phase === 'easing') {
+        blizzardGustState.power = Math.max(0, 1 - blizzardGustState.timer / blizzardGustState.easingDuration);
+        if (blizzardGustState.timer >= blizzardGustState.easingDuration) {
+          blizzardGustState.phase = 'calm';
+          blizzardGustState.timer = 0;
+          blizzardGustState.calmDuration = 240 + Math.floor(Math.random() * 120);
+        }
+      }
+      return blizzardGustState.power;
+    }
+
+    function spawnWindRibbonsBurst() {
+      const w = (masterCanvas && masterCanvas.width) || window.innerWidth;
+      const h = (masterCanvas && masterCanvas.height) || window.innerHeight;
+      const count = IS_MOBILE ? 3 : 4;
+      for (let i = 0; i < count; i++) {
+        const startY = h * (0.12 + Math.random() * 0.72);
+        const len = 140 + Math.random() * 150;
+        const speed = 7.5 + Math.random() * 4.5;
+        const ang = blizzardGustState.angleRad + (Math.random() - 0.5) * 0.12;
+        windRibbons.push({
+          x: -len - Math.random() * 120,
+          y: startY,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed,
+          len,
+          curveAmp: 16 + Math.random() * 18,
+          phase: Math.random() * Math.PI * 2,
+          lineWidth: 1 + Math.random() * 0.8,
+          life: 0,
+          maxLife: 75 + Math.floor(Math.random() * 35),
+          useRose: i % 2 === 1
+        });
+      }
+    }
 
     window.addEventListener('scroll', () => {
       isScrollingFast = true;
@@ -3417,6 +3569,23 @@
         vy: -0.25 - Math.random() * 0.45,
         phase: Math.random() * Math.PI * 2,
         phaseSpeed: 0.025 + Math.random() * 0.022
+      });
+    }
+
+    /* Hiệu ứng mới 2: Tinh thể Bông Tuyết 6 Cánh Khúc Xạ Ánh Pha Lê */
+    const CRYSTAL_COUNT = IS_MOBILE ? 5 : 10;
+    for (let i = 0; i < CRYSTAL_COUNT; i++) {
+      prismaticCrystals.push({
+        x: Math.random() * (masterCanvas ? masterCanvas.width : window.innerWidth),
+        y: Math.random() * (masterCanvas ? masterCanvas.height : window.innerHeight),
+        size: 16 + Math.random() * 14,
+        vx: 0.22 + Math.random() * 0.45,
+        vy: 0.32 + Math.random() * 0.52,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.022,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.015 + Math.random() * 0.015,
+        isRose: i % 2 === 1
       });
     }
 
@@ -3476,10 +3645,21 @@
 
     let starSpawnCooldown = 65;
 
-    function drawMasterAmbientLoop() {
+    function drawMasterAmbientLoop(nowMs = 0) {
       if (!masterCtx || !masterCanvas || document.visibilityState === 'hidden' || isSceneTransitioning || isPreloadingBoot) {
         masterLoopRunning = false;
         masterAnimId = null;
+        return;
+      }
+
+      if (IS_MOBILE && nowMs - lastMasterFrameTime < 31) {
+        masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
+        return;
+      }
+      lastMasterFrameTime = nowMs;
+
+      if (isScrollingFast) {
+        masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
         return;
       }
 
@@ -3487,13 +3667,11 @@
       const h = masterCanvas.height;
       masterCtx.clearRect(0, 0, w, h);
 
-      if (isScrollingFast) {
-        masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
-        return;
-      }
-
       ambientWind += 0.015;
       const breeze = 1 + Math.sin(ambientWind) * 0.65;
+      const gustPower = updateBlizzardGustState();
+      const gustVxBoost = gustPower * 6.8 * Math.cos(blizzardGustState.angleRad);
+      const gustVyBoost = gustPower * 3.6 * Math.sin(blizzardGustState.angleRad);
       const swirlX = w * 0.5;
       const swirlY = h * 0.48;
 
@@ -3538,16 +3716,54 @@
         }
       }
 
+      /* Dải gió lốc cong mềm (Wind Ribbons) theo chu kỳ cơn lốc */
+      for (let i = windRibbons.length - 1; i >= 0; i--) {
+        const rb = windRibbons[i];
+        rb.life++;
+        rb.phase += 0.08;
+        rb.x += rb.vx * (0.7 + gustPower * 0.55);
+        rb.y += rb.vy + Math.sin(rb.phase) * 0.65;
+
+        const p = rb.life / rb.maxLife;
+        const fade = p < 0.2 ? p / 0.2 : (p > 0.7 ? Math.max(0, (1 - p) / 0.3) : 1);
+        const endX = rb.x + rb.len;
+        const endY = rb.y + rb.len * Math.tan(blizzardGustState.angleRad);
+        const ctrlX = (rb.x + endX) * 0.5;
+        const ctrlY = (rb.y + endY) * 0.5 + Math.sin(rb.phase) * rb.curveAmp;
+
+        masterCtx.globalAlpha = fade * (0.24 + gustPower * 0.26);
+        const rGrad = masterCtx.createLinearGradient(rb.x, rb.y, endX, endY);
+        rGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        rGrad.addColorStop(0.5, rb.useRose ? 'rgba(255, 214, 236, 0.72)' : 'rgba(222, 248, 255, 0.78)');
+        rGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        masterCtx.strokeStyle = rGrad;
+        masterCtx.lineWidth = rb.lineWidth;
+        masterCtx.lineCap = 'round';
+        masterCtx.beginPath();
+        masterCtx.moveTo(rb.x, rb.y);
+        masterCtx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+        masterCtx.stroke();
+
+        if (rb.life >= rb.maxLife || rb.x > w + 120) {
+          windRibbons.splice(i, 1);
+        }
+      }
+
       for (let i = 0; i < ambientParticles.length; i++) {
         const p = ambientParticles[i];
         p.sway += p.swaySpeed;
         const dx = p.x - swirlX;
         const dy = p.y - swirlY;
         const dist = Math.hypot(dx, dy) || 1;
-        const swirlForce = dist < 260 ? (1 - dist / 260) * 1.2 : 0.22;
+        const swirlForce = dist < 260 ? (1 - dist / 260) * (1.2 + gustPower * 1.1) : (0.22 + gustPower * 0.45);
+        const vortexWave = Math.sin(p.sway * 1.5 + gustPower * 3.0) * (0.65 + gustPower * 1.35);
 
-        p.x += p.vx * breeze + Math.cos(p.sway) * 0.65 - (dy / dist) * swirlForce;
-        p.y += p.vy + Math.sin(p.sway) * 0.42 + (dx / dist) * swirlForce * 0.6;
+        const stepVx = p.vx * breeze + gustVxBoost + Math.cos(p.sway) * 0.65 - (dy / dist) * swirlForce + vortexWave * 0.45;
+        const stepVy = p.vy + gustVyBoost + Math.sin(p.sway) * 0.42 + (dx / dist) * swirlForce * 0.6 + vortexWave * 0.25;
+
+        p.x += stepVx;
+        p.y += stepVy;
 
         if (p.x > w + p.size) p.x = -p.size;
         if (p.x < -p.size * 2) p.x = w + p.size;
@@ -3556,10 +3772,62 @@
           p.x = Math.random() * w;
         }
 
+        if (gustPower > 0.22 && !p.isSparkle) {
+          masterCtx.globalAlpha = p.alpha * Math.min(0.65, gustPower * 0.55);
+          masterCtx.strokeStyle = 'rgba(230, 248, 255, 0.35)';
+          masterCtx.lineWidth = Math.max(0.8, p.size * 0.16);
+          masterCtx.lineCap = 'round';
+          masterCtx.beginPath();
+          masterCtx.moveTo(p.x, p.y);
+          masterCtx.lineTo(p.x - stepVx * 2.4, p.y - stepVy * 2.4);
+          masterCtx.stroke();
+        }
+
         masterCtx.globalAlpha = p.alpha;
         const sprite = p.isSparkle ? SPARKLE_SPRITE : SNOW_SPRITE;
         const sz = p.isSparkle ? p.size * 1.5 : p.size;
         masterCtx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+      }
+
+      /* Hiệu ứng mới 2: Tinh thể Bông Tuyết 6 Cánh Khúc Xạ Ánh Pha Lê */
+      for (let i = 0; i < prismaticCrystals.length; i++) {
+        const cr = prismaticCrystals[i];
+        cr.sway += cr.swaySpeed;
+        const windFactor = gustPower > 0.3 ? (gustPower - 0.3) * 1.4 : 0;
+        cr.x += cr.vx * breeze + windFactor * 2.6 + Math.cos(cr.sway) * 0.35;
+        cr.y += cr.vy + windFactor * 0.9;
+        cr.rot += cr.rotSpeed * (1 + windFactor * 1.6);
+
+        if (cr.x > w + cr.size) cr.x = -cr.size;
+        if (cr.y > h + cr.size) {
+          cr.y = -cr.size;
+          cr.x = Math.random() * w;
+        }
+
+        const cSprite = cr.isRose ? CRYSTAL_FLAKE_ROSE_SPRITE : CRYSTAL_FLAKE_ICE_SPRITE;
+        const halfSz = cr.size * 0.5;
+
+        masterCtx.save();
+        masterCtx.globalAlpha = 0.72 + 0.18 * Math.sin(cr.sway * 1.4);
+        masterCtx.translate(cr.x, cr.y);
+        masterCtx.rotate(cr.rot);
+        masterCtx.drawImage(cSprite, -halfSz, -halfSz, cr.size, cr.size);
+
+        const glintVal = Math.abs(Math.sin(cr.rot * 2));
+        if (glintVal > 0.92) {
+          const glintStrength = (glintVal - 0.92) / 0.08;
+          const rayLen = cr.size * (0.42 + glintStrength * 0.25);
+          masterCtx.globalAlpha = Math.min(0.95, glintStrength * 0.9);
+          masterCtx.strokeStyle = '#ffffff';
+          masterCtx.lineWidth = 1.1;
+          masterCtx.beginPath();
+          masterCtx.moveTo(-rayLen, 0);
+          masterCtx.lineTo(rayLen, 0);
+          masterCtx.moveTo(0, -rayLen);
+          masterCtx.lineTo(0, rayLen);
+          masterCtx.stroke();
+        }
+        masterCtx.restore();
       }
 
       for (let i = 0; i < snowSpirits.length; i++) {
@@ -3740,7 +4008,7 @@
     }, { passive: true });
 
     window.addEventListener('touchmove', (e) => {
-      if (e.touches[0]) {
+      if (!IS_MOBILE && e.touches[0]) {
         scheduleSpotlight(e.touches[0].clientX, e.touches[0].clientY, true);
       }
     }, { passive: true });
@@ -4183,10 +4451,29 @@
       }
     }
 
+    function computeCasesSignature(list) {
+      return list.map(c => `${c.code || ''}|${c.name || ''}|${c.likes || 0}|${c.isWanted ? 1 : 0}|${Array.isArray(c.tags) ? c.tags.join(',') : ''}|${(c.img || '').length}`).join('||');
+    }
+
+    function computeFeedbacksSignature(list) {
+      return list.map(f => `${f.name || ''}|${f.msg || ''}|${f.fullDateNote || ''}|${Array.isArray(f.replies) ? f.replies.length : 0}`).join('||');
+    }
+
     function applyVaultData(vault) {
       if (!vault || typeof vault !== 'object') return;
-      dossiers = vault.cases ? (Array.isArray(vault.cases) ? vault.cases : Object.values(vault.cases)) : [];
-      feedbacks = vault.feedbacks ? (Array.isArray(vault.feedbacks) ? vault.feedbacks : Object.values(vault.feedbacks)) : [];
+      const nextCases = vault.cases ? (Array.isArray(vault.cases) ? vault.cases : Object.values(vault.cases)) : [];
+      const nextFeedbacks = vault.feedbacks ? (Array.isArray(vault.feedbacks) ? vault.feedbacks : Object.values(vault.feedbacks)) : [];
+
+      const nextCasesSig = computeCasesSignature(nextCases);
+      const nextFeedbacksSig = computeFeedbacksSignature(nextFeedbacks);
+      const casesChanged = nextCasesSig !== lastCasesSignature;
+      const feedbacksChanged = nextFeedbacksSig !== lastFeedbacksSignature;
+
+      dossiers = nextCases;
+      feedbacks = nextFeedbacks;
+      lastCasesSignature = nextCasesSig;
+      lastFeedbacksSignature = nextFeedbacksSig;
+
       if (vault.registeredIdentities && typeof vault.registeredIdentities === 'object') {
         registeredIdentities = { ...registeredIdentities, ...vault.registeredIdentities };
         safeSetStorage('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
@@ -4208,11 +4495,11 @@
 
       const boardEl = document.getElementById('board-main');
       if (boardEl && boardEl.style.display === 'block') {
-        renderCurrentView();
-        renderFeedbacks();
+        if (casesChanged) renderCurrentView();
+        if (feedbacksChanged) renderFeedbacks();
       }
       const rankModalEl = document.getElementById('husband-rank-modal');
-      if (rankModalEl && rankModalEl.style.display === 'flex') renderHusbandRanking();
+      if (rankModalEl && rankModalEl.style.display === 'flex' && casesChanged) renderHusbandRanking();
       syncIdentityUI();
     }
 
@@ -4254,6 +4541,8 @@
     }
 
     async function pushMasterVaultToFirebase() {
+      lastCasesSignature = computeCasesSignature(dossiers);
+      lastFeedbacksSignature = computeFeedbacksSignature(feedbacks);
       try {
         const payload = {
           cases: dossiers,
