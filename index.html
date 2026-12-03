@@ -217,6 +217,54 @@
       filter: brightness(1.13) saturate(0.94);
     }
 
+    /* ================= HIỆU ỨNG MỚI 1: CỰC QUANG BĂNG GIÁ (AURORA FROST BOREALIS VEIL - GPU) ================= */
+    .aurora-frost-veil {
+      position: fixed;
+      top: -14vh;
+      left: -18vw;
+      width: 136vw;
+      height: 58vh;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.56;
+      background:
+        radial-gradient(ellipse 56% 42% at 26% 32%, rgba(164, 238, 255, 0.26) 0%, transparent 72%),
+        radial-gradient(ellipse 52% 40% at 72% 28%, rgba(255, 174, 218, 0.22) 0%, transparent 74%),
+        radial-gradient(ellipse 64% 34% at 50% 44%, rgba(212, 248, 255, 0.16) 0%, transparent 76%);
+      transform: translate3d(-4%, 0, 0) skewX(-8deg);
+      animation: auroraDriftGPU 18s ease-in-out infinite alternate;
+      transition: opacity 0.45s var(--ease-luxury), filter 0.45s var(--ease-luxury);
+      contain: layout style paint;
+      will-change: transform, opacity;
+    }
+
+    @keyframes auroraDriftGPU {
+      0% {
+        transform: translate3d(-5%, -1.5%, 0) skewX(-9deg) scale3d(1, 1, 1);
+      }
+      50% {
+        transform: translate3d(2.5%, 2%, 0) skewX(-5deg) scale3d(1.04, 1.06, 1);
+      }
+      100% {
+        transform: translate3d(5.5%, -1%, 0) skewX(-10deg) scale3d(1.02, 0.98, 1);
+      }
+    }
+
+    body.uv-mode-on .aurora-frost-veil {
+      opacity: 0.72;
+      background:
+        radial-gradient(ellipse 58% 44% at 28% 30%, rgba(196, 110, 255, 0.34) 0%, transparent 72%),
+        radial-gradient(ellipse 54% 40% at 74% 32%, rgba(255, 92, 168, 0.28) 0%, transparent 74%),
+        radial-gradient(ellipse 60% 34% at 50% 42%, rgba(145, 75, 255, 0.22) 0%, transparent 76%);
+    }
+
+    body.room-light-on .aurora-frost-veil {
+      opacity: 0.36;
+      background:
+        radial-gradient(ellipse 58% 42% at 32% 30%, rgba(242, 250, 255, 0.32) 0%, transparent 72%),
+        radial-gradient(ellipse 56% 38% at 68% 32%, rgba(224, 242, 255, 0.24) 0%, transparent 74%);
+    }
+
     body::after {
       content: "";
       position: fixed;
@@ -783,6 +831,9 @@
       cursor: pointer;
       text-decoration: none;
       color: #ffffff;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --sheen-pos: -120%;
 
       background:
         radial-gradient(circle at 50% 10%, rgba(235, 250, 255, 0.34), transparent 64%),
@@ -798,8 +849,10 @@
         0 10px 24px rgba(0, 0, 0, 0.28),
         0 0 24px rgba(220, 246, 255, 0.28);
 
+      transform: perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
       transition: transform 0.2s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
+      will-change: transform;
     }
 
     .archive-card::before {
@@ -810,6 +863,41 @@
       border: 1px dashed rgba(255, 248, 252, 0.45);
       border-radius: 91px 91px 29px 29px;
       pointer-events: none;
+    }
+
+    /* ================= HIỆU ỨNG MỚI 2: ÁNH PHA LÊ QUÉT NGHIÊNG (CRYSTAL FROST SHEEN) ================= */
+    .archive-card::after,
+    .ted-page-intro-card::after,
+    .char-frost-card .crystal-sheen-layer {
+      content: "";
+      position: absolute;
+      top: -35%;
+      bottom: -35%;
+      left: var(--sheen-pos, -120%);
+      width: 56%;
+      background: linear-gradient(
+        108deg,
+        transparent 0%,
+        rgba(220, 248, 255, 0.06) 28%,
+        rgba(255, 253, 255, 0.34) 50%,
+        rgba(255, 198, 228, 0.14) 72%,
+        transparent 100%
+      );
+      transform: skewX(-18deg) translate3d(0, 0, 0);
+      pointer-events: none;
+      opacity: 0;
+      transition: left 0.58s var(--ease-luxury), opacity 0.28s ease;
+    }
+
+    .archive-card::after { z-index: 4; }
+    .ted-page-intro-card::after { z-index: 2; }
+    .char-frost-card .crystal-sheen-layer { z-index: 4; }
+
+    .archive-card:hover::after,
+    .ted-page-intro-card:hover::after,
+    .char-frost-card:hover .crystal-sheen-layer {
+      left: 145%;
+      opacity: 1;
     }
 
     .card-index {
@@ -898,7 +986,7 @@
     .card-enter b { font-size: 10.5px; font-weight: 700; color: #ffe0ee; }
 
     .archive-card:hover, .archive-card.active {
-      transform: translate3d(0, -3px, 0);
+      transform: perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, -3px, 0);
       border-color: #ffffff;
       box-shadow:
         0 0 28px rgba(220, 246, 255, 0.5),
@@ -1011,6 +1099,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --sheen-pos: -120%;
 
       background:
         radial-gradient(circle at 50% 15%, rgba(235, 250, 255, 0.24), transparent 62%),
@@ -1022,6 +1113,9 @@
         0 0 28px rgba(215, 246, 255, 0.32),
         0 0 18px rgba(255, 175, 212, 0.24),
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transform: perspective(820px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+      transition: transform 0.22s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
+      will-change: transform;
     }
 
     .ted-page-bg-art {
@@ -1196,6 +1290,9 @@
       cursor: pointer;
       overflow: hidden;
       isolation: isolate;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --sheen-pos: -120%;
 
       background:
         radial-gradient(circle at 50% 0%, rgba(235, 250, 255, 0.34), transparent 58%),
@@ -1209,10 +1306,12 @@
         0 0 16px rgba(255, 185, 222, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
 
+      transform: perspective(780px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
       transition: transform 0.22s var(--ease-luxury), border-color 0.2s ease, box-shadow 0.2s ease;
       animation: cardGentleAppear 0.36s var(--ease-luxury) both;
       contain: layout style paint;
       touch-action: manipulation;
+      will-change: transform;
     }
 
     .char-frost-card::before {
@@ -1234,11 +1333,11 @@
       color: rgba(255, 250, 253, 0.9);
       text-shadow: 0 0 10px rgba(215, 246, 255, 0.95), 0 0 14px rgba(255, 165, 208, 0.75);
       pointer-events: none;
-      z-index: 3;
+      z-index: 5;
     }
 
     .char-frost-card:hover {
-      transform: translate3d(0, -4px, 0);
+      transform: perspective(780px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, -4px, 0);
       z-index: 40 !important;
       border-color: #ffffff !important;
       box-shadow:
@@ -1391,7 +1490,7 @@
       padding-top: 8px;
       border-top: 1px solid rgba(255,248,252,0.3);
       position: relative;
-      z-index: 5;
+      z-index: 6;
     }
     .link-tag {
       flex: 1;
@@ -1439,7 +1538,7 @@
       gap: 4px;
       flex-wrap: wrap;
       position: relative;
-      z-index: 5;
+      z-index: 6;
     }
     body.ted-illuminated .ted-card-controls { display: flex; }
     .btn-card-edit, .btn-card-del, .btn-card-order {
@@ -2497,6 +2596,7 @@
     }
     .btn-terminal-submit:hover { filter: brightness(1.06); }
     .btn-terminal-submit:active { transform: scale(0.96); }
+    .btn-terminal-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
     #ted-active-desk {
       display: none;
@@ -2525,6 +2625,25 @@
       align-items: center;
       padding: 20px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-frost-veil,
+      .snow-loader-ring::before,
+      .snow-loader-flower,
+      .winter-rank-card.rank-crown-1 {
+        animation: none !important;
+      }
+      .archive-card,
+      .ted-page-intro-card,
+      .char-frost-card {
+        transform: none !important;
+      }
+      .archive-card::after,
+      .ted-page-intro-card::after,
+      .char-frost-card .crystal-sheen-layer {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2547,6 +2666,9 @@
 
   <!-- NỀN TĨNH GPU RIÊNG BIỆT -->
   <div class="fixed-bg-backdrop" id="fixed-bg-backdrop"></div>
+
+  <!-- HIỆU ỨNG MỚI 1: CỰC QUANG BĂNG GIÁ (AURORA FROST BOREALIS VEIL) -->
+  <div class="aurora-frost-veil" id="aurora-frost-veil" aria-hidden="true"></div>
 
   <!-- DẢI RÈM SƯƠNG TUYẾT TRÊN CÙNG -->
   <div class="top-velvet-drapery"></div>
@@ -2788,7 +2910,7 @@
     </section>
 
     <!-- KHUNG PAGE HƠI MỜ ẢO NHƯNG RÕ ẢNH -->
-    <div class="ted-page-intro-card">
+    <div class="ted-page-intro-card" id="ted-page-card">
       <img src="media_1795839373 (1).png" alt="Ted Page Background" class="ted-page-bg-art" loading="lazy" decoding="async">
       <div class="hub-pin-node" id="hub-pin"></div>
       <div class="intro-kicker">✦ Dreamy Frost Dispatch // Ted ✦</div>
@@ -2977,11 +3099,111 @@
   </div>
 
   <script>
-    /* ================= 1. HỆ THỐNG ĐỒ HỌA ĐẦY ĐỦ: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH + VỆT SÁNG ================= */
+    /* ================= 0. KHAI BÁO TRẠNG THÁI CHUNG (TRÁNH TDZ & CRASH KHI KHỞI CHẠY) ================= */
     const IS_MOBILE = window.innerWidth < 768;
     let isSceneTransitioning = false;
     let isPreloadingBoot = true;
+    let isTedLoggedIn = false;
 
+    const FIREBASE_DB_URL = "https://ften2-bdaff-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const MASTER_KEY = "TED_PERMANENT_IMMORTAL_VAULT";
+    const BG_STORAGE_KEY = "TED_CUSTOM_WEB_BG";
+    const DEVICE_ID_KEY = "TED_CLIENT_DEVICE_ID";
+    const LOCAL_NAME_KEY = "TED_CLIENT_LOCKED_NAME";
+    const LOCAL_AVT_KEY = "TED_CLIENT_LOCKED_AVATAR";
+    const MAX_COMMENT_WORDS = 38;
+    const ITEMS_PER_PAGE = 8;
+
+    const PROTECTED_STORAGE_KEYS = new Set([
+      MASTER_KEY,
+      "TED_PERMANENT_FEEDBACKS",
+      "TED_REGISTERED_IDENTITIES",
+      "TED_DISCORD_LINKS",
+      BG_STORAGE_KEY,
+      DEVICE_ID_KEY,
+      LOCAL_NAME_KEY,
+      LOCAL_AVT_KEY,
+      "TED_CLIENT_IP"
+    ]);
+
+    function safeParseJSON(raw, fallback) {
+      if (!raw || typeof raw !== 'string') return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        try {
+          if (key === BG_STORAGE_KEY) {
+            localStorage.removeItem(BG_STORAGE_KEY);
+          } else if (key === MASTER_KEY || key === 'TED_PERMANENT_FEEDBACKS') {
+            for (let i = localStorage.length - 1; i >= 0; i--) {
+              const k = localStorage.key(i);
+              if (k && k.startsWith("cali_liked_")) {
+                localStorage.removeItem(k);
+              }
+            }
+            localStorage.setItem(key, val);
+            return true;
+          }
+        } catch (err2) {}
+        return false;
+      }
+    }
+
+    function normalizeExternalUrl(url, fallback = "#") {
+      const trimmed = String(url || "").trim();
+      if (!trimmed || trimmed === "#") return fallback;
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
+      if (trimmed.startsWith("//")) return "https:" + trimmed;
+      return "https://" + trimmed.replace(/^\/+/, "");
+    }
+
+    let dossiers = safeParseJSON(localStorage.getItem(MASTER_KEY), []);
+    if (!Array.isArray(dossiers)) dossiers = Object.values(dossiers || {});
+
+    let feedbacks = safeParseJSON(localStorage.getItem('TED_PERMANENT_FEEDBACKS'), []);
+    if (!Array.isArray(feedbacks)) feedbacks = Object.values(feedbacks || {});
+
+    let registeredIdentities = safeParseJSON(localStorage.getItem('TED_REGISTERED_IDENTITIES'), {});
+    if (!registeredIdentities || typeof registeredIdentities !== 'object') registeredIdentities = {};
+
+    let discordLinks = safeParseJSON(localStorage.getItem('TED_DISCORD_LINKS'), {
+      serverDiscord: "https://discord.com",
+      discordTed: "https://discord.com"
+    });
+    if (!discordLinks || typeof discordLinks !== 'object') {
+      discordLinks = { serverDiscord: "https://discord.com", discordTed: "https://discord.com" };
+    }
+
+    let customWebBackground = localStorage.getItem(BG_STORAGE_KEY) || "";
+    let currentPage = 1;
+    let currentFilteredList = dossiers;
+    let activeReplyIdx = null;
+    let currentInspectedCase = null;
+    const expandedMsgKeys = new Set();
+
+    let ambientParticles = [];
+    let snowSpirits = [];
+    let shootingStars = [];
+    let touchSparkles = [];
+    let tapHaloRipples = [];
+    let ambientWind = 0;
+    let isScrollingFast = false;
+    let scrollStopTimer = null;
+    let masterLoopRunning = false;
+    let masterAnimId = null;
+    let lastViewportWidth = window.innerWidth;
+    let lastViewportHeight = window.innerHeight;
+
+    /* ================= 1. HỆ THỐNG ĐỒ HỌA ĐẦY ĐỦ: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH + VỆT SÁNG ================= */
     function createSoftGlowSprite(size, innerColor, midColor) {
       const c = document.createElement('canvas');
       c.width = size;
@@ -3063,7 +3285,7 @@
 
     /* ---------- BÃO TUYẾT CỔNG 18+ (TỰ DỪNG NGAY KHI BẤM ĐỒNG Ý TRÁNH KHỰNG) ---------- */
     const gateBlizzardCanvas = document.getElementById('gate-blizzard-canvas');
-    const gateCtx = gateBlizzardCanvas.getContext('2d');
+    const gateCtx = gateBlizzardCanvas ? gateBlizzardCanvas.getContext('2d') : null;
     let gateBlizzardRunning = true;
     let gateBlizzardAnimId = null;
     let gateFlakes = [];
@@ -3105,7 +3327,7 @@
     }
 
     function drawGateBlizzard() {
-      if (!gateBlizzardRunning || document.visibilityState === 'hidden' || isSceneTransitioning) {
+      if (!gateBlizzardRunning || !gateCtx || !gateBlizzardCanvas || document.visibilityState === 'hidden' || isSceneTransitioning) {
         gateBlizzardAnimId = null;
         return;
       }
@@ -3140,18 +3362,7 @@
 
     /* ---------- CANVAS TỔNG HỢP: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH BAY + VỆT SÁNG & GỢN SÁNG ---------- */
     const masterCanvas = document.getElementById('ambient-master-canvas');
-    const masterCtx = masterCanvas.getContext('2d');
-
-    let ambientParticles = [];
-    let snowSpirits = [];
-    let shootingStars = [];
-    let touchSparkles = [];
-    let tapHaloRipples = [];
-    let ambientWind = 0;
-    let isScrollingFast = false;
-    let scrollStopTimer = null;
-    let masterLoopRunning = false;
-    let masterAnimId = null;
+    const masterCtx = masterCanvas ? masterCanvas.getContext('2d') : null;
 
     window.addEventListener('scroll', () => {
       isScrollingFast = true;
@@ -3159,20 +3370,33 @@
       scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 80);
     }, { passive: true });
 
-    function resizeAmbientCanvases() {
-      masterCanvas.width = window.innerWidth;
-      masterCanvas.height = window.innerHeight;
+    function resizeAmbientCanvases(force = false) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const heightDiff = Math.abs(vh - lastViewportHeight);
+      const widthChanged = vw !== lastViewportWidth;
+
+      if (!force && !widthChanged && heightDiff < 140 && masterCanvas && masterCanvas.width > 0) {
+        return;
+      }
+
+      lastViewportWidth = vw;
+      lastViewportHeight = vh;
+      if (masterCanvas) {
+        masterCanvas.width = vw;
+        masterCanvas.height = vh;
+      }
       if (gateBlizzardRunning) resizeGateBlizzard();
     }
-    window.addEventListener('resize', resizeAmbientCanvases, { passive: true });
-    resizeAmbientCanvases();
+    window.addEventListener('resize', () => resizeAmbientCanvases(false), { passive: true });
+    resizeAmbientCanvases(true);
 
     const AMBIENT_COUNT = IS_MOBILE ? 20 : 38;
     for (let i = 0; i < AMBIENT_COUNT; i++) {
       const depth = Math.random();
       ambientParticles.push({
-        x: Math.random() * masterCanvas.width,
-        y: Math.random() * masterCanvas.height,
+        x: Math.random() * (masterCanvas ? masterCanvas.width : window.innerWidth),
+        y: Math.random() * (masterCanvas ? masterCanvas.height : window.innerHeight),
         size: 3.5 + depth * 8.5,
         vx: 0.65 + depth * 1.65,
         vy: 0.45 + depth * 1.35,
@@ -3186,8 +3410,8 @@
     const SPIRIT_COUNT = IS_MOBILE ? 5 : 10;
     for (let i = 0; i < SPIRIT_COUNT; i++) {
       snowSpirits.push({
-        x: Math.random() * masterCanvas.width,
-        y: Math.random() * masterCanvas.height,
+        x: Math.random() * (masterCanvas ? masterCanvas.width : window.innerWidth),
+        y: Math.random() * (masterCanvas ? masterCanvas.height : window.innerHeight),
         size: 14 + Math.random() * 14,
         vx: (Math.random() - 0.5) * 0.85,
         vy: -0.25 - Math.random() * 0.45,
@@ -3229,8 +3453,8 @@
     }
 
     function spawnDreamyShootingStar() {
-      const w = masterCanvas.width || window.innerWidth;
-      const h = masterCanvas.height || window.innerHeight;
+      const w = (masterCanvas && masterCanvas.width) || window.innerWidth;
+      const h = (masterCanvas && masterCanvas.height) || window.innerHeight;
       const startX = Math.random() * w * 0.85 + w * 0.05;
       const startY = Math.random() * h * 0.45;
       const angle = (22 + Math.random() * 18) * (Math.PI / 180);
@@ -3253,7 +3477,7 @@
     let starSpawnCooldown = 65;
 
     function drawMasterAmbientLoop() {
-      if (document.visibilityState === 'hidden' || isSceneTransitioning || isPreloadingBoot) {
+      if (!masterCtx || !masterCanvas || document.visibilityState === 'hidden' || isSceneTransitioning || isPreloadingBoot) {
         masterLoopRunning = false;
         masterAnimId = null;
         return;
@@ -3487,8 +3711,10 @@
     let lastSparkleTime = 0;
 
     function flushSpotlight() {
-      spotlight.style.setProperty('--spot-x', `${latestSpotX}px`);
-      spotlight.style.setProperty('--spot-y', `${latestSpotY}px`);
+      if (spotlight) {
+        spotlight.style.setProperty('--spot-x', `${latestSpotX}px`);
+        spotlight.style.setProperty('--spot-y', `${latestSpotY}px`);
+      }
       spotRafPending = false;
     }
 
@@ -3526,7 +3752,56 @@
       ensureMasterLoop();
     }, { passive: true });
 
-    /* ================= 2. HỆ THỐNG ÂM THANH LUÔN PHÁT & RANDOM NỐI TIẾP ================= */
+    /* ================= HIỆU ỨNG MỚI 2 (TƯƠNG TÁC): NGHIÊNG 3D TƯƠNG TÁC + ÁNH PHA LÊ QUÉT NGHIÊNG ================= */
+    function bindCrystalTiltSheen(targetEl, maxDeg = 5.5) {
+      if (!targetEl || targetEl.dataset.crystalTiltBound === '1') return;
+      targetEl.dataset.crystalTiltBound = '1';
+      let rafId = null;
+      let pendingX = 0;
+      let pendingY = 0;
+
+      function applyTiltFrame() {
+        targetEl.style.setProperty('--tilt-x', `${pendingX.toFixed(2)}deg`);
+        targetEl.style.setProperty('--tilt-y', `${pendingY.toFixed(2)}deg`);
+        rafId = null;
+      }
+
+      targetEl.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') {
+          targetEl.style.setProperty('--sheen-pos', '135%');
+        }
+      }, { passive: true });
+
+      targetEl.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || isScrollingFast) return;
+        const rect = targetEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        pendingY = nx * maxDeg;
+        pendingX = -ny * maxDeg;
+        if (!rafId) rafId = requestAnimationFrame(applyTiltFrame);
+      }, { passive: true });
+
+      targetEl.addEventListener('pointerleave', () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        targetEl.style.setProperty('--tilt-x', '0deg');
+        targetEl.style.setProperty('--tilt-y', '0deg');
+        targetEl.style.setProperty('--sheen-pos', '-120%');
+      }, { passive: true });
+    }
+
+    function initStaticCrystalCards() {
+      document.querySelectorAll('.archive-card, #ted-page-card').forEach(el => {
+        bindCrystalTiltSheen(el, 5.2);
+      });
+    }
+    initStaticCrystalCards();
+
+    /* ================= 2. HỆ THỐNG ÂM THANH LUÔN PHÁT & RANDOM NỐI TIẾP (TÁCH RIÊNG AUTOPLAY BLOCK) ================= */
     let audioCtx = null;
     function initAudioContext() {
       try {
@@ -3551,9 +3826,12 @@
     let currentTrackIdx = Math.floor(Math.random() * TRACK_PLAYLIST.length);
     let lastPlayedIdx = -1;
     let consecutiveSkipCount = 0;
+    let autoplayBlockedByBrowser = false;
     const noirAudio = document.getElementById('noir-ambient-audio');
-    noirAudio.loop = false;
-    noirAudio.autoplay = true;
+    if (noirAudio) {
+      noirAudio.loop = false;
+      noirAudio.autoplay = true;
+    }
     let isMusicPlaying = false;
     let isUserExplicitlyPaused = false;
     const btnToggleAudio = document.getElementById('btn-toggle-audio');
@@ -3574,7 +3852,7 @@
     }
 
     function playRandomTrack() {
-      if (isUserExplicitlyPaused) return;
+      if (isUserExplicitlyPaused || !noirAudio) return;
       initAudioContext();
       if (!TRACK_PLAYLIST || TRACK_PLAYLIST.length === 0) return;
       const targetSrc = encodeURI(TRACK_PLAYLIST[currentTrackIdx]);
@@ -3587,12 +3865,18 @@
       const playPromise = noirAudio.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
+          autoplayBlockedByBrowser = false;
           lastPlayedIdx = currentTrackIdx;
           consecutiveSkipCount = 0;
           isMusicPlaying = true;
-          btnToggleAudio.classList.add('active');
-          tapeStateLabel.innerText = "tape on";
-        }).catch(() => {
+          if (btnToggleAudio) btnToggleAudio.classList.add('active');
+          if (tapeStateLabel) tapeStateLabel.innerText = "tape on";
+        }).catch((err) => {
+          if (err && err.name === 'NotAllowedError') {
+            autoplayBlockedByBrowser = true;
+            isMusicPlaying = false;
+            return;
+          }
           if (!isUserExplicitlyPaused && consecutiveSkipCount < TRACK_PLAYLIST.length * 2) {
             consecutiveSkipCount++;
             currentTrackIdx = pickNextRandomIndex();
@@ -3605,78 +3889,84 @@
     function switchNextRandomTrack() {
       if (isUserExplicitlyPaused) return;
       currentTrackIdx = pickNextRandomIndex();
-      noirAudio.removeAttribute('data-track');
+      if (noirAudio) noirAudio.removeAttribute('data-track');
       playRandomTrack();
     }
 
-    noirAudio.addEventListener('ended', switchNextRandomTrack);
-    noirAudio.addEventListener('error', () => {
-      if (!isUserExplicitlyPaused) {
-        consecutiveSkipCount++;
-        const delay = consecutiveSkipCount > TRACK_PLAYLIST.length ? 650 : 180;
-        setTimeout(switchNextRandomTrack, delay);
-      }
-    });
+    if (noirAudio) {
+      noirAudio.addEventListener('ended', switchNextRandomTrack);
+      noirAudio.addEventListener('error', () => {
+        if (!isUserExplicitlyPaused && !autoplayBlockedByBrowser) {
+          consecutiveSkipCount++;
+          const delay = consecutiveSkipCount > TRACK_PLAYLIST.length ? 650 : 180;
+          setTimeout(switchNextRandomTrack, delay);
+        }
+      });
 
-    noirAudio.addEventListener('stalled', () => {
-      if (!isUserExplicitlyPaused && noirAudio.readyState < 2) {
-        noirAudio.load();
-        playRandomTrack();
-      }
-    });
+      noirAudio.addEventListener('stalled', () => {
+        if (!isUserExplicitlyPaused && !autoplayBlockedByBrowser && noirAudio.readyState < 2) {
+          noirAudio.load();
+          playRandomTrack();
+        }
+      });
 
-    noirAudio.addEventListener('pause', () => {
-      if (!isUserExplicitlyPaused && document.visibilityState === 'visible' && noirAudio.currentTime > 0 && !noirAudio.ended) {
-        setTimeout(() => {
-          if (!isUserExplicitlyPaused && noirAudio.paused) {
-            playRandomTrack();
-          }
-        }, 140);
-      }
-    });
+      noirAudio.addEventListener('pause', () => {
+        if (!isUserExplicitlyPaused && !autoplayBlockedByBrowser && document.visibilityState === 'visible' && noirAudio.currentTime > 0 && !noirAudio.ended) {
+          setTimeout(() => {
+            if (!isUserExplicitlyPaused && !autoplayBlockedByBrowser && noirAudio.paused) {
+              playRandomTrack();
+            }
+          }, 140);
+        }
+      });
+    }
 
     playRandomTrack();
     setTimeout(() => {
-      if (!isUserExplicitlyPaused && noirAudio.paused) {
+      if (!isUserExplicitlyPaused && noirAudio && noirAudio.paused) {
         playRandomTrack();
       }
     }, 600);
 
     setInterval(() => {
-      if (!isUserExplicitlyPaused && document.visibilityState === 'visible') {
+      if (!isUserExplicitlyPaused && !autoplayBlockedByBrowser && document.visibilityState === 'visible' && noirAudio) {
         if (noirAudio.ended) {
           switchNextRandomTrack();
         } else if (noirAudio.paused || !isMusicPlaying) {
           playRandomTrack();
         }
       }
-    }, 1800);
+    }, 2400);
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && !isUserExplicitlyPaused && noirAudio.paused) {
+      if (document.visibilityState === 'visible' && !isUserExplicitlyPaused && noirAudio && noirAudio.paused) {
         playRandomTrack();
       }
     });
 
-    btnToggleAudio.addEventListener('click', (e) => {
-      e.stopPropagation();
-      playMechClickSound();
-      if (!isUserExplicitlyPaused && (isMusicPlaying || !noirAudio.paused)) {
-        isUserExplicitlyPaused = true;
-        noirAudio.pause();
-        isMusicPlaying = false;
-        btnToggleAudio.classList.remove('active');
-        tapeStateLabel.innerText = "tape off";
-      } else {
-        isUserExplicitlyPaused = false;
-        consecutiveSkipCount = 0;
-        switchNextRandomTrack();
-      }
-    });
+    if (btnToggleAudio) {
+      btnToggleAudio.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playMechClickSound();
+        if (!isUserExplicitlyPaused && (isMusicPlaying || (noirAudio && !noirAudio.paused))) {
+          isUserExplicitlyPaused = true;
+          if (noirAudio) noirAudio.pause();
+          isMusicPlaying = false;
+          btnToggleAudio.classList.remove('active');
+          if (tapeStateLabel) tapeStateLabel.innerText = "tape off";
+        } else {
+          isUserExplicitlyPaused = false;
+          autoplayBlockedByBrowser = false;
+          consecutiveSkipCount = 0;
+          switchNextRandomTrack();
+        }
+      });
+    }
 
     function handleGlobalTapAutoplay() {
       initAudioContext();
-      if (!isUserExplicitlyPaused && noirAudio.paused) {
+      if (!isUserExplicitlyPaused && noirAudio && noirAudio.paused) {
+        autoplayBlockedByBrowser = false;
         playRandomTrack();
       }
     }
@@ -3777,22 +4067,6 @@
     }
 
     /* ================= 3. ĐỒNG BỘ HOÀN TOÀN FIREBASE & XÓA CACHE HOẠT ĐỘNG THẬT ================= */
-    const FIREBASE_DB_URL = "https://ften2-bdaff-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const MASTER_KEY = "TED_PERMANENT_IMMORTAL_VAULT";
-    const BG_STORAGE_KEY = "TED_CUSTOM_WEB_BG";
-
-    const PROTECTED_STORAGE_KEYS = new Set([
-      MASTER_KEY,
-      "TED_PERMANENT_FEEDBACKS",
-      "TED_REGISTERED_IDENTITIES",
-      "TED_DISCORD_LINKS",
-      BG_STORAGE_KEY,
-      "TED_CLIENT_DEVICE_ID",
-      "TED_CLIENT_LOCKED_NAME",
-      "TED_CLIENT_LOCKED_AVATAR",
-      "TED_CLIENT_IP"
-    ]);
-
     function purgeJunkCache(showFeedback = false) {
       let cleanedCount = 0;
       try {
@@ -3868,19 +4142,10 @@
       });
     }
 
-    let dossiers = JSON.parse(localStorage.getItem(MASTER_KEY)) || [];
-    let feedbacks = JSON.parse(localStorage.getItem('TED_PERMANENT_FEEDBACKS')) || [];
-    let registeredIdentities = JSON.parse(localStorage.getItem('TED_REGISTERED_IDENTITIES')) || {};
-    let discordLinks = JSON.parse(localStorage.getItem('TED_DISCORD_LINKS')) || {
-      serverDiscord: "https://discord.com",
-      discordTed: "https://discord.com"
-    };
-    let customWebBackground = localStorage.getItem(BG_STORAGE_KEY) || "";
-
     function applyWebBackgroundToUI(bgData) {
       if (bgData && typeof bgData === 'string' && bgData.trim() !== "") {
         customWebBackground = bgData;
-        localStorage.setItem(BG_STORAGE_KEY, customWebBackground);
+        safeSetStorage(BG_STORAGE_KEY, customWebBackground);
         document.documentElement.style.setProperty('--custom-bg-url', `url("${customWebBackground}")`);
       } else {
         document.documentElement.style.setProperty('--custom-bg-url', `url('971ee68bc729f0a3eafda236ea0abd87.jpg')`);
@@ -3891,8 +4156,10 @@
     function applyDiscordLinksToUI() {
       const serverBtn = document.getElementById('nav-btn-server-discord');
       const tedBtn = document.getElementById('nav-btn-discord-ted');
-      if (serverBtn && discordLinks.serverDiscord) serverBtn.href = discordLinks.serverDiscord;
-      if (tedBtn && discordLinks.discordTed) tedBtn.href = discordLinks.discordTed;
+      const safeServer = normalizeExternalUrl(discordLinks.serverDiscord, "https://discord.com");
+      const safeTed = normalizeExternalUrl(discordLinks.discordTed, "https://discord.com");
+      if (serverBtn) serverBtn.href = safeServer;
+      if (tedBtn) tedBtn.href = safeTed;
 
       const adminServerInput = document.getElementById('admin-server-discord-url');
       const adminTedInput = document.getElementById('admin-discord-ted-url');
@@ -3901,33 +4168,51 @@
     }
     applyDiscordLinksToUI();
 
+    function applySearchFilter(resetPage = false) {
+      const searchEl = document.getElementById('case-search-input');
+      const q = searchEl ? searchEl.value.toLowerCase().trim() : "";
+      if (resetPage) currentPage = 1;
+      if (!q) {
+        currentFilteredList = dossiers;
+      } else {
+        currentFilteredList = dossiers.filter(c =>
+          (c.code && c.code.toLowerCase().includes(q)) ||
+          (c.name && c.name.toLowerCase().includes(q)) ||
+          (c.tags && Array.isArray(c.tags) && c.tags.some(t => String(t).toLowerCase().includes(q)))
+        );
+      }
+    }
+
     function applyVaultData(vault) {
       if (!vault || typeof vault !== 'object') return;
       dossiers = vault.cases ? (Array.isArray(vault.cases) ? vault.cases : Object.values(vault.cases)) : [];
       feedbacks = vault.feedbacks ? (Array.isArray(vault.feedbacks) ? vault.feedbacks : Object.values(vault.feedbacks)) : [];
       if (vault.registeredIdentities && typeof vault.registeredIdentities === 'object') {
         registeredIdentities = { ...registeredIdentities, ...vault.registeredIdentities };
-        localStorage.setItem('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
+        safeSetStorage('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
       }
       if (vault.discordLinks && typeof vault.discordLinks === 'object') {
         discordLinks = {
           serverDiscord: vault.discordLinks.serverDiscord || discordLinks.serverDiscord,
           discordTed: vault.discordLinks.discordTed || discordLinks.discordTed
         };
-        localStorage.setItem('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
+        safeSetStorage('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
         applyDiscordLinksToUI();
       }
       if (typeof vault.customBackground === 'string') {
         applyWebBackgroundToUI(vault.customBackground);
       }
-      localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
-      localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
-      currentFilteredList = dossiers;
-      if (boardMain.style.display === 'block') {
+      safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
+      safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+      applySearchFilter(false);
+
+      const boardEl = document.getElementById('board-main');
+      if (boardEl && boardEl.style.display === 'block') {
         renderCurrentView();
         renderFeedbacks();
       }
-      if (husbandRankModal && husbandRankModal.style.display === 'flex') renderHusbandRanking();
+      const rankModalEl = document.getElementById('husband-rank-modal');
+      if (rankModalEl && rankModalEl.style.display === 'flex') renderHusbandRanking();
       syncIdentityUI();
     }
 
@@ -3958,7 +4243,7 @@
         sseInstance = new EventSource(`${FIREBASE_DB_URL}/california_vault.json`);
         sseInstance.addEventListener('put', (e) => {
           try {
-            const streamData = JSON.parse(e.data);
+            const streamData = safeParseJSON(e.data, null);
             if (streamData && streamData.path === '/' && streamData.data) {
               applyVaultData(streamData.data);
             }
@@ -3991,12 +4276,28 @@
     const snowProgressFill = document.getElementById('snow-progress-fill');
     const snowLoaderPercent = document.getElementById('snow-loader-percent');
     const snowLoaderStatus = document.getElementById('snow-loader-status');
+    let preloaderFinished = false;
 
     function setPreloaderProgress(pct, statusText) {
       const clamped = Math.max(0, Math.min(100, Math.round(pct)));
       if (snowProgressFill) snowProgressFill.style.width = `${clamped}%`;
       if (snowLoaderPercent) snowLoaderPercent.innerText = `${clamped}%`;
       if (statusText && snowLoaderStatus) snowLoaderStatus.innerText = statusText;
+    }
+
+    function finishSnowPreloaderOnce() {
+      if (preloaderFinished) return;
+      preloaderFinished = true;
+      setPreloaderProgress(100, "Web đã sẵn sàng — mở cổng 18+");
+      if (snowPreloader) snowPreloader.classList.add('preloader-done');
+      setTimeout(() => {
+        isPreloadingBoot = false;
+        if (snowPreloader) {
+          snowPreloader.style.display = 'none';
+          snowPreloader.remove();
+        }
+        ensureMasterLoop();
+      }, 420);
     }
 
     function waitDomAndFontsReady() {
@@ -4013,32 +4314,31 @@
     }
 
     async function runSnowBootLoader() {
-      setPreloaderProgress(22, "Đang khởi tạo giao diện & bộ nhớ...");
-      await waitDomAndFontsReady();
+      const failsafeTimer = setTimeout(() => {
+        finishSnowPreloaderOnce();
+      }, 3600);
 
-      setPreloaderProgress(58, "Đang đồng bộ dữ liệu Firebase...");
-      await Promise.race([
-        syncFromFirebase(),
-        new Promise((res) => setTimeout(res, 1100))
-      ]);
+      try {
+        setPreloaderProgress(22, "Đang khởi tạo giao diện & bộ nhớ...");
+        await waitDomAndFontsReady();
 
-      setPreloaderProgress(86, "Đang tối ưu độ mượt cho trang...");
-      initFirebaseStream();
-      await new Promise((res) => setTimeout(res, 110));
+        setPreloaderProgress(58, "Đang đồng bộ dữ liệu Firebase...");
+        await Promise.race([
+          syncFromFirebase(),
+          new Promise((res) => setTimeout(res, 1100))
+        ]);
 
-      setPreloaderProgress(100, "Web đã sẵn sàng — mở cổng 18+");
+        setPreloaderProgress(86, "Đang tối ưu độ mượt cho trang...");
+        initFirebaseStream();
+        await new Promise((res) => setTimeout(res, 110));
 
-      await new Promise((res) => setTimeout(res, 140));
-      if (snowPreloader) snowPreloader.classList.add('preloader-done');
-
-      setTimeout(() => {
-        isPreloadingBoot = false;
-        if (snowPreloader) {
-          snowPreloader.style.display = 'none';
-          snowPreloader.remove();
-        }
-        ensureMasterLoop();
-      }, 420);
+        setPreloaderProgress(100, "Web đã sẵn sàng — mở cổng 18+");
+        await new Promise((res) => setTimeout(res, 140));
+      } catch (err) {
+      } finally {
+        clearTimeout(failsafeTimer);
+        finishSnowPreloaderOnce();
+      }
     }
 
     runSnowBootLoader();
@@ -4051,86 +4351,88 @@
     const boardMain = document.getElementById('board-main');
     let gateOpened = false;
 
-    btnPassGate.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (isPreloadingBoot || gateOpened) return;
-      gateOpened = true;
-      isSceneTransitioning = true;
+    if (btnPassGate) {
+      btnPassGate.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isPreloadingBoot || gateOpened) return;
+        gateOpened = true;
+        isSceneTransitioning = true;
 
-      stopGateBlizzardImmediate();
-      if (masterAnimId) {
-        cancelAnimationFrame(masterAnimId);
-        masterAnimId = null;
-        masterLoopRunning = false;
-      }
-
-      btnPassGate.classList.add('agree-clicked');
-      letterScreen.scrollTop = 0;
-      letterScreen.style.display = 'flex';
-
-      requestAnimationFrame(() => {
-        gate18.classList.add('curtain-opening');
-        letterScreen.classList.add('letter-visible');
-      });
-
-      setTimeout(() => {
-        playFrostChimeSound();
-        playRandomTrack();
-      }, 30);
-
-      setTimeout(() => {
-        isSceneTransitioning = false;
-        ensureMasterLoop();
-        if (gate18 && gate18.parentNode) {
-          gate18.style.display = 'none';
-          gate18.remove();
+        stopGateBlizzardImmediate();
+        if (masterAnimId) {
+          cancelAnimationFrame(masterAnimId);
+          masterAnimId = null;
+          masterLoopRunning = false;
         }
-      }, 500);
-    });
 
-    let sealStampLocked = false;
-    artSeal.addEventListener('click', () => {
-      if (sealStampLocked) return;
-      sealStampLocked = true;
-      isSceneTransitioning = true;
-
-      if (masterAnimId) {
-        cancelAnimationFrame(masterAnimId);
-        masterAnimId = null;
-        masterLoopRunning = false;
-      }
-
-      playStampImpactSound();
-
-      artSeal.classList.remove('seal-slamming');
-      void artSeal.offsetWidth;
-      artSeal.classList.add('seal-slamming');
-
-      setTimeout(() => {
-        if (!isUserExplicitlyPaused && noirAudio.paused) playRandomTrack();
-        renderCurrentView();
-        renderFeedbacks();
-        boardMain.style.display = "block";
+        btnPassGate.classList.add('agree-clicked');
+        if (letterScreen) {
+          letterScreen.scrollTop = 0;
+          letterScreen.style.display = 'flex';
+        }
 
         requestAnimationFrame(() => {
-          letterScreen.classList.add('letter-exiting');
-          boardMain.classList.add('board-revealed');
+          if (gate18) gate18.classList.add('curtain-opening');
+          if (letterScreen) letterScreen.classList.add('letter-visible');
         });
 
         setTimeout(() => {
-          letterScreen.style.display = "none";
+          playFrostChimeSound();
+          playRandomTrack();
+        }, 30);
+
+        setTimeout(() => {
           isSceneTransitioning = false;
-          sealStampLocked = false;
           ensureMasterLoop();
-        }, 420);
-      }, 200);
-    });
+          if (gate18 && gate18.parentNode) {
+            gate18.style.display = 'none';
+            gate18.remove();
+          }
+        }, 500);
+      });
+    }
+
+    let sealStampLocked = false;
+    if (artSeal) {
+      artSeal.addEventListener('click', () => {
+        if (sealStampLocked) return;
+        sealStampLocked = true;
+        isSceneTransitioning = true;
+
+        if (masterAnimId) {
+          cancelAnimationFrame(masterAnimId);
+          masterAnimId = null;
+          masterLoopRunning = false;
+        }
+
+        playStampImpactSound();
+
+        artSeal.classList.remove('seal-slamming');
+        void artSeal.offsetWidth;
+        artSeal.classList.add('seal-slamming');
+
+        setTimeout(() => {
+          if (!isUserExplicitlyPaused && noirAudio && noirAudio.paused) playRandomTrack();
+          renderCurrentView();
+          renderFeedbacks();
+          if (boardMain) boardMain.style.display = "block";
+
+          requestAnimationFrame(() => {
+            if (letterScreen) letterScreen.classList.add('letter-exiting');
+            if (boardMain) boardMain.classList.add('board-revealed');
+          });
+
+          setTimeout(() => {
+            if (letterScreen) letterScreen.style.display = "none";
+            isSceneTransitioning = false;
+            sealStampLocked = false;
+            ensureMasterLoop();
+          }, 420);
+        }, 200);
+      });
+    }
 
     /* ================= 5. QUẢN LÝ PHÂN TRANG (8 CHAR / TRANG) ================= */
-    const ITEMS_PER_PAGE = 8;
-    let currentPage = 1;
-    let currentFilteredList = dossiers;
-
     const btnPrevPage = document.getElementById('btn-prev-page');
     const btnNextPage = document.getElementById('btn-next-page');
     const currentPageNum = document.getElementById('current-page-num');
@@ -4141,11 +4443,11 @@
       if (currentPage > totalPages) currentPage = totalPages;
       if (currentPage < 1) currentPage = 1;
 
-      currentPageNum.innerText = currentPage;
-      totalPageNum.innerText = totalPages;
+      if (currentPageNum) currentPageNum.innerText = currentPage;
+      if (totalPageNum) totalPageNum.innerText = totalPages;
 
-      btnPrevPage.disabled = (currentPage === 1);
-      btnNextPage.disabled = (currentPage === totalPages);
+      if (btnPrevPage) btnPrevPage.disabled = (currentPage === 1);
+      if (btnNextPage) btnNextPage.disabled = (currentPage === totalPages);
 
       const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
       const paginatedItems = currentFilteredList.slice(startIndex, startIndex + ITEMS_PER_PAGE);
@@ -4153,29 +4455,34 @@
       renderCasesWall(paginatedItems, startIndex);
     }
 
-    btnPrevPage.addEventListener('click', () => {
-      if (currentPage > 1) {
-        playMechClickSound();
-        currentPage--;
-        renderCurrentView();
-        window.scrollTo({ top: 300, behavior: 'auto' });
-      }
-    });
+    if (btnPrevPage) {
+      btnPrevPage.addEventListener('click', () => {
+        if (currentPage > 1) {
+          playMechClickSound();
+          currentPage--;
+          renderCurrentView();
+          window.scrollTo({ top: 300, behavior: 'auto' });
+        }
+      });
+    }
 
-    btnNextPage.addEventListener('click', () => {
-      const totalPages = Math.ceil(currentFilteredList.length / ITEMS_PER_PAGE);
-      if (currentPage < totalPages) {
-        playMechClickSound();
-        currentPage++;
-        renderCurrentView();
-        window.scrollTo({ top: 300, behavior: 'auto' });
-      }
-    });
+    if (btnNextPage) {
+      btnNextPage.addEventListener('click', () => {
+        const totalPages = Math.ceil(currentFilteredList.length / ITEMS_PER_PAGE);
+        if (currentPage < totalPages) {
+          playMechClickSound();
+          currentPage++;
+          renderCurrentView();
+          window.scrollTo({ top: 300, behavior: 'auto' });
+        }
+      });
+    }
 
     /* ================= 6. VẼ BẢNG HỒ SƠ NHÂN VẬT MỀM MẠI, TRONG MỜ & LUNG LINH ================= */
     const casesWall = document.getElementById('cases-wall');
 
     function renderCasesWall(itemsToRender, globalOffset) {
+      if (!casesWall) return;
       casesWall.innerHTML = "";
       if (itemsToRender.length === 0) {
         casesWall.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 40px 0; text-shadow: 0 2px 8px rgba(0,0,0,0.75);">[ CHƯA CÓ HỒ SƠ NÀO ĐƯỢC LƯU TRỮ TRÊN FIREBASE ]</div>`;
@@ -4190,7 +4497,7 @@
         const card = document.createElement('div');
         const isLiked = localStorage.getItem('cali_liked_' + item.code + '_' + item.name);
 
-        const isWanted = (item.isWanted === true) || (item.tags && item.tags.some(t => t.toLowerCase() === 'active' || t.toLowerCase().includes('truy nã')));
+        const isWanted = (item.isWanted === true) || (Array.isArray(item.tags) && item.tags.some(t => String(t).toLowerCase() === 'active' || String(t).toLowerCase().includes('truy nã')));
         card.className = "char-frost-card" + (isWanted ? " wanted-evidence-card" : "");
         card.style.animationDelay = `${Math.min(localIdx, 4) * 0.03}s`;
 
@@ -4200,7 +4507,10 @@
           .map(tag => `<span class="char-tag-pill">#${escapeHtml(String(tag).trim())}</span>`)
           .join('');
 
+        const safeGgaiHref = normalizeExternalUrl(item.ggai, "#");
+
         card.innerHTML = `
+          <div class="crystal-sheen-layer" aria-hidden="true"></div>
           ${isWanted ? `<div class="wanted-red-notice-badge">RED NOTICE</div>` : ''}
           <div class="red-pushpin pin-node"></div>
           <div class="char-portrait-box">
@@ -4222,7 +4532,7 @@
 
           <div class="card-links">
             <button type="button" class="link-tag plot-btn" onclick="openPlotDossier(${actualIdx}, event)">[ PLOT ]</button>
-            <a href="${item.ggai || '#'}" target="_blank" rel="noopener noreferrer" class="link-tag ggai" onclick="event.stopPropagation()">[ GGAI ]</a>
+            <a href="${safeGgaiHref}" target="_blank" rel="noopener noreferrer" class="link-tag ggai" onclick="if(this.getAttribute('href')==='#'){event.preventDefault();}event.stopPropagation()">[ GGAI ]</a>
           </div>
 
           <div class="ted-card-controls">
@@ -4234,6 +4544,7 @@
         `;
 
         card.addEventListener('click', () => inspectDossier(item));
+        bindCrystalTiltSheen(card, 5.5);
         fragment.appendChild(card);
       });
 
@@ -4252,6 +4563,7 @@
     }
 
     function renderHusbandRanking() {
+      if (!husbandRankList) return;
       const ranked = dossiers
         .map((item, idx) => ({ item, idx, likes: Number(item.likes || 0) }))
         .sort((a, b) => b.likes - a.likes);
@@ -4293,32 +4605,35 @@
     window.openRankedCharacter = function(idx) {
       const target = dossiers[idx];
       if (!target) return;
-      husbandRankModal.style.display = 'none';
+      if (husbandRankModal) husbandRankModal.style.display = 'none';
       stopRankVortex();
       inspectDossier(target);
     };
 
+    let rankClosingLock = false;
     function closeHusbandRankModal(event) {
       if (event) {
         event.preventDefault();
         event.stopPropagation();
       }
+      if (rankClosingLock) return;
+      rankClosingLock = true;
       playMechClickSound();
-      husbandRankModal.style.display = 'none';
+      if (husbandRankModal) husbandRankModal.style.display = 'none';
       stopRankVortex();
+      setTimeout(() => { rankClosingLock = false; }, 120);
     }
 
     if (navBtnHusbandRank) {
       navBtnHusbandRank.addEventListener('click', () => {
         playMechClickSound();
         renderHusbandRanking();
-        husbandRankModal.style.display = 'flex';
+        if (husbandRankModal) husbandRankModal.style.display = 'flex';
         setTimeout(initRankVortex, 20);
       });
     }
 
     if (btnCloseHusbandRank) {
-      btnCloseHusbandRank.addEventListener('pointerdown', closeHusbandRankModal);
       btnCloseHusbandRank.addEventListener('click', closeHusbandRankModal);
     }
 
@@ -4341,8 +4656,8 @@
       dossiers[idx] = dossiers[targetIdx];
       dossiers[targetIdx] = temp;
 
-      localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
-      currentFilteredList = dossiers;
+      safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
+      applySearchFilter(false);
       renderCurrentView();
       await pushMasterVaultToFirebase();
     };
@@ -4355,60 +4670,68 @@
       const key = 'cali_liked_' + item.code + '_' + item.name;
       if (!localStorage.getItem(key)) {
         item.likes = (item.likes || 0) + 1;
-        localStorage.setItem(key, 'true');
+        safeSetStorage(key, 'true');
         if (event && event.clientX) spawnTouchSparkle(event.clientX, event.clientY, 5);
       } else {
         item.likes = Math.max(0, (item.likes || 1) - 1);
         localStorage.removeItem(key);
       }
-      localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
+      safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
       renderCurrentView();
-      if (husbandRankModal.style.display === 'flex') renderHusbandRanking();
+      if (husbandRankModal && husbandRankModal.style.display === 'flex') renderHusbandRanking();
       pushMasterVaultToFirebase();
     };
 
     const caseSearchInput = document.getElementById('case-search-input');
-    caseSearchInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      currentPage = 1;
-      if (!q) {
-        currentFilteredList = dossiers;
-      } else {
-        currentFilteredList = dossiers.filter(c =>
-          (c.code && c.code.toLowerCase().includes(q)) ||
-          (c.name && c.name.toLowerCase().includes(q)) ||
-          (c.tags && c.tags.some(t => t.toLowerCase().includes(q)))
-        );
-      }
-      renderCurrentView();
-    });
+    if (caseSearchInput) {
+      caseSearchInput.addEventListener('input', () => {
+        applySearchFilter(true);
+        renderCurrentView();
+      });
+    }
 
     /* ================= 7. XEM CHI TIẾT HỒ SƠ PHÓNG TO ================= */
     const inspectModal = document.getElementById('inspect-modal');
     const btnCloseInspect = document.getElementById('btn-close-inspect');
-    let currentInspectedCase = null;
 
     function inspectDossier(data) {
       playCameraShutterSound();
       currentInspectedCase = data;
-      document.getElementById('ins-code').innerText = data.code;
-      document.getElementById('ins-name').innerText = data.name;
-      document.getElementById('ins-img').src = data.img;
-      document.getElementById('ins-tags').innerText = data.tags ? data.tags.map(t => `#${t.trim()}`).join(' ') : "";
-      document.getElementById('ins-desc').innerText = data.desc || "Không có ghi chú thêm.";
-      document.getElementById('ins-link-ggai').href = data.ggai || "#";
-      inspectModal.style.display = 'flex';
-    }
-    btnCloseInspect.addEventListener('click', () => {
-      playMechClickSound();
-      inspectModal.style.display = 'none';
-    });
+      const codeEl = document.getElementById('ins-code');
+      const nameEl = document.getElementById('ins-name');
+      const imgEl = document.getElementById('ins-img');
+      const tagsEl = document.getElementById('ins-tags');
+      const descEl = document.getElementById('ins-desc');
+      const ggaiEl = document.getElementById('ins-link-ggai');
 
-    document.getElementById('btn-inspect-plot-open').addEventListener('click', () => {
-      if (currentInspectedCase) {
-        displayPlotModal(currentInspectedCase.name, currentInspectedCase.code, currentInspectedCase.plot);
+      if (codeEl) codeEl.innerText = data.code || "";
+      if (nameEl) nameEl.innerText = data.name || "";
+      if (imgEl) imgEl.src = data.img || "";
+      if (tagsEl) tagsEl.innerText = Array.isArray(data.tags) ? data.tags.map(t => `#${String(t).trim()}`).join(' ') : "";
+      if (descEl) descEl.innerText = data.desc || "Không có ghi chú thêm.";
+      if (ggaiEl) {
+        const safeUrl = normalizeExternalUrl(data.ggai, "#");
+        ggaiEl.href = safeUrl;
+        ggaiEl.onclick = safeUrl === "#" ? (ev) => ev.preventDefault() : null;
       }
-    });
+      if (inspectModal) inspectModal.style.display = 'flex';
+    }
+
+    if (btnCloseInspect) {
+      btnCloseInspect.addEventListener('click', () => {
+        playMechClickSound();
+        if (inspectModal) inspectModal.style.display = 'none';
+      });
+    }
+
+    const btnInspectPlotOpen = document.getElementById('btn-inspect-plot-open');
+    if (btnInspectPlotOpen) {
+      btnInspectPlotOpen.addEventListener('click', () => {
+        if (currentInspectedCase) {
+          displayPlotModal(currentInspectedCase.name, currentInspectedCase.code, currentInspectedCase.plot);
+        }
+      });
+    }
 
     /* ================= 8. MỞ BẢN GIẤY ĐIỀU TRA / PLOT VĂN ÁN CUỘN DỌC ================= */
     const plotDossierModal = document.getElementById('plot-dossier-modal');
@@ -4423,25 +4746,32 @@
     };
 
     function displayPlotModal(name, code, plotContent) {
-      document.getElementById('plot-scroll-title').innerText = name;
-      document.getElementById('plot-scroll-code').innerText = "MÃ: " + code;
+      const titleEl = document.getElementById('plot-scroll-title');
+      const codeEl = document.getElementById('plot-scroll-code');
       const bodyElm = document.getElementById('plot-scroll-body');
-      bodyElm.scrollTop = 0;
-
-      if (!plotContent || plotContent.trim() === "" || plotContent === "#") {
-        bodyElm.innerText = "Chưa có nội dung văn án hoặc cốt truyện được ghi chép cho đối tượng này.";
-      } else if (plotContent.startsWith("http://") || plotContent.startsWith("https://")) {
-        bodyElm.innerHTML = `Văn án được lưu trữ tại liên kết ngoài:<br><br><a href="${plotContent}" target="_blank" rel="noopener noreferrer" style="color:var(--crimson); font-weight:700; word-break:break-all;">[ TRUY CẬP TÀI LIỆU GỐC ↗ ]</a>`;
-      } else {
-        bodyElm.innerText = plotContent;
+      if (titleEl) titleEl.innerText = name || "VĂN ÁN ĐIỀU TRA";
+      if (codeEl) codeEl.innerText = "MÃ: " + (code || "");
+      if (bodyElm) {
+        bodyElm.scrollTop = 0;
+        const trimmed = String(plotContent || "").trim();
+        if (!trimmed || trimmed === "#") {
+          bodyElm.innerText = "Chưa có nội dung văn án hoặc cốt truyện được ghi chép cho đối tượng này.";
+        } else if (/^https?:\/\//i.test(trimmed)) {
+          const safePlotUrl = normalizeExternalUrl(trimmed, "#");
+          bodyElm.innerHTML = `Văn án được lưu trữ tại liên kết ngoài:<br><br><a href="${escapeHtml(safePlotUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--crimson); font-weight:700; word-break:break-all;">[ TRUY CẬP TÀI LIỆU GỐC ↗ ]</a>`;
+        } else {
+          bodyElm.innerText = plotContent;
+        }
       }
-      plotDossierModal.style.display = 'flex';
+      if (plotDossierModal) plotDossierModal.style.display = 'flex';
     }
 
-    btnClosePlot.addEventListener('click', () => {
-      playMechClickSound();
-      plotDossierModal.style.display = 'none';
-    });
+    if (btnClosePlot) {
+      btnClosePlot.addEventListener('click', () => {
+        playMechClickSound();
+        if (plotDossierModal) plotDossierModal.style.display = 'none';
+      });
+    }
 
     function renderRedThreads() {}
 
@@ -4452,12 +4782,6 @@
     const btnSendFeedback = document.getElementById('btn-send-feedback');
     const feedbackChatList = document.getElementById('feedback-chat-list');
     const identityNameDisplay = document.getElementById('identity-name-display');
-
-    const DEVICE_ID_KEY = "TED_CLIENT_DEVICE_ID";
-    const LOCAL_NAME_KEY = "TED_CLIENT_LOCKED_NAME";
-    const LOCAL_AVT_KEY = "TED_CLIENT_LOCKED_AVATAR";
-    const MAX_COMMENT_WORDS = 38;
-    const expandedMsgKeys = new Set();
 
     function formatTruncatedCommentHtml(text, expandKey) {
       const raw = String(text || "");
@@ -4478,12 +4802,18 @@
 
     window.toggleExpandComment = function(expandKey) {
       playMechClickSound();
+      const prevScrollTop = feedbackChatList ? feedbackChatList.scrollTop : 0;
       if (expandedMsgKeys.has(expandKey)) {
         expandedMsgKeys.delete(expandKey);
       } else {
         expandedMsgKeys.add(expandKey);
       }
       renderFeedbacks();
+      if (feedbackChatList) {
+        requestAnimationFrame(() => {
+          feedbackChatList.scrollTop = prevScrollTop;
+        });
+      }
     };
 
     const COQUETTE_CUTE_AVATARS = [
@@ -4500,7 +4830,7 @@
       let devId = localStorage.getItem(DEVICE_ID_KEY);
       if (!devId) {
         devId = "DEV-" + (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10)));
-        localStorage.setItem(DEVICE_ID_KEY, devId);
+        safeSetStorage(DEVICE_ID_KEY, devId);
       }
       return devId;
     }
@@ -4520,7 +4850,7 @@
           const data = await res.json();
           if (data && data.ip) {
             clientIpAddress = data.ip.trim();
-            localStorage.setItem("TED_CLIENT_IP", clientIpAddress);
+            safeSetStorage("TED_CLIENT_IP", clientIpAddress);
           }
         }
       } catch (e) {
@@ -4555,14 +4885,14 @@
 
       if (rec && typeof rec === 'object' && rec.name) {
         const avt = rec.avatar || pickCoquetteAvatarForName(rec.name);
-        localStorage.setItem(LOCAL_NAME_KEY, rec.name);
-        localStorage.setItem(LOCAL_AVT_KEY, avt);
+        safeSetStorage(LOCAL_NAME_KEY, rec.name);
+        safeSetStorage(LOCAL_AVT_KEY, avt);
         return { name: rec.name, avatar: avt };
       }
       if (typeof rec === 'string' && rec) {
         const avt = localAvt || pickCoquetteAvatarForName(rec);
-        localStorage.setItem(LOCAL_NAME_KEY, rec);
-        localStorage.setItem(LOCAL_AVT_KEY, avt);
+        safeSetStorage(LOCAL_NAME_KEY, rec);
+        safeSetStorage(LOCAL_AVT_KEY, avt);
         return { name: rec, avatar: avt };
       }
       if (localName) {
@@ -4586,6 +4916,7 @@
     }
 
     function syncIdentityUI() {
+      if (!identityNameDisplay) return;
       const idRec = getLockedIdentityRecord();
       if (idRec && idRec.name) {
         identityNameDisplay.innerText = idRec.name;
@@ -4624,9 +4955,8 @@
       return `${dd}/${mm}/${yyyy} • ${timeStr}`;
     }
 
-    let activeReplyIdx = null;
-
     function renderFeedbacks() {
+      if (!feedbackChatList) return;
       if (feedbacks.length === 0) {
         feedbackChatList.innerHTML = `<div class="forum-empty-note">Chưa có manh mối nào được ghi nhận. Hãy tạo tên và để lại suy luận đầu tiên.</div>`;
         return;
@@ -4673,7 +5003,7 @@
         const replyBoxHtml = (activeReplyIdx === idx) ? `
           <div class="reply-composer-box">
             <input type="text" id="reply-input-${idx}" class="reply-composer-input" placeholder="Viết câu trả lời cho ${escapeHtml(f.name)}..." onkeydown="if(event.key==='Enter'){submitReplyComment(${idx});}">
-            <button type="button" class="reply-send-btn" onclick="submitReplyComment(${idx})">TRẢ LỜI</button>
+            <button type="button" id="reply-send-btn-${idx}" class="reply-send-btn" onclick="submitReplyComment(${idx})">TRẢ LỜI</button>
           </div>
         ` : '';
 
@@ -4724,8 +5054,11 @@
       renderFeedbacks();
     };
 
+    let isSendingReply = false;
     window.submitReplyComment = async function(idx) {
+      if (isSendingReply) return;
       const inputEl = document.getElementById(`reply-input-${idx}`);
+      const sendEl = document.getElementById(`reply-send-btn-${idx}`);
       if (!inputEl) return;
       const replyMsg = inputEl.value.trim();
       if (!replyMsg) {
@@ -4745,35 +5078,43 @@
         return;
       }
 
-      const lower = idRec.name.toLowerCase();
-      const isTed = (lower === 'ted' || lower === 'đặc vụ ted');
-      const avatarChosen = idRec.avatar || getAvatarForAuthor(idRec.name);
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      isSendingReply = true;
+      if (sendEl) sendEl.disabled = true;
 
-      if (!Array.isArray(feedbacks[idx].replies)) {
-        feedbacks[idx].replies = [];
+      try {
+        const lower = idRec.name.toLowerCase();
+        const isTed = (lower === 'ted' || lower === 'đặc vụ ted');
+        const avatarChosen = idRec.avatar || getAvatarForAuthor(idRec.name);
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        if (!Array.isArray(feedbacks[idx].replies)) {
+          feedbacks[idx].replies = [];
+        }
+
+        feedbacks[idx].replies.push({
+          name: idRec.name,
+          msg: replyMsg,
+          avatar: avatarChosen,
+          isAdmin: isTed,
+          deviceId: clientDeviceId,
+          ip: clientIpAddress,
+          time: timeStr,
+          fullDateNote: `${dd}/${mm}/${yyyy} • ${timeStr}`
+        });
+
+        activeReplyIdx = null;
+        safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+        renderFeedbacks();
+        playMechClickSound();
+        await pushMasterVaultToFirebase();
+      } finally {
+        isSendingReply = false;
+        if (sendEl) sendEl.disabled = false;
       }
-
-      feedbacks[idx].replies.push({
-        name: idRec.name,
-        msg: replyMsg,
-        avatar: avatarChosen,
-        isAdmin: isTed,
-        deviceId: clientDeviceId,
-        ip: clientIpAddress,
-        time: timeStr,
-        fullDateNote: `${dd}/${mm}/${yyyy} • ${timeStr}`
-      });
-
-      activeReplyIdx = null;
-      localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
-      renderFeedbacks();
-      playMechClickSound();
-      await pushMasterVaultToFirebase();
     };
 
     window.deleteReplyItem = function(msgIdx, replyIdx) {
@@ -4784,7 +5125,7 @@
       if (confirm("Đặc vụ Ted muốn xoá vĩnh viễn câu trả lời này?")) {
         if (feedbacks[msgIdx] && Array.isArray(feedbacks[msgIdx].replies)) {
           feedbacks[msgIdx].replies.splice(replyIdx, 1);
-          localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+          safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
           renderFeedbacks();
           playMechClickSound();
           pushMasterVaultToFirebase();
@@ -4799,7 +5140,7 @@
       }
       if (confirm("Đặc vụ Ted muốn xoá vĩnh viễn phản hồi này?")) {
         feedbacks.splice(idx, 1);
-        localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+        safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
         renderFeedbacks();
         playMechClickSound();
         pushMasterVaultToFirebase();
@@ -4812,107 +5153,125 @@
       const nameInput = document.getElementById('fb-user-name');
       const nameLabel = document.getElementById('fb-name-label');
 
-      if (idRec && idRec.name) {
-        nameInput.value = idRec.name;
-        nameInput.readOnly = true;
-        nameInput.style.opacity = "0.75";
-        nameLabel.innerText = "Tên định danh của bạn:";
-      } else {
-        nameInput.value = "";
-        nameInput.readOnly = false;
-        nameInput.style.opacity = "1";
-        nameLabel.innerText = "Tạo tên của bạn:";
+      if (nameInput && nameLabel) {
+        if (idRec && idRec.name) {
+          nameInput.value = idRec.name;
+          nameInput.readOnly = true;
+          nameInput.style.opacity = "0.75";
+          nameLabel.innerText = "Tên định danh của bạn:";
+        } else {
+          nameInput.value = "";
+          nameInput.readOnly = false;
+          nameInput.style.opacity = "1";
+          nameLabel.innerText = "Tạo tên của bạn:";
+        }
       }
-      feedbackModal.style.display = 'flex';
+      if (feedbackModal) feedbackModal.style.display = 'flex';
     }
 
-    btnTriggerFeedback.addEventListener('click', openFeedbackModal);
-    btnCloseFeedback.addEventListener('click', () => {
-      playMechClickSound();
-      feedbackModal.style.display = 'none';
-    });
+    if (btnTriggerFeedback) btnTriggerFeedback.addEventListener('click', openFeedbackModal);
+    if (btnCloseFeedback) {
+      btnCloseFeedback.addEventListener('click', () => {
+        playMechClickSound();
+        if (feedbackModal) feedbackModal.style.display = 'none';
+      });
+    }
 
-    btnSendFeedback.addEventListener('click', async () => {
-      await fetchClientIp();
-      let idRec = getLockedIdentityRecord();
-      const inputName = document.getElementById('fb-user-name').value.trim();
-      const msg = document.getElementById('fb-user-msg').value.trim();
+    let isSendingFeedback = false;
+    if (btnSendFeedback) {
+      btnSendFeedback.addEventListener('click', async () => {
+        if (isSendingFeedback) return;
+        const nameEl = document.getElementById('fb-user-name');
+        const msgEl = document.getElementById('fb-user-msg');
+        const inputName = nameEl ? nameEl.value.trim() : "";
+        const msg = msgEl ? msgEl.value.trim() : "";
 
-      if (!idRec) {
-        if (!inputName) {
-          alert("Vui lòng nhập tên để tạo danh tính trước khi bình luận!");
+        await fetchClientIp();
+        let idRec = getLockedIdentityRecord();
+
+        if (!idRec) {
+          if (!inputName) {
+            alert("Vui lòng nhập tên để tạo danh tính trước khi bình luận!");
+            return;
+          }
+          if (containsProfanity(inputName)) {
+            alert("⚠️ Tên chứa ngôn từ không phù hợp!");
+            return;
+          }
+          const assignedAvt = pickCoquetteAvatarForName(inputName);
+          idRec = { name: inputName, avatar: assignedAvt };
+
+          safeSetStorage(LOCAL_NAME_KEY, idRec.name);
+          safeSetStorage(LOCAL_AVT_KEY, idRec.avatar);
+
+          const identityObj = {
+            name: idRec.name,
+            avatar: idRec.avatar,
+            deviceId: clientDeviceId,
+            ip: clientIpAddress,
+            createdAt: Date.now()
+          };
+
+          const devKey = "dev_" + sanitizeKey(clientDeviceId);
+          registeredIdentities[devKey] = identityObj;
+          if (clientIpAddress && clientIpAddress !== "unknown-ip") {
+            const ipKey = "ip_" + sanitizeKey(clientIpAddress);
+            registeredIdentities[ipKey] = identityObj;
+          }
+          safeSetStorage('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
+          syncIdentityUI();
+        }
+
+        if (!msg) {
+          alert("Vui lòng điền nội dung manh mối hoặc cảm nghĩ!");
           return;
         }
-        if (containsProfanity(inputName)) {
-          alert("⚠️ Tên chứa ngôn từ không phù hợp!");
+
+        if (containsProfanity(msg)) {
+          alert("⚠️ HỆ THỐNG TỪ CHỐI LƯU VẾT!\nPhát hiện ngôn từ nhạy cảm hoặc tục tĩu. Vui lòng giữ văn minh!");
           return;
         }
-        const assignedAvt = pickCoquetteAvatarForName(inputName);
-        idRec = { name: inputName, avatar: assignedAvt };
 
-        localStorage.setItem(LOCAL_NAME_KEY, idRec.name);
-        localStorage.setItem(LOCAL_AVT_KEY, idRec.avatar);
+        isSendingFeedback = true;
+        btnSendFeedback.disabled = true;
 
-        const identityObj = {
-          name: idRec.name,
-          avatar: idRec.avatar,
-          deviceId: clientDeviceId,
-          ip: clientIpAddress,
-          createdAt: Date.now()
-        };
+        try {
+          const lower = idRec.name.toLowerCase();
+          const isTed = (lower === 'ted' || lower === 'đặc vụ ted');
+          const avatarChosen = idRec.avatar || getAvatarForAuthor(idRec.name);
+          const now = new Date();
+          const dd = String(now.getDate()).padStart(2, '0');
+          const mm = String(now.getMonth() + 1).padStart(2, '0');
+          const yyyy = now.getFullYear();
+          const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-        const devKey = "dev_" + sanitizeKey(clientDeviceId);
-        registeredIdentities[devKey] = identityObj;
-        if (clientIpAddress && clientIpAddress !== "unknown-ip") {
-          const ipKey = "ip_" + sanitizeKey(clientIpAddress);
-          registeredIdentities[ipKey] = identityObj;
+          const newFb = {
+            name: idRec.name,
+            msg: msg,
+            avatar: avatarChosen,
+            isAdmin: isTed,
+            deviceId: clientDeviceId,
+            ip: clientIpAddress,
+            replies: [],
+            time: timeStr,
+            fullDateNote: `${dd}/${mm}/${yyyy} • ${timeStr}`
+          };
+
+          feedbacks.push(newFb);
+          safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+          renderFeedbacks();
+          if (feedbackModal) feedbackModal.style.display = 'none';
+          if (msgEl) msgEl.value = "";
+          playMechClickSound();
+          await pushMasterVaultToFirebase();
+        } finally {
+          isSendingFeedback = false;
+          btnSendFeedback.disabled = false;
         }
-        localStorage.setItem('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
-        syncIdentityUI();
-      }
-
-      if (!msg) {
-        alert("Vui lòng điền nội dung manh mối hoặc cảm nghĩ!");
-        return;
-      }
-
-      if (containsProfanity(msg)) {
-        alert("⚠️ HỆ THỐNG TỪ CHỐI LƯU VẾT!\nPhát hiện ngôn từ nhạy cảm hoặc tục tĩu. Vui lòng giữ văn minh!");
-        return;
-      }
-
-      const lower = idRec.name.toLowerCase();
-      const isTed = (lower === 'ted' || lower === 'đặc vụ ted');
-      const avatarChosen = idRec.avatar || getAvatarForAuthor(idRec.name);
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-      const newFb = {
-        name: idRec.name,
-        msg: msg,
-        avatar: avatarChosen,
-        isAdmin: isTed,
-        deviceId: clientDeviceId,
-        ip: clientIpAddress,
-        replies: [],
-        time: timeStr,
-        fullDateNote: `${dd}/${mm}/${yyyy} • ${timeStr}`
-      };
-
-      feedbacks.push(newFb);
-      localStorage.setItem('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
-      renderFeedbacks();
-      feedbackModal.style.display = 'none';
-      document.getElementById('fb-user-msg').value = "";
-      playMechClickSound();
-      await pushMasterVaultToFirebase();
-    });
+      });
+    }
 
     /* ================= 11. CÔNG TẮC ĐỘC QUYỀN GIỮA ĐÈN TRẦN & ĐÈN UV ================= */
-    let isTedLoggedIn = false;
     const authOverlay = document.getElementById('auth-overlay');
     const btnOpenTerminal = document.getElementById('btn-open-terminal');
     const btnCloseAuth = document.getElementById('btn-close-auth');
@@ -4925,103 +5284,137 @@
     let isUVActive = false;
     let isLightActive = false;
 
-    btnToggleUV.addEventListener('click', () => {
-      playMechClickSound();
-      if (isLightActive) {
-        isLightActive = false;
-        document.body.classList.remove('room-light-on');
-        btnToggleLight.classList.remove('active');
-      }
-      isUVActive = !isUVActive;
-      document.body.classList.toggle('uv-mode-on', isUVActive);
-      btnToggleUV.classList.toggle('active', isUVActive);
-    });
+    if (btnToggleUV) {
+      btnToggleUV.addEventListener('click', () => {
+        playMechClickSound();
+        if (isLightActive) {
+          isLightActive = false;
+          document.body.classList.remove('room-light-on');
+          if (btnToggleLight) btnToggleLight.classList.remove('active');
+        }
+        isUVActive = !isUVActive;
+        document.body.classList.toggle('uv-mode-on', isUVActive);
+        btnToggleUV.classList.toggle('active', isUVActive);
+      });
+    }
 
-    btnToggleLight.addEventListener('click', () => {
-      playLightSwitchSound();
-      if (isUVActive) {
-        isUVActive = false;
-        document.body.classList.remove('uv-mode-on');
-        btnToggleUV.classList.remove('active');
-      }
-      isLightActive = !isLightActive;
-      document.body.classList.toggle('room-light-on', isLightActive);
-      btnToggleLight.classList.toggle('active', isLightActive);
-    });
+    if (btnToggleLight) {
+      btnToggleLight.addEventListener('click', () => {
+        playLightSwitchSound();
+        if (isUVActive) {
+          isUVActive = false;
+          document.body.classList.remove('uv-mode-on');
+          if (btnToggleUV) btnToggleUV.classList.remove('active');
+        }
+        isLightActive = !isLightActive;
+        document.body.classList.toggle('room-light-on', isLightActive);
+        btnToggleLight.classList.toggle('active', isLightActive);
+      });
+    }
 
-    btnOpenTerminal.addEventListener('click', () => {
-      playMechClickSound();
-      authAlertBox.style.display = 'none';
-      authOverlay.style.display = 'flex';
-    });
-    btnCloseAuth.addEventListener('click', () => {
-      playMechClickSound();
-      authOverlay.style.display = 'none';
-    });
+    if (btnOpenTerminal) {
+      btnOpenTerminal.addEventListener('click', () => {
+        playMechClickSound();
+        if (authAlertBox) authAlertBox.style.display = 'none';
+        if (authOverlay) authOverlay.style.display = 'flex';
+      });
+    }
+    if (btnCloseAuth) {
+      btnCloseAuth.addEventListener('click', () => {
+        playMechClickSound();
+        if (authOverlay) authOverlay.style.display = 'none';
+      });
+    }
 
-    tedLoginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = document.getElementById('login-id').value.trim();
-      const pwd = document.getElementById('login-pwd').value.trim();
+    if (tedLoginForm) {
+      tedLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idEl = document.getElementById('login-id');
+        const pwdEl = document.getElementById('login-pwd');
+        const id = idEl ? idEl.value.trim() : "";
+        const pwd = pwdEl ? pwdEl.value.trim() : "";
 
-      if (id === 'tcam9863@gmail.com' && pwd === 'camtien12') {
-        playStampImpactSound();
-        authOverlay.style.display = 'none';
+        if (id === 'tcam9863@gmail.com' && pwd === 'camtien12') {
+          playStampImpactSound();
+          if (authOverlay) authOverlay.style.display = 'none';
 
-        isTedLoggedIn = true;
-        document.body.classList.add('ted-illuminated');
-        btnOpenTerminal.classList.add('active');
-        btnOpenTerminal.innerHTML = "<span>ted online</span>";
-        tedActiveDesk.style.display = 'block';
-        applyDiscordLinksToUI();
-        tedActiveDesk.scrollIntoView({ behavior: 'auto' });
-        renderCurrentView();
-        renderFeedbacks();
-      } else {
-        authAlertBox.style.display = 'block';
-        authAlertBox.innerText = "TRUY CẬP BỊ TỪ CHỐI // SAI ID HOẶC MẬT MÃ";
-      }
-    });
+          isTedLoggedIn = true;
+          document.body.classList.add('ted-illuminated');
+          if (btnOpenTerminal) {
+            btnOpenTerminal.classList.add('active');
+            btnOpenTerminal.innerHTML = "<span>ted online</span>";
+          }
+          if (tedActiveDesk) {
+            tedActiveDesk.style.display = 'block';
+            applyDiscordLinksToUI();
+            tedActiveDesk.scrollIntoView({ behavior: 'auto' });
+          }
+          renderCurrentView();
+          renderFeedbacks();
+        } else {
+          if (authAlertBox) {
+            authAlertBox.style.display = 'block';
+            authAlertBox.innerText = "TRUY CẬP BỊ TỪ CHỐI // SAI ID HOẶC MẬT MÃ";
+          }
+        }
+      });
+    }
 
+    let isSavingBg = false;
     const btnSaveBgFirebase = document.getElementById('btn-save-bg-firebase');
     if (btnSaveBgFirebase) {
       btnSaveBgFirebase.addEventListener('click', () => {
-        if (!isTedLoggedIn) return;
+        if (!isTedLoggedIn || isSavingBg) return;
         const bgFileInput = document.getElementById('admin-bg-file');
         if (!bgFileInput || !bgFileInput.files || !bgFileInput.files[0]) {
           alert("Vui lòng chọn một ảnh để làm background mới!");
           return;
         }
+        isSavingBg = true;
         btnSaveBgFirebase.innerText = "⏳ ĐANG TẢI & GHI ĐÈ FIREBASE...";
         btnSaveBgFirebase.disabled = true;
 
         compressImageHighRes(bgFileInput.files[0], async function(newBgBase64) {
-          applyWebBackgroundToUI(newBgBase64);
-          await pushMasterVaultToFirebase();
-          playStampImpactSound();
-          alert("ĐÃ GHI ĐÈ & LƯU BACKGROUND MỚI LÊN FIREBASE!");
-          btnSaveBgFirebase.innerText = "CẬP NHẬT BACKGROUND (GHI ĐÈ FIREBASE)";
-          btnSaveBgFirebase.disabled = false;
-          bgFileInput.value = "";
+          try {
+            applyWebBackgroundToUI(newBgBase64);
+            await pushMasterVaultToFirebase();
+            playStampImpactSound();
+            alert("ĐÃ GHI ĐÈ & LƯU BACKGROUND MỚI LÊN FIREBASE!");
+            bgFileInput.value = "";
+          } finally {
+            isSavingBg = false;
+            btnSaveBgFirebase.innerText = "CẬP NHẬT BACKGROUND (GHI ĐÈ FIREBASE)";
+            btnSaveBgFirebase.disabled = false;
+          }
         });
       });
     }
 
+    let isSavingDiscordLinks = false;
     const btnSaveDiscordLinks = document.getElementById('btn-save-discord-links');
     if (btnSaveDiscordLinks) {
       btnSaveDiscordLinks.addEventListener('click', async () => {
-        if (!isTedLoggedIn) return;
-        const sUrl = document.getElementById('admin-server-discord-url').value.trim();
-        const tUrl = document.getElementById('admin-discord-ted-url').value.trim();
+        if (!isTedLoggedIn || isSavingDiscordLinks) return;
+        isSavingDiscordLinks = true;
+        btnSaveDiscordLinks.disabled = true;
+        try {
+          const sInput = document.getElementById('admin-server-discord-url');
+          const tInput = document.getElementById('admin-discord-ted-url');
+          const sUrl = sInput ? sInput.value.trim() : "";
+          const tUrl = tInput ? tInput.value.trim() : "";
 
-        if (sUrl) discordLinks.serverDiscord = sUrl;
-        if (tUrl) discordLinks.discordTed = tUrl;
+          if (sUrl) discordLinks.serverDiscord = normalizeExternalUrl(sUrl, discordLinks.serverDiscord);
+          if (tUrl) discordLinks.discordTed = normalizeExternalUrl(tUrl, discordLinks.discordTed);
 
-        localStorage.setItem('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
-        applyDiscordLinksToUI();
-        playStampImpactSound();
-        await pushMasterVaultToFirebase();
-        alert("ĐÃ CẬP NHẬT LINK SEVER DISCORD & DISCORD TED LÊN FIREBASE!");
+          safeSetStorage('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
+          applyDiscordLinksToUI();
+          playStampImpactSound();
+          await pushMasterVaultToFirebase();
+          alert("ĐÃ CẬP NHẬT LINK SEVER DISCORD & DISCORD TED LÊN FIREBASE!");
+        } finally {
+          isSavingDiscordLinks = false;
+          btnSaveDiscordLinks.disabled = false;
+        }
       });
     }
 
@@ -5036,70 +5429,86 @@
       const c = dossiers[idx];
       if (!c) return;
       document.getElementById('edit-idx').value = idx;
-      document.getElementById('edit-code').value = c.code;
-      document.getElementById('edit-name').value = c.name;
+      document.getElementById('edit-code').value = c.code || "";
+      document.getElementById('edit-name').value = c.name || "";
       document.getElementById('edit-plot').value = c.plot || "";
       document.getElementById('edit-ggai').value = c.ggai || "";
       document.getElementById('edit-desc').value = c.desc || "";
-      document.getElementById('edit-tags').value = c.tags ? c.tags.join(', ') : "";
+      document.getElementById('edit-tags').value = Array.isArray(c.tags) ? c.tags.join(', ') : "";
 
-      const isCurrentlyWanted = (c.isWanted === true) || (c.tags && c.tags.some(t => t.toLowerCase() === 'active' || t.toLowerCase().includes('truy nã')));
+      const isCurrentlyWanted = (c.isWanted === true) || (Array.isArray(c.tags) && c.tags.some(t => String(t).toLowerCase() === 'active' || String(t).toLowerCase().includes('truy nã')));
       document.getElementById('edit-is-wanted').checked = isCurrentlyWanted;
       document.getElementById('edit-file').value = "";
-      editModal.style.display = 'flex';
+      if (editModal) editModal.style.display = 'flex';
     };
 
-    btnCloseEdit.addEventListener('click', () => {
-      playMechClickSound();
-      editModal.style.display = 'none';
-    });
+    if (btnCloseEdit) {
+      btnCloseEdit.addEventListener('click', () => {
+        playMechClickSound();
+        if (editModal) editModal.style.display = 'none';
+      });
+    }
 
-    btnSaveEdit.addEventListener('click', async () => {
-      const idx = document.getElementById('edit-idx').value;
-      const fileInput = document.getElementById('edit-file');
-      const isWantedChecked = document.getElementById('edit-is-wanted').checked;
+    let isSavingEdit = false;
+    if (btnSaveEdit) {
+      btnSaveEdit.addEventListener('click', async () => {
+        if (isSavingEdit) return;
+        const idx = Number(document.getElementById('edit-idx').value);
+        if (!dossiers[idx]) return;
+        const fileInput = document.getElementById('edit-file');
+        const isWantedChecked = document.getElementById('edit-is-wanted').checked;
 
-      dossiers[idx].code = document.getElementById('edit-code').value;
-      dossiers[idx].name = document.getElementById('edit-name').value;
-      dossiers[idx].plot = document.getElementById('edit-plot').value;
-      dossiers[idx].ggai = document.getElementById('edit-ggai').value;
-      dossiers[idx].desc = document.getElementById('edit-desc').value;
-      dossiers[idx].isWanted = isWantedChecked;
+        isSavingEdit = true;
+        btnSaveEdit.disabled = true;
 
-      let tagArray = document.getElementById('edit-tags').value.split(',').map(t => t.trim()).filter(t => t);
-      if (isWantedChecked) {
-        if (!tagArray.some(t => t.toLowerCase() === 'active')) tagArray.push('Active');
-      } else {
-        tagArray = tagArray.filter(t => t.toLowerCase() !== 'active' && !t.toLowerCase().includes('truy nã'));
-      }
-      dossiers[idx].tags = tagArray;
+        dossiers[idx].code = document.getElementById('edit-code').value;
+        dossiers[idx].name = document.getElementById('edit-name').value;
+        dossiers[idx].plot = document.getElementById('edit-plot').value;
+        dossiers[idx].ggai = document.getElementById('edit-ggai').value;
+        dossiers[idx].desc = document.getElementById('edit-desc').value;
+        dossiers[idx].isWanted = isWantedChecked;
 
-      if (fileInput.files && fileInput.files[0]) {
-        compressImageHighRes(fileInput.files[0], async function(newImgBase64) {
-          dossiers[idx].img = newImgBase64;
+        let tagArray = document.getElementById('edit-tags').value.split(',').map(t => t.trim()).filter(t => t);
+        if (isWantedChecked) {
+          if (!tagArray.some(t => t.toLowerCase() === 'active')) tagArray.push('Active');
+        } else {
+          tagArray = tagArray.filter(t => t.toLowerCase() !== 'active' && !t.toLowerCase().includes('truy nã'));
+        }
+        dossiers[idx].tags = tagArray;
+
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          compressImageHighRes(fileInput.files[0], async function(newImgBase64) {
+            dossiers[idx].img = newImgBase64;
+            await finalizeEdit();
+          });
+        } else {
           await finalizeEdit();
-        });
-      } else {
-        await finalizeEdit();
-      }
+        }
 
-      async function finalizeEdit() {
-        localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
-        renderCurrentView();
-        editModal.style.display = 'none';
-        playStampImpactSound();
-        await pushMasterVaultToFirebase();
-        alert("ĐÃ CẬP NHẬT HỒ SƠ VÀO FIREBASE VĨNH VIỄN!");
-      }
-    });
+        async function finalizeEdit() {
+          try {
+            safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
+            applySearchFilter(false);
+            renderCurrentView();
+            if (editModal) editModal.style.display = 'none';
+            playStampImpactSound();
+            await pushMasterVaultToFirebase();
+            alert("ĐÃ CẬP NHẬT HỒ SƠ VÀO FIREBASE VĨNH VIỄN!");
+          } finally {
+            isSavingEdit = false;
+            btnSaveEdit.disabled = false;
+          }
+        }
+      });
+    }
 
     window.deleteCase = async function(idx, event) {
       event.stopPropagation();
       if (!dossiers[idx]) return;
       if (confirm(`Bạn có chắc chắn muốn tiêu huỷ hồ sơ [${dossiers[idx].name}] vĩnh viễn không?`)) {
         dossiers.splice(idx, 1);
-        localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
-        currentFilteredList = dossiers;
+        safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
+        applySearchFilter(false);
         renderCurrentView();
         playStampImpactSound();
 
@@ -5111,6 +5520,7 @@
     /* ================= 13. NÉN ẢNH CHUẨN HD SẮC NÉT KHÔNG MÉO ================= */
     const createDossierForm = document.getElementById('create-dossier-form');
     const btnUploadSubmit = document.getElementById('btn-upload-submit');
+    let isUploadingCase = false;
 
     function compressImageHighRes(file, callback) {
       const reader = new FileReader();
@@ -5133,54 +5543,88 @@
       reader.readAsDataURL(file);
     }
 
-    createDossierForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    if (createDossierForm) {
+      createDossierForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isUploadingCase) return;
 
-      const codeVal = document.getElementById('in-code').value;
-      const nameVal = document.getElementById('in-name').value;
-      const fileVal = document.getElementById('in-file').files[0];
-      const isWanted = document.getElementById('in-is-wanted').checked;
-      const plotVal = document.getElementById('in-plot').value;
-      const ggaiVal = document.getElementById('in-ggai').value;
-      let tagsVal = document.getElementById('in-tags').value.split(',').map(t => t.trim()).filter(t => t);
+        const codeVal = document.getElementById('in-code').value;
+        const nameVal = document.getElementById('in-name').value;
+        const fileEl = document.getElementById('in-file');
+        const fileVal = fileEl && fileEl.files ? fileEl.files[0] : null;
+        if (!fileVal) {
+          alert("Vui lòng chọn ảnh chân dung!");
+          return;
+        }
+        const isWanted = document.getElementById('in-is-wanted').checked;
+        const plotVal = document.getElementById('in-plot').value;
+        const ggaiVal = document.getElementById('in-ggai').value;
+        let tagsVal = document.getElementById('in-tags').value.split(',').map(t => t.trim()).filter(t => t);
 
-      if (isWanted) {
-        if (!tagsVal.some(t => t.toLowerCase() === 'active')) tagsVal.push('Active');
-      } else {
-        tagsVal = tagsVal.filter(t => t.toLowerCase() !== 'active' && !t.toLowerCase().includes('truy nã'));
-      }
-      const descVal = document.getElementById('in-desc').value;
+        if (isWanted) {
+          if (!tagsVal.some(t => t.toLowerCase() === 'active')) tagsVal.push('Active');
+        } else {
+          tagsVal = tagsVal.filter(t => t.toLowerCase() !== 'active' && !t.toLowerCase().includes('truy nã'));
+        }
+        const descVal = document.getElementById('in-desc').value;
 
-      btnUploadSubmit.innerText = "⏳ ĐANG LƯU VÀO FIREBASE...";
-      btnUploadSubmit.disabled = true;
+        isUploadingCase = true;
+        if (btnUploadSubmit) {
+          btnUploadSubmit.innerText = "⏳ ĐANG LƯU VÀO FIREBASE...";
+          btnUploadSubmit.disabled = true;
+        }
 
-      compressImageHighRes(fileVal, async function(compressedBase64) {
-        const newRecord = {
-          code: codeVal,
-          name: nameVal,
-          img: compressedBase64,
-          isWanted: isWanted,
-          tags: tagsVal.length ? tagsVal : ["Classified"],
-          desc: descVal || "Không có ghi chú thêm.",
-          plot: plotVal,
-          ggai: ggaiVal,
-          likes: 0
-        };
+        compressImageHighRes(fileVal, async function(compressedBase64) {
+          try {
+            const newRecord = {
+              code: codeVal,
+              name: nameVal,
+              img: compressedBase64,
+              isWanted: isWanted,
+              tags: tagsVal.length ? tagsVal : ["Classified"],
+              desc: descVal || "Không có ghi chú thêm.",
+              plot: plotVal,
+              ggai: ggaiVal,
+              likes: 0
+            };
 
-        dossiers.unshift(newRecord);
-        currentFilteredList = dossiers;
-        currentPage = 1;
-        localStorage.setItem(MASTER_KEY, JSON.stringify(dossiers));
-        renderCurrentView();
+            dossiers.unshift(newRecord);
+            applySearchFilter(true);
+            safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
+            renderCurrentView();
 
-        await pushMasterVaultToFirebase();
+            await pushMasterVaultToFirebase();
 
-        playStampImpactSound();
-        alert(`⚡ HỒ SƠ [${nameVal}] ĐÃ ĐƯỢC ĐÍNH LÊN BẢNG VÀ LƯU FIREBASE VĨNH VIỄN!`);
-        btnUploadSubmit.innerText = "+ GHIM HỒ SƠ LÊN BẢNG (LƯU FIREBASE VĨNH VIỄN)";
-        btnUploadSubmit.disabled = false;
-        createDossierForm.reset();
+            playStampImpactSound();
+            alert(`⚡ HỒ SƠ [${nameVal}] ĐÃ ĐƯỢC ĐÍNH LÊN BẢNG VÀ LƯU FIREBASE VĨNH VIỄN!`);
+            createDossierForm.reset();
+          } finally {
+            isUploadingCase = false;
+            if (btnUploadSubmit) {
+              btnUploadSubmit.innerText = "+ GHIM HỒ SƠ LÊN BẢNG (LƯU FIREBASE VĨNH VIỄN)";
+              btnUploadSubmit.disabled = false;
+            }
+          }
+        });
       });
+    }
+
+    /* ================= PHÍM ESC ĐÓNG CÁC MODAL ĐANG MỞ ================= */
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (husbandRankModal && husbandRankModal.style.display === 'flex') {
+        closeHusbandRankModal(e);
+      } else if (plotDossierModal && plotDossierModal.style.display === 'flex') {
+        plotDossierModal.style.display = 'none';
+      } else if (editModal && editModal.style.display === 'flex') {
+        editModal.style.display = 'none';
+      } else if (feedbackModal && feedbackModal.style.display === 'flex') {
+        feedbackModal.style.display = 'none';
+      } else if (inspectModal && inspectModal.style.display === 'flex') {
+        inspectModal.style.display = 'none';
+      } else if (authOverlay && authOverlay.style.display === 'flex') {
+        authOverlay.style.display = 'none';
+      }
     });
   </script>
 </body>
