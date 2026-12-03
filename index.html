@@ -217,7 +217,7 @@
       filter: brightness(1.13) saturate(0.94);
     }
 
-    /* ================= HIỆU ỨNG MỚI 1: CỰC QUANG BĂNG GIÁ (AURORA FROST BOREALIS VEIL - GPU) ================= */
+    /* ================= CỰC QUANG BĂNG GIÁ (AURORA FROST BOREALIS VEIL - GPU) ================= */
     .aurora-frost-veil {
       position: fixed;
       inset: 0;
@@ -238,15 +238,9 @@
     }
 
     @keyframes auroraDriftGPU {
-      0% {
-        transform: translate3d(-3%, -1%, 0);
-      }
-      50% {
-        transform: translate3d(1.5%, 1.5%, 0);
-      }
-      100% {
-        transform: translate3d(3%, -0.8%, 0);
-      }
+      0% { transform: translate3d(-3%, -1%, 0); }
+      50% { transform: translate3d(1.5%, 1.5%, 0); }
+      100% { transform: translate3d(3%, -0.8%, 0); }
     }
 
     body.uv-mode-on .aurora-frost-veil {
@@ -270,7 +264,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 26;
-      box-shadow: inset 0 0 64px rgba(220, 246, 255, 0.24), inset 0 0 26px rgba(255, 185, 218, 0.18);
+      box-shadow: inset 0 0 54px rgba(220, 246, 255, 0.22), inset 0 0 22px rgba(255, 185, 218, 0.16);
     }
 
     .top-velvet-drapery {
@@ -535,13 +529,9 @@
       pointer-events: none;
     }
 
-    .gate-agree-img-btn:hover {
-      transform: translate3d(-50%, -50%, 0) scale(1.05);
-    }
+    .gate-agree-img-btn:hover { transform: translate3d(-50%, -50%, 0) scale(1.05); }
     .gate-agree-img-btn:active,
-    .gate-agree-img-btn.agree-clicked {
-      transform: translate3d(-50%, -50%, 0) scale(0.94);
-    }
+    .gate-agree-img-btn.agree-clicked { transform: translate3d(-50%, -50%, 0) scale(0.94); }
 
     /* ================= 2. BỨC THƯ HOÀNG GIA BĂNG GIÁ (CUỘN & ĐÓNG DẤU MƯỢT) ================= */
     #letter-screen {
@@ -565,10 +555,7 @@
       will-change: transform, opacity;
     }
 
-    #letter-screen.letter-visible {
-      opacity: 1;
-    }
-
+    #letter-screen.letter-visible { opacity: 1; }
     #letter-screen.letter-exiting {
       opacity: 0;
       transform: translate3d(0, -14%, 0);
@@ -616,10 +603,7 @@
       z-index: 2;
     }
 
-    .letter-reveal-item {
-      position: relative;
-      z-index: 3;
-    }
+    .letter-reveal-item { position: relative; z-index: 3; }
 
     .dossier-barcode {
       font-family: 'JetBrains Mono', monospace;
@@ -697,9 +681,7 @@
       touch-action: manipulation;
     }
 
-    .authentic-seal-stage:hover {
-      transform: scale3d(1.04, 1.04, 1);
-    }
+    .authentic-seal-stage:hover { transform: scale3d(1.04, 1.04, 1); }
 
     .seal-ring-aura {
       position: absolute;
@@ -877,7 +859,7 @@
       pointer-events: none;
     }
 
-    /* ================= HIỆU ỨNG MỚI 2: ÁNH PHA LÊ QUÉT NGHIÊNG (CRYSTAL FROST SHEEN) ================= */
+    /* ================= ÁNH PHA LÊ QUÉT NGHIÊNG (CRYSTAL FROST SHEEN) ================= */
     .archive-card::after,
     .ted-page-intro-card::after,
     .char-frost-card .crystal-sheen-layer {
@@ -1236,11 +1218,9 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 28px rgba(255, 190, 222, 0.72);
     }
 
-    .ted-fb-page-btn:active {
-      transform: scale3d(0.96, 0.96, 1);
-    }
+    .ted-fb-page-btn:active { transform: scale3d(0.96, 0.96, 1); }
 
-    /* ================= KHUNG NHÂN VẬT MỀM MẠI, TRONG MỜ MÙA ĐÔNG & TRANG TRÍ PHÍA SAU ================= */
+    /* ================= KHUNG NHÂN VẬT + CANVAS GIÓ TUYẾT LỐC NỀN KHU DÀN CHAR ================= */
     .conspiracy-board-wall {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1249,6 +1229,26 @@
       z-index: 10;
       margin-bottom: 32px;
       align-items: stretch;
+      isolation: isolate;
+    }
+
+    #char-wall-blizzard-canvas {
+      position: absolute;
+      inset: -26px -18px;
+      width: calc(100% + 36px);
+      height: calc(100% + 52px);
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 46px;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      mask-composite: intersect;
+      transform: translate3d(0, 0, 0);
     }
 
     .conspiracy-board-wall::before {
@@ -1292,6 +1292,14 @@
       100% { opacity: 1; }
     }
 
+    @keyframes heartElasticPop {
+      0% { transform: scale3d(1, 1, 1); }
+      35% { transform: scale3d(1.42, 1.42, 1) rotate(-8deg); }
+      65% { transform: scale3d(0.88, 0.88, 1) rotate(5deg); }
+      85% { transform: scale3d(1.12, 1.12, 1) rotate(-2deg); }
+      100% { transform: scale3d(1, 1, 1) rotate(0deg); }
+    }
+
     .char-frost-card {
       position: relative;
       height: 100%;
@@ -1304,6 +1312,7 @@
       cursor: pointer;
       overflow: hidden;
       isolation: isolate;
+      contain: layout style paint;
       --tilt-x: 0deg;
       --tilt-y: 0deg;
       --sheen-pos: -120%;
@@ -1393,9 +1402,7 @@
       text-transform: uppercase;
     }
 
-    .red-pushpin.pin-node {
-      display: none !important;
-    }
+    .red-pushpin.pin-node { display: none !important; }
 
     .char-portrait-box {
       width: 100%;
@@ -1492,13 +1499,33 @@
       color: #ffd6e8;
       font-size: 0.66rem;
       font-family: 'JetBrains Mono', monospace;
-      transition: transform 0.16s var(--ease-luxury), color 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.16s var(--ease-luxury), color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
       touch-action: manipulation;
     }
-    .stamp-like-btn:active { transform: scale3d(0.88, 0.88, 1); }
-    .stamp-like-btn.liked { color: #ffaad0; border-color: rgba(255, 170, 208, 0.85); font-weight: 700; }
-    .stamp-like-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .stamp-like-btn.liked svg { fill: #ffaad0; stroke: #ffaad0; filter: drop-shadow(0 0 6px rgba(255, 170, 208, 0.85)); }
+    .stamp-like-btn:active { transform: scale3d(0.92, 0.92, 1); }
+    .stamp-like-btn.liked {
+      color: #ffb6d9;
+      background: rgba(255, 150, 198, 0.24);
+      border-color: rgba(200, 245, 255, 0.88);
+      font-weight: 700;
+    }
+    .stamp-like-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .stamp-like-btn.heart-popping svg {
+      animation: heartElasticPop 0.42s var(--ease-luxury);
+    }
+    .stamp-like-btn.liked svg {
+      fill: #ff9ec9;
+      stroke: #e2f7ff;
+      filter: drop-shadow(0 0 6px rgba(255, 158, 201, 0.85));
+    }
 
     .card-links {
       display: flex;
@@ -1533,19 +1560,13 @@
       color: #d8f3ff;
       background: rgba(190, 235, 255, 0.22);
     }
-    .link-tag.plot-btn:hover {
-      background: #e8f7ff;
-      color: #111624;
-    }
+    .link-tag.plot-btn:hover { background: #e8f7ff; color: #111624; }
     .link-tag.ggai {
       border-color: rgba(255, 185, 220, 0.88);
       color: #ffe2ef;
       background: rgba(255, 130, 180, 0.25);
     }
-    .link-tag.ggai:hover {
-      background: #ffaad0;
-      color: #140812;
-    }
+    .link-tag.ggai:hover { background: #ffaad0; color: #140812; }
 
     .ted-card-controls {
       display: none;
@@ -1730,7 +1751,6 @@
       border-color: #ffffff;
     }
 
-    /* Hiệu ứng lộng lẫy riêng cho HẠNG 1 */
     .winter-rank-card.rank-crown-1 {
       border: 1.8px solid #fff3b8;
       background:
@@ -1763,7 +1783,6 @@
       100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 34px rgba(255, 228, 145, 0.72), 0 0 22px rgba(255, 185, 224, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
     }
 
-    /* Hiệu ứng riêng trong khung HẠNG 2 */
     .winter-rank-card.rank-crown-2 {
       border: 1.5px solid #d4f3ff;
       background:
@@ -1788,7 +1807,6 @@
       pointer-events: none;
     }
 
-    /* Hiệu ứng riêng trong khung HẠNG 3 */
     .winter-rank-card.rank-crown-3 {
       border: 1.5px solid #ffcce4;
       background:
@@ -1874,10 +1892,7 @@
       box-shadow: 0 0 14px rgba(255, 165, 210, 0.55);
     }
 
-    .winter-rank-meta {
-      flex: 1;
-      min-width: 0;
-    }
+    .winter-rank-meta { flex: 1; min-width: 0; }
 
     .winter-rank-name {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
@@ -1930,6 +1945,7 @@
       cursor: pointer;
       flex-shrink: 0;
       touch-action: manipulation;
+      transition: transform 0.16s var(--ease-luxury), background 0.16s ease, border-color 0.16s ease;
     }
 
     .winter-heart-vote-btn.liked {
@@ -1937,24 +1953,34 @@
       border-color: #ffffff;
     }
 
-    /* ================= DIỄN ĐÀN PHẢN HỒI TRONG MỜ, TEXT MIX MÀU RÕ & NGÀY THÁNG KHÔNG BO KHUNG ================= */
+    .winter-heart-icon {
+      display: inline-block;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .winter-heart-vote-btn.heart-popping .winter-heart-icon {
+      animation: heartElasticPop 0.42s var(--ease-luxury);
+    }
+
+    /* ================= DIỄN ĐÀN PHẢN HỒI: NỀN SÂU DỄ ĐỌC, FONT PHÂN TẦNG & MIX MÀU BĂNG XANH × HỒNG TUYẾT × TRẮNG NGỌC ================= */
     .forum-winter-salon {
       width: min(100%, 640px);
       margin: 24px auto 0;
       background:
-        radial-gradient(circle at 50% 0%, rgba(235, 250, 255, 0.28), transparent 56%),
-        radial-gradient(circle at 88% 92%, rgba(255, 185, 222, 0.18), transparent 62%),
-        linear-gradient(165deg, rgba(220, 242, 255, 0.16), rgba(255, 205, 230, 0.1), rgba(22, 18, 42, 0.48));
-      border: 1.3px solid rgba(255, 248, 252, 0.72);
+        radial-gradient(circle at 50% 0%, rgba(168, 232, 255, 0.2), transparent 56%),
+        radial-gradient(circle at 88% 92%, rgba(255, 150, 200, 0.16), transparent 62%),
+        linear-gradient(165deg, rgba(16, 24, 48, 0.84), rgba(26, 18, 46, 0.88));
+      border: 1.3px solid rgba(215, 246, 255, 0.72);
       padding: 16px 16px;
       border-radius: 34px;
       position: relative;
       overflow: hidden;
       z-index: 15;
       box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.28),
-        0 0 24px rgba(215, 246, 255, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.58);
+        0 14px 32px rgba(0, 0, 0, 0.38),
+        0 0 24px rgba(180, 236, 255, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
@@ -1963,7 +1989,7 @@
       position: absolute;
       inset: 5px;
       border-radius: 29px;
-      border: 1px dashed rgba(255, 248, 252, 0.38);
+      border: 1px dashed rgba(215, 246, 255, 0.34);
       pointer-events: none;
     }
 
@@ -1971,7 +1997,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px dashed rgba(255, 248, 252, 0.36);
+      border-bottom: 1px dashed rgba(205, 244, 255, 0.36);
       padding-bottom: 9px;
       margin-bottom: 9px;
       gap: 8px;
@@ -1983,14 +2009,14 @@
     .forum-heading {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.36rem;
+      font-size: 1.38rem;
       font-weight: 700;
-      color: #ffffff;
+      color: #e8f8ff;
       letter-spacing: 0.6px;
       display: flex;
       align-items: center;
       gap: 6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 16px rgba(205, 244, 255, 0.72);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 16px rgba(175, 238, 255, 0.65);
     }
 
     .soft-name-note {
@@ -2000,25 +2026,25 @@
       border-radius: 999px;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       letter-spacing: 0.4px;
-      color: #d6f3ff;
+      color: #c6efff;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.82);
-      background: linear-gradient(135deg, rgba(255, 248, 252, 0.18), rgba(215, 246, 255, 0.14));
-      border: 1px solid rgba(255, 248, 252, 0.48);
+      background: linear-gradient(135deg, rgba(145, 224, 255, 0.18), rgba(255, 165, 212, 0.14));
+      border: 1px solid rgba(195, 242, 255, 0.52);
       position: relative;
       z-index: 2;
     }
 
     .btn-open-feedback-modal {
-      background: linear-gradient(135deg, rgba(255, 130, 180, 0.65), rgba(205, 50, 95, 0.72));
-      border: 1.2px solid rgba(255, 245, 250, 0.88);
-      color: #fff;
+      background: linear-gradient(135deg, rgba(255, 125, 180, 0.72), rgba(140, 218, 255, 0.35));
+      border: 1.2px solid rgba(245, 252, 255, 0.88);
+      color: #ffffff;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       padding: 5px 15px;
       cursor: pointer;
       border-radius: 999px;
@@ -2030,36 +2056,34 @@
     .discord-messages-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      max-height: 310px;
+      gap: 10px;
+      max-height: 320px;
       overflow-y: auto;
       padding-right: 3px;
       position: relative;
       z-index: 2;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
     .forum-empty-note {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1rem;
-      color: #e4f6ff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      color: #dcefff;
       text-align: center;
-      padding: 12px;
-      line-height: 1.5;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.78);
+      padding: 14px;
+      line-height: 1.55;
     }
 
     .forum-post-card {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: linear-gradient(145deg, rgba(220, 242, 255, 0.15), rgba(255, 205, 230, 0.1), rgba(24, 20, 44, 0.48));
-      padding: 10px 13px;
+      gap: 7px;
+      background: linear-gradient(150deg, rgba(14, 22, 46, 0.82), rgba(28, 18, 50, 0.84));
+      padding: 11px 13px;
       border-radius: 24px;
-      border: 1.1px solid rgba(255, 248, 252, 0.5);
+      border: 1.1px solid rgba(188, 236, 255, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .discord-message-item {
@@ -2074,13 +2098,14 @@
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1.5px solid #ffffff;
+      border: 1.5px solid #d4f4ff;
       background: rgba(255, 240, 248, 0.22);
     }
 
     .discord-avatar-img.sm {
       width: 22px;
       height: 22px;
+      border-color: #ffc8e3;
     }
 
     .discord-msg-content { flex: 1; min-width: 0; }
@@ -2088,26 +2113,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       gap: 6px;
       flex-wrap: wrap;
     }
-    .author-name-tag { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .author-name-tag { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
     .author-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 700;
-      font-size: 1.04rem;
-      color: #ffffff;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 10px rgba(210, 246, 255, 0.55);
+      font-size: 1.08rem;
+      color: #bceeff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 10px rgba(155, 232, 255, 0.45);
     }
+
+    .forum-post-card:nth-child(even) .author-name {
+      color: #ffc6e2;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 10px rgba(255, 175, 215, 0.42);
+    }
+
+    .author-name.custodian-name {
+      color: #ffe29a;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.88), 0 0 12px rgba(255, 185, 215, 0.65);
+    }
+
     .author-badge {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      background: rgba(255, 145, 190, 0.34);
-      border: 1px solid rgba(255, 240, 248, 0.72);
-      color: #ffe6f2;
+      background: linear-gradient(135deg, rgba(255, 175, 215, 0.28), rgba(255, 224, 145, 0.22));
+      border: 1px solid rgba(255, 228, 165, 0.78);
+      color: #fff0c2;
       padding: 1px 9px;
       border-radius: 999px;
     }
@@ -2116,44 +2153,48 @@
       display: inline;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: #cdeeff;
+      color: #9be8ff;
       background: none;
       border: none;
       padding: 0;
       letter-spacing: 0.3px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 8px rgba(255, 185, 222, 0.45);
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
     }
 
     .msg-body-text {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.02rem;
-      line-height: 1.48;
-      color: #ffffff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.56;
+      color: #f6fbff;
       word-break: break-word;
-      padding: 7px 12px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(220, 242, 255, 0.16), rgba(255, 210, 232, 0.08), rgba(24, 18, 42, 0.45));
-      border: 1px solid rgba(255, 248, 252, 0.36);
-      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.78);
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: linear-gradient(140deg, rgba(18, 28, 56, 0.78), rgba(32, 22, 56, 0.76));
+      border: 1px solid rgba(210, 245, 255, 0.28);
+      border-left: 3px solid #8be3ff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    .comment-reply-item .msg-body-text {
+      border-left: 3px solid #ffadd2;
+      background: linear-gradient(140deg, rgba(28, 18, 48, 0.78), rgba(42, 20, 52, 0.74));
     }
 
     .btn-expand-msg {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 5px;
       background: none;
       border: none;
       padding: 0;
       cursor: pointer;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 0.86rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: #ffd2e8;
+      color: #ffc2de;
       text-decoration: underline;
       text-underline-offset: 2px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
       touch-action: manipulation;
     }
 
@@ -2161,40 +2202,44 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .btn-reply-comment {
-      background: rgba(255, 248, 252, 0.16);
-      border: 1px solid rgba(245, 252, 255, 0.48);
-      color: #d8f3ff;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 0.84rem;
-      font-weight: 700;
+      background: rgba(155, 232, 255, 0.14);
+      border: 1px solid rgba(155, 232, 255, 0.55);
+      color: #b6efff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
       cursor: pointer;
       padding: 2px 11px;
       border-radius: 999px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.72);
       touch-action: manipulation;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .btn-reply-comment:hover {
+      background: rgba(255, 185, 218, 0.22);
+      border-color: #ffbad8;
+      color: #ffd9ea;
     }
 
     .comment-replies-list {
       margin-left: 24px;
       padding-left: 9px;
-      border-left: 1.5px dashed rgba(245, 252, 255, 0.52);
+      border-left: 1.5px dashed rgba(255, 182, 216, 0.52);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       margin-top: 2px;
     }
 
     .comment-reply-item {
       display: flex;
-      gap: 6px;
-      background: rgba(255, 248, 252, 0.14);
-      border: 1px solid rgba(255, 248, 252, 0.36);
-      padding: 6px 10px;
+      gap: 7px;
+      background: rgba(22, 16, 42, 0.72);
+      border: 1px solid rgba(255, 194, 224, 0.34);
+      padding: 7px 10px;
       border-radius: 18px;
     }
 
@@ -2208,25 +2253,24 @@
 
     .reply-composer-input {
       flex: 1;
-      background: rgba(20, 16, 36, 0.56);
-      border: 1px solid rgba(255, 248, 252, 0.58);
-      color: #fff;
-      padding: 5px 12px;
+      background: rgba(14, 20, 42, 0.82);
+      border: 1px solid rgba(175, 238, 255, 0.58);
+      color: #f6fbff;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 0.92rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.8rem;
       outline: none;
     }
 
     .reply-send-btn {
-      background: linear-gradient(135deg, rgba(255, 110, 165, 0.82), rgba(210, 32, 72, 0.88));
+      background: linear-gradient(135deg, rgba(255, 130, 184, 0.82), rgba(110, 198, 245, 0.65));
       border: 1px solid #ffffff;
       color: #fff;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 0.84rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 5px 13px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       touch-action: manipulation;
@@ -2237,8 +2281,8 @@
       background: rgba(160, 20, 52, 0.85);
       border: 1px solid #fff;
       color: #fff;
-      font-size: 0.7rem;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.68rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-weight: 700;
       padding: 2px 9px;
       cursor: pointer;
@@ -2647,7 +2691,9 @@
       .aurora-frost-veil,
       .snow-loader-ring::before,
       .snow-loader-flower,
-      .winter-rank-card.rank-crown-1 {
+      .winter-rank-card.rank-crown-1,
+      .stamp-like-btn.heart-popping svg,
+      .winter-heart-vote-btn.heart-popping .winter-heart-icon {
         animation: none !important;
       }
       .archive-card,
@@ -2684,7 +2730,7 @@
   <!-- NỀN TĨNH GPU RIÊNG BIỆT -->
   <div class="fixed-bg-backdrop" id="fixed-bg-backdrop"></div>
 
-  <!-- HIỆU ỨNG MỚI 1: CỰC QUANG BĂNG GIÁ (AURORA FROST BOREALIS VEIL) -->
+  <!-- CỰC QUANG BĂNG GIÁ (AURORA FROST BOREALIS VEIL) -->
   <div class="aurora-frost-veil" id="aurora-frost-veil" aria-hidden="true"></div>
 
   <!-- DẢI RÈM SƯƠNG TUYẾT TRÊN CÙNG -->
@@ -2709,7 +2755,7 @@
 
   <!-- ÁNH ĐÈN PIN THEO CHUỘT / CHẠM -->
   <div class="spotlight-layer" id="spotlight"></div>
-  <!-- CANVAS HỢP NHẤT: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH BAY + VỆT SÁNG & GỢN SÁNG BAY -->
+  <!-- CANVAS HỢP NHẤT: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH BAY + VĂNG BÔNG TUYẾT TIM -->
   <canvas id="ambient-master-canvas"></canvas>
 
   <!-- ================= NÚT ĐÈN, NHẠC, TED, XÓA CACHE: TRONG MỜ MỀM MẠI ================= -->
@@ -2736,7 +2782,7 @@
     </div>
   </div>
 
-  <!-- 1. RÈM CẢNH BÁO 18+ FULL MÀN HÌNH (CHỈ GIỮ TUYẾT BAY NHẸ & NÚT ĐỒNG Ý MƯỢT) -->
+  <!-- 1. RÈM CẢNH BÁO 18+ FULL MÀN HÌNH -->
   <section id="gate-18">
     <div class="gate-curtain-stage">
       <img src="file_000000000fa0821183912277a9d4f3b9.png" alt="Cảnh báo 18+" class="gate-curtain-img" decoding="async">
@@ -2748,7 +2794,7 @@
     </button>
   </section>
 
-  <!-- 2. BỨC THƯ HOÀNG GIA BĂNG GIÁ & CON DẤU ĐÓNG THẬT (TỐI ƯU KHÔNG KHỰNG KHI ĐÓNG DẤU & CUỘN) -->
+  <!-- 2. BỨC THƯ HOÀNG GIA BĂNG GIÁ & CON DẤU ĐÓNG THẬT -->
   <section id="letter-screen">
     <div class="forensic-dossier-letter" id="letter-paper-elm">
       <div class="letter-inner-filigree"></div>
@@ -2941,10 +2987,12 @@
       </a>
     </div>
 
-    <!-- BẢNG HỒ SƠ NHÂN VẬT MỀM MẠI, TRONG MỜ & CÓ TRANG TRÍ PHÍA SAU -->
-    <div class="conspiracy-board-wall" id="cases-wall"></div>
+    <!-- BẢNG HỒ SƠ NHÂN VẬT + CANVAS GIÓ TUYẾT LỐC NỀN RIÊNG -->
+    <div class="conspiracy-board-wall" id="cases-wall">
+      <canvas id="char-wall-blizzard-canvas" aria-hidden="true"></canvas>
+    </div>
 
-    <!-- DIỄN ĐÀN PHẢN HỒI & KHUNG MANH MỐI TRONG MỜ MỀM MẠI — KHÔNG ICON -->
+    <!-- DIỄN ĐÀN PHẢN HỒI & KHUNG MANH MỐI -->
     <section class="forum-winter-salon">
       <div class="forum-top-bar">
         <div class="forum-heading">Diễn đàn manh mối &amp; phản hồi</div>
@@ -3116,7 +3164,7 @@
   </div>
 
   <script>
-    /* ================= 0. KHAI BÁO TRẠNG THÁI CHUNG (TRÁNH TDZ & CRASH KHI KHỞI CHẠY) ================= */
+    /* ================= 0. KHAI BÁO TRẠNG THÁI CHUNG ================= */
     const IS_MOBILE = window.innerWidth < 768;
     let isSceneTransitioning = false;
     let isPreloadingBoot = true;
@@ -3175,6 +3223,15 @@
       }
     }
 
+    function deferStorageWrite(key, val) {
+      const writeFn = () => safeSetStorage(key, val);
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(writeFn, { timeout: 600 });
+      } else {
+        setTimeout(writeFn, 0);
+      }
+    }
+
     function normalizeExternalUrl(url, fallback = "#") {
       const trimmed = String(url || "").trim();
       if (!trimmed || trimmed === "#") return fallback;
@@ -3214,6 +3271,7 @@
     let shootingStars = [];
     let touchSparkles = [];
     let tapHaloRipples = [];
+    let heartBurstParticles = [];
     let ambientWind = 0;
     let isScrollingFast = false;
     let scrollStopTimer = null;
@@ -3223,10 +3281,32 @@
     let lastViewportWidth = window.innerWidth;
     let lastViewportHeight = window.innerHeight;
 
-    let lastCasesSignature = "";
+    let cachedStarGrad = null;
+    let cachedStarGradKey = "";
+    let cachedRibbonGradIce = null;
+    let cachedRibbonGradRose = null;
+    let cachedRibbonGradKey = "";
+
+    let lastCasesStructureSignature = "";
+    let lastCasesFullSignature = "";
     let lastFeedbacksSignature = "";
 
-    /* ================= 1. HỆ THỐNG ĐỒ HỌA ĐẦY ĐỦ: GIÓ LỐC TUYẾT + PHA LÊ 6 CÁNH + SAO BĂNG + TINH LINH ================= */
+    function isAnyBlockingModalOpen() {
+      const modalIds = [
+        'husband-rank-modal',
+        'plot-dossier-modal',
+        'feedback-modal',
+        'inspect-modal',
+        'edit-dossier-modal',
+        'auth-overlay'
+      ];
+      return modalIds.some(id => {
+        const el = document.getElementById(id);
+        return el && el.style.display === 'flex';
+      });
+    }
+
+    /* ================= 1. HỆ THỐNG ĐỒ HỌA: GIÓ LỐC TUYẾT + PHA LÊ 6 CÁNH + SAO BĂNG + TINH LINH ================= */
     function createSoftGlowSprite(size, innerColor, midColor) {
       const c = document.createElement('canvas');
       c.width = size;
@@ -3301,7 +3381,6 @@
       return c;
     }
 
-    /* Hiệu ứng mới 2: Sprite tinh thể bông tuyết 6 cánh khúc xạ ánh pha lê (vẽ offscreen 1 lần) */
     function createHexCrystalSprite(size, primaryStroke, subStroke, coreColor) {
       const c = document.createElement('canvas');
       c.width = size;
@@ -3362,7 +3441,7 @@
     const CRYSTAL_FLAKE_ICE_SPRITE = createHexCrystalSprite(44, 'rgba(235, 252, 255, 0.95)', 'rgba(175, 236, 255, 0.85)', 'rgba(215, 248, 255, 0.42)');
     const CRYSTAL_FLAKE_ROSE_SPRITE = createHexCrystalSprite(44, 'rgba(255, 236, 246, 0.95)', 'rgba(255, 168, 212, 0.85)', 'rgba(255, 185, 222, 0.42)');
 
-    /* ---------- BÃO TUYẾT CỔNG 18+ (TỰ DỪNG NGAY KHI BẤM ĐỒNG Ý TRÁNH KHỰNG) ---------- */
+    /* ---------- BÃO TUYẾT CỔNG 18+ ---------- */
     const gateBlizzardCanvas = document.getElementById('gate-blizzard-canvas');
     const gateCtx = gateBlizzardCanvas ? gateBlizzardCanvas.getContext('2d') : null;
     let gateBlizzardRunning = true;
@@ -3439,13 +3518,216 @@
     }
     gateBlizzardAnimId = requestAnimationFrame(drawGateBlizzard);
 
-    /* ---------- CANVAS TỔNG HỢP: GIÓ LỐC TUYẾT + PHA LÊ 6 CÁNH + SAO BĂNG + TINH LINH BAY + VỆT SÁNG & GỢN SÁNG ---------- */
+    /* ---------- 5. CANVAS GIÓ TUYẾT LỐC NỀN KHU DÀN CHAR (#char-wall-blizzard-canvas) ---------- */
+    const charWallCanvas = document.getElementById('char-wall-blizzard-canvas');
+    const charWallCtx = charWallCanvas ? charWallCanvas.getContext('2d') : null;
+    const casesWallEl = document.getElementById('cases-wall');
+    let charWallFlakes = [];
+    let charWallStreaks = [];
+    let charWallInView = false;
+    let charWallAnimId = null;
+    let charWallWindPhase = 0;
+
+    function initCharWallBlizzardParticles() {
+      const w = (charWallCanvas && charWallCanvas.width) || 600;
+      const h = (charWallCanvas && charWallCanvas.height) || 680;
+      const total = IS_MOBILE ? 84 : 152;
+      charWallFlakes = [];
+
+      for (let i = 0; i < total; i++) {
+        const layerRoll = i % 10;
+        // 3 lớp theo chiều sâu: 0..4 xa nhỏ, 5..7 trung bình, 8..9 gần sáng rõ
+        const depthLayer = layerRoll < 5 ? 0 : (layerRoll < 8 ? 1 : 2);
+        const depthNorm = depthLayer === 0 ? (0.15 + Math.random() * 0.25)
+          : (depthLayer === 1 ? (0.45 + Math.random() * 0.25) : (0.76 + Math.random() * 0.24));
+
+        const size = depthLayer === 0 ? (3.2 + Math.random() * 3.4)
+          : (depthLayer === 1 ? (6.2 + Math.random() * 4.5) : (10.5 + Math.random() * 5.5));
+
+        const baseSpeed = depthLayer === 0 ? (1.8 + Math.random() * 1.6)
+          : (depthLayer === 1 ? (3.4 + Math.random() * 2.2) : (5.2 + Math.random() * 2.8));
+
+        charWallFlakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size,
+          vx: baseSpeed * 0.92,
+          vy: baseSpeed * 0.44 + (Math.random() - 0.5) * 0.6,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.03 + Math.random() * 0.035,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.045,
+          alpha: depthLayer === 0 ? (0.28 + depthNorm * 0.28) : (depthLayer === 1 ? (0.5 + depthNorm * 0.28) : (0.72 + depthNorm * 0.24)),
+          depthLayer,
+          kind: i % 9 === 0 ? 'crystal-ice' : (i % 14 === 0 ? 'crystal-rose' : (i % 5 === 0 ? 'sparkle' : 'snow'))
+        });
+      }
+
+      const streakCount = IS_MOBILE ? 10 : 18;
+      charWallStreaks = [];
+      for (let s = 0; s < streakCount; s++) {
+        charWallStreaks.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 65 + Math.random() * 115,
+          speed: 7.5 + Math.random() * 5.5,
+          curve: (Math.random() - 0.5) * 22,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.14 + Math.random() * 0.2,
+          roseTint: s % 3 === 0
+        });
+      }
+    }
+
+    function resizeCharWallCanvas() {
+      if (!charWallCanvas || !casesWallEl) return;
+      const rect = casesWallEl.getBoundingClientRect();
+      const targetW = Math.max(280, Math.round(rect.width + 36));
+      const targetH = Math.max(360, Math.round(rect.height + 52));
+      if (charWallCanvas.width !== targetW || charWallCanvas.height !== targetH) {
+        charWallCanvas.width = targetW;
+        charWallCanvas.height = targetH;
+        initCharWallBlizzardParticles();
+      } else if (charWallFlakes.length === 0) {
+        initCharWallBlizzardParticles();
+      }
+    }
+
+    function drawCharWallBlizzardLoop() {
+      if (!charWallInView || !charWallCtx || !charWallCanvas || document.visibilityState === 'hidden' || isSceneTransitioning || isPreloadingBoot || isAnyBlockingModalOpen()) {
+        charWallAnimId = null;
+        return;
+      }
+
+      const w = charWallCanvas.width;
+      const h = charWallCanvas.height;
+      charWallCtx.clearRect(0, 0, w, h);
+
+      charWallWindPhase += 0.028;
+      const galePulse = 1.25 + Math.sin(charWallWindPhase) * 0.45 + Math.cos(charWallWindPhase * 2.3) * 0.2;
+      const vortexX = w * 0.52;
+      const vortexY = h * 0.48;
+
+      // Vệt gió tuyết trắng mờ kéo dài quét xiên phía sau dàn thẻ
+      charWallCtx.lineCap = 'round';
+      for (let s = 0; s < charWallStreaks.length; s++) {
+        const st = charWallStreaks[s];
+        st.phase += 0.06;
+        const dx = st.speed * galePulse;
+        const dy = st.speed * 0.44 * galePulse + Math.sin(st.phase) * 0.7;
+        st.x += dx;
+        st.y += dy;
+
+        if (st.x - st.len > w + 30) {
+          st.x = -st.len - Math.random() * 60;
+          st.y = Math.random() * h;
+        }
+        if (st.y > h + 40) {
+          st.y = -30;
+          st.x = Math.random() * w;
+        }
+
+        const tailX = st.x - st.len;
+        const tailY = st.y - st.len * 0.44;
+        const ctrlX = (st.x + tailX) * 0.5;
+        const ctrlY = (st.y + tailY) * 0.5 + Math.sin(st.phase) * st.curve;
+
+        charWallCtx.globalAlpha = st.alpha;
+        charWallCtx.strokeStyle = st.roseTint ? 'rgba(255, 224, 240, 0.52)' : 'rgba(232, 250, 255, 0.62)';
+        charWallCtx.lineWidth = 1.2;
+        charWallCtx.beginPath();
+        charWallCtx.moveTo(tailX, tailY);
+        charWallCtx.quadraticCurveTo(ctrlX, ctrlY, st.x, st.y);
+        charWallCtx.stroke();
+      }
+
+      // 3 lớp tuyết + xoáy cuộn lốc (vortex swirl)
+      for (let i = 0; i < charWallFlakes.length; i++) {
+        const f = charWallFlakes[i];
+        f.sway += f.swaySpeed;
+        f.rot += f.rotSpeed * galePulse;
+
+        const relX = f.x - vortexX;
+        const relY = f.y - vortexY;
+        const dist = Math.hypot(relX, relY) || 1;
+        const swirlStrength = (dist < 320 ? (1 - dist / 320) * 2.25 : 0.65) * (0.7 + f.depthLayer * 0.25);
+
+        const stepVx = f.vx * galePulse - (relY / dist) * swirlStrength + Math.cos(f.sway) * 0.9;
+        const stepVy = f.vy * galePulse + (relX / dist) * swirlStrength * 0.62 + Math.sin(f.sway) * 0.65;
+
+        f.x += stepVx;
+        f.y += stepVy;
+
+        if (f.x > w + f.size * 2) {
+          f.x = -f.size * 2;
+          f.y = Math.random() * h;
+        } else if (f.x < -f.size * 3) {
+          f.x = w + f.size;
+        }
+        if (f.y > h + f.size * 2) {
+          f.y = -f.size * 2;
+          f.x = Math.random() * w;
+        } else if (f.y < -f.size * 2) {
+          f.y = h + f.size;
+        }
+
+        charWallCtx.globalAlpha = f.alpha;
+        if (f.kind === 'crystal-ice' || f.kind === 'crystal-rose') {
+          const spr = f.kind === 'crystal-rose' ? CRYSTAL_FLAKE_ROSE_SPRITE : CRYSTAL_FLAKE_ICE_SPRITE;
+          const drawSz = f.size * 1.9;
+          charWallCtx.save();
+          charWallCtx.translate(f.x, f.y);
+          charWallCtx.rotate(f.rot);
+          charWallCtx.drawImage(spr, -drawSz * 0.5, -drawSz * 0.5, drawSz, drawSz);
+          charWallCtx.restore();
+        } else {
+          const spr = f.kind === 'sparkle' ? SPARKLE_SPRITE : SNOW_SPRITE;
+          const drawSz = f.kind === 'sparkle' ? f.size * 1.45 : f.size;
+          charWallCtx.drawImage(spr, f.x - drawSz * 0.5, f.y - drawSz * 0.5, drawSz, drawSz);
+        }
+      }
+
+      charWallCtx.globalAlpha = 1;
+      charWallAnimId = requestAnimationFrame(drawCharWallBlizzardLoop);
+    }
+
+    function ensureCharWallLoop() {
+      if (charWallInView && !charWallAnimId && !isSceneTransitioning && !isPreloadingBoot && !isAnyBlockingModalOpen() && document.visibilityState === 'visible') {
+        resizeCharWallCanvas();
+        charWallAnimId = requestAnimationFrame(drawCharWallBlizzardLoop);
+      }
+    }
+
+    function stopCharWallLoop() {
+      if (charWallAnimId) {
+        cancelAnimationFrame(charWallAnimId);
+        charWallAnimId = null;
+      }
+      if (charWallCtx && charWallCanvas) {
+        charWallCtx.clearRect(0, 0, charWallCanvas.width, charWallCanvas.height);
+      }
+    }
+
+    if (casesWallEl && typeof IntersectionObserver !== 'undefined') {
+      const charWallObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          charWallInView = entry.isIntersecting;
+          if (charWallInView) {
+            ensureCharWallLoop();
+          } else {
+            stopCharWallLoop();
+          }
+        });
+      }, { rootMargin: '80px 0px', threshold: 0.02 });
+      charWallObserver.observe(casesWallEl);
+    }
+
+    /* ---------- CANVAS TỔNG HỢP (#ambient-master-canvas) ---------- */
     const masterCanvas = document.getElementById('ambient-master-canvas');
     const masterCtx = masterCanvas ? masterCanvas.getContext('2d') : null;
 
-    /* Hiệu ứng mới 1: Bộ điều khiển cơn gió lốc thổi mạnh tuyết (Blizzard Vortex Gusts) */
     const blizzardGustState = {
-      phase: 'calm', // 'calm' | 'rising' | 'gust' | 'easing'
+      phase: 'calm',
       timer: 0,
       calmDuration: 280,
       risingDuration: 72,
@@ -3537,8 +3819,11 @@
       if (masterCanvas) {
         masterCanvas.width = vw;
         masterCanvas.height = vh;
+        cachedStarGradKey = "";
+        cachedRibbonGradKey = "";
       }
       if (gateBlizzardRunning) resizeGateBlizzard();
+      if (charWallInView) resizeCharWallCanvas();
     }
     window.addEventListener('resize', () => resizeAmbientCanvases(false), { passive: true });
     resizeAmbientCanvases(true);
@@ -3572,7 +3857,6 @@
       });
     }
 
-    /* Hiệu ứng mới 2: Tinh thể Bông Tuyết 6 Cánh Khúc Xạ Ánh Pha Lê */
     const CRYSTAL_COUNT = IS_MOBILE ? 5 : 10;
     for (let i = 0; i < CRYSTAL_COUNT; i++) {
       prismaticCrystals.push({
@@ -3587,6 +3871,33 @@
         swaySpeed: 0.015 + Math.random() * 0.015,
         isRose: i % 2 === 1
       });
+    }
+
+    function spawnHeartBurstAtCoords(cx, cy) {
+      if (isSceneTransitioning || isPreloadingBoot) return;
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        if (heartBurstParticles.length >= 42) heartBurstParticles.shift();
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 1.6 + Math.random() * 2.8;
+        const isFlake = i < 6;
+        heartBurstParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          gravity: 0.075 + Math.random() * 0.035,
+          drag: 0.975,
+          size: isFlake ? (17 + Math.random() * 7) : (10 + Math.random() * 6),
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          life: 0,
+          maxLife: 34 + Math.floor(Math.random() * 14),
+          isFlake,
+          useRose: i % 2 === 0
+        });
+      }
+      ensureMasterLoop();
     }
 
     function spawnFrostHaloRipple(x, y) {
@@ -3628,7 +3939,7 @@
       const startY = Math.random() * h * 0.45;
       const angle = (22 + Math.random() * 18) * (Math.PI / 180);
       const speed = 5.2 + Math.random() * 3.8;
-      const tailLen = 150 + Math.random() * 170;
+      const tailLen = 180;
 
       shootingStars.push({
         x: startX,
@@ -3645,8 +3956,46 @@
 
     let starSpawnCooldown = 65;
 
+    function getCachedStarGradient(ctx, angleRad, tailLen) {
+      const key = `${angleRad.toFixed(3)}_${tailLen}`;
+      if (cachedStarGrad && cachedStarGradKey === key) return cachedStarGrad;
+      const norm = Math.hypot(-Math.cos(angleRad), Math.sin(angleRad)) || 1;
+      const dx = (-Math.cos(angleRad) / norm) * tailLen;
+      const dy = (Math.sin(angleRad) / norm) * tailLen;
+      const g = ctx.createLinearGradient(0, 0, dx, dy);
+      g.addColorStop(0, 'rgba(255, 253, 255, 0.96)');
+      g.addColorStop(0.4, 'rgba(215, 246, 255, 0.45)');
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      cachedStarGrad = g;
+      cachedStarGradKey = key;
+      return g;
+    }
+
+    function getCachedRibbonGradients(ctx, len, ang) {
+      const key = `${len}_${ang.toFixed(3)}`;
+      if (cachedRibbonGradIce && cachedRibbonGradRose && cachedRibbonGradKey === key) {
+        return { ice: cachedRibbonGradIce, rose: cachedRibbonGradRose };
+      }
+      const endX = len;
+      const endY = len * Math.tan(ang);
+      const gIce = ctx.createLinearGradient(0, 0, endX, endY);
+      gIce.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      gIce.addColorStop(0.5, 'rgba(222, 248, 255, 0.78)');
+      gIce.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+      const gRose = ctx.createLinearGradient(0, 0, endX, endY);
+      gRose.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      gRose.addColorStop(0.5, 'rgba(255, 214, 236, 0.72)');
+      gRose.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+      cachedRibbonGradIce = gIce;
+      cachedRibbonGradRose = gRose;
+      cachedRibbonGradKey = key;
+      return { ice: gIce, rose: gRose };
+    }
+
     function drawMasterAmbientLoop(nowMs = 0) {
-      if (!masterCtx || !masterCanvas || document.visibilityState === 'hidden' || isSceneTransitioning || isPreloadingBoot) {
+      if (!masterCtx || !masterCanvas || document.visibilityState === 'hidden' || isSceneTransitioning || isPreloadingBoot || isAnyBlockingModalOpen()) {
         masterLoopRunning = false;
         masterAnimId = null;
         return;
@@ -3658,7 +4007,7 @@
       }
       lastMasterFrameTime = nowMs;
 
-      if (isScrollingFast) {
+      if (isScrollingFast && heartBurstParticles.length === 0) {
         masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
         return;
       }
@@ -3681,6 +4030,7 @@
         starSpawnCooldown = IS_MOBILE ? (180 + Math.floor(Math.random() * 140)) : (135 + Math.floor(Math.random() * 120));
       }
 
+      const starGrad = getCachedStarGradient(masterCtx, 0.52, 180);
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
         st.life++;
@@ -3692,23 +4042,19 @@
         else if (progress > 0.65) st.alpha = Math.max(0, ((1 - progress) / 0.35) * st.maxAlpha);
         else st.alpha = st.maxAlpha;
 
-        const norm = Math.hypot(st.vx, st.vy) || 1;
-        const tailX = st.x - (st.vx / norm) * st.tailLen;
-        const tailY = st.y - (st.vy / norm) * st.tailLen;
-
+        masterCtx.save();
         masterCtx.globalAlpha = st.alpha;
-        const grad = masterCtx.createLinearGradient(st.x, st.y, tailX, tailY);
-        grad.addColorStop(0, 'rgba(255, 253, 255, 0.96)');
-        grad.addColorStop(0.4, 'rgba(215, 246, 255, 0.45)');
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-        masterCtx.strokeStyle = grad;
+        masterCtx.translate(st.x, st.y);
+        masterCtx.strokeStyle = starGrad;
         masterCtx.lineWidth = 2;
         masterCtx.lineCap = 'round';
         masterCtx.beginPath();
-        masterCtx.moveTo(st.x, st.y);
-        masterCtx.lineTo(tailX, tailY);
+        masterCtx.moveTo(0, 0);
+        masterCtx.lineTo(-Math.cos(0.52) * st.tailLen, Math.sin(0.52) * st.tailLen);
         masterCtx.stroke();
+        masterCtx.restore();
+
+        masterCtx.globalAlpha = st.alpha;
         masterCtx.drawImage(SPARKLE_SPRITE, st.x - 10, st.y - 10, 20, 20);
 
         if (st.life >= st.maxLife || st.x < -st.tailLen || st.y > h + st.tailLen) {
@@ -3716,7 +4062,7 @@
         }
       }
 
-      /* Dải gió lốc cong mềm (Wind Ribbons) theo chu kỳ cơn lốc */
+      const ribbonGrads = getCachedRibbonGradients(masterCtx, 180, blizzardGustState.angleRad);
       for (let i = windRibbons.length - 1; i >= 0; i--) {
         const rb = windRibbons[i];
         rb.life++;
@@ -3726,24 +4072,22 @@
 
         const p = rb.life / rb.maxLife;
         const fade = p < 0.2 ? p / 0.2 : (p > 0.7 ? Math.max(0, (1 - p) / 0.3) : 1);
-        const endX = rb.x + rb.len;
-        const endY = rb.y + rb.len * Math.tan(blizzardGustState.angleRad);
-        const ctrlX = (rb.x + endX) * 0.5;
-        const ctrlY = (rb.y + endY) * 0.5 + Math.sin(rb.phase) * rb.curveAmp;
+        const endX = 180;
+        const endY = 180 * Math.tan(blizzardGustState.angleRad);
+        const ctrlX = endX * 0.5;
+        const ctrlY = endY * 0.5 + Math.sin(rb.phase) * rb.curveAmp;
 
+        masterCtx.save();
         masterCtx.globalAlpha = fade * (0.24 + gustPower * 0.26);
-        const rGrad = masterCtx.createLinearGradient(rb.x, rb.y, endX, endY);
-        rGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        rGrad.addColorStop(0.5, rb.useRose ? 'rgba(255, 214, 236, 0.72)' : 'rgba(222, 248, 255, 0.78)');
-        rGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-        masterCtx.strokeStyle = rGrad;
+        masterCtx.translate(rb.x, rb.y);
+        masterCtx.strokeStyle = rb.useRose ? ribbonGrads.rose : ribbonGrads.ice;
         masterCtx.lineWidth = rb.lineWidth;
         masterCtx.lineCap = 'round';
         masterCtx.beginPath();
-        masterCtx.moveTo(rb.x, rb.y);
+        masterCtx.moveTo(0, 0);
         masterCtx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
         masterCtx.stroke();
+        masterCtx.restore();
 
         if (rb.life >= rb.maxLife || rb.x > w + 120) {
           windRibbons.splice(i, 1);
@@ -3789,7 +4133,6 @@
         masterCtx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
       }
 
-      /* Hiệu ứng mới 2: Tinh thể Bông Tuyết 6 Cánh Khúc Xạ Ánh Pha Lê */
       for (let i = 0; i < prismaticCrystals.length; i++) {
         const cr = prismaticCrystals[i];
         cr.sway += cr.swaySpeed;
@@ -3812,21 +4155,6 @@
         masterCtx.translate(cr.x, cr.y);
         masterCtx.rotate(cr.rot);
         masterCtx.drawImage(cSprite, -halfSz, -halfSz, cr.size, cr.size);
-
-        const glintVal = Math.abs(Math.sin(cr.rot * 2));
-        if (glintVal > 0.92) {
-          const glintStrength = (glintVal - 0.92) / 0.08;
-          const rayLen = cr.size * (0.42 + glintStrength * 0.25);
-          masterCtx.globalAlpha = Math.min(0.95, glintStrength * 0.9);
-          masterCtx.strokeStyle = '#ffffff';
-          masterCtx.lineWidth = 1.1;
-          masterCtx.beginPath();
-          masterCtx.moveTo(-rayLen, 0);
-          masterCtx.lineTo(rayLen, 0);
-          masterCtx.moveTo(0, -rayLen);
-          masterCtx.lineTo(0, rayLen);
-          masterCtx.stroke();
-        }
         masterCtx.restore();
       }
 
@@ -3844,6 +4172,35 @@
 
         masterCtx.globalAlpha = 0.55 + 0.4 * Math.sin(sp.phase * 2.1);
         masterCtx.drawImage(SPIRIT_SPRITE, sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
+      }
+
+      /* Hạt văng bông tuyết & hạt sáng khi bấm nút tim */
+      for (let i = heartBurstParticles.length - 1; i >= 0; i--) {
+        const hb = heartBurstParticles[i];
+        hb.life++;
+        hb.vx *= hb.drag;
+        hb.vy = hb.vy * hb.drag + hb.gravity;
+        hb.x += hb.vx;
+        hb.y += hb.vy;
+        hb.rot += hb.vRot;
+
+        const alpha = Math.max(0, 1 - hb.life / hb.maxLife);
+        masterCtx.save();
+        masterCtx.globalAlpha = alpha;
+        masterCtx.translate(hb.x, hb.y);
+        masterCtx.rotate(hb.rot);
+        if (hb.isFlake) {
+          const spr = hb.useRose ? CRYSTAL_FLAKE_ROSE_SPRITE : CRYSTAL_FLAKE_ICE_SPRITE;
+          masterCtx.drawImage(spr, -hb.size * 0.5, -hb.size * 0.5, hb.size, hb.size);
+        } else {
+          const spr = hb.useRose ? CRIMSON_SPRITE : SPARKLE_SPRITE;
+          masterCtx.drawImage(spr, -hb.size * 0.5, -hb.size * 0.5, hb.size, hb.size);
+        }
+        masterCtx.restore();
+
+        if (hb.life >= hb.maxLife) {
+          heartBurstParticles.splice(i, 1);
+        }
       }
 
       for (let i = tapHaloRipples.length - 1; i >= 0; i--) {
@@ -3876,10 +4233,11 @@
     }
 
     function ensureMasterLoop() {
-      if (!masterLoopRunning && !isSceneTransitioning && !isPreloadingBoot && document.visibilityState === 'visible') {
+      if (!masterLoopRunning && !isSceneTransitioning && !isPreloadingBoot && !isAnyBlockingModalOpen() && document.visibilityState === 'visible') {
         masterLoopRunning = true;
         masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
       }
+      ensureCharWallLoop();
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -3894,6 +4252,7 @@
           cancelAnimationFrame(masterAnimId);
           masterAnimId = null;
         }
+        stopCharWallLoop();
       }
     });
 
@@ -4020,7 +4379,7 @@
       ensureMasterLoop();
     }, { passive: true });
 
-    /* ================= HIỆU ỨNG MỚI 2 (TƯƠNG TÁC): NGHIÊNG 3D TƯƠNG TÁC + ÁNH PHA LÊ QUÉT NGHIÊNG ================= */
+    /* ================= NGHIÊNG 3D TƯƠNG TÁC + ÁNH PHA LÊ QUÉT NGHIÊNG ================= */
     function bindCrystalTiltSheen(targetEl, maxDeg = 5.5) {
       if (!targetEl || targetEl.dataset.crystalTiltBound === '1') return;
       targetEl.dataset.crystalTiltBound = '1';
@@ -4069,7 +4428,7 @@
     }
     initStaticCrystalCards();
 
-    /* ================= 2. HỆ THỐNG ÂM THANH LUÔN PHÁT & RANDOM NỐI TIẾP (TÁCH RIÊNG AUTOPLAY BLOCK) ================= */
+    /* ================= 2. HỆ THỐNG ÂM THANH LUÔN PHÁT & RANDOM NỐI TIẾP ================= */
     let audioCtx = null;
     function initAudioContext() {
       try {
@@ -4334,7 +4693,7 @@
       whiteNoise.start();
     }
 
-    /* ================= 3. ĐỒNG BỘ HOÀN TOÀN FIREBASE & XÓA CACHE HOẠT ĐỘNG THẬT ================= */
+    /* ================= 3. ĐỒNG BỘ FIREBASE TỪNG NHÁNH & XÓA CACHE ================= */
     function purgeJunkCache(showFeedback = false) {
       let cleanedCount = 0;
       try {
@@ -4368,9 +4727,10 @@
         cleanedCount += sCount;
       } catch (e) {}
 
-      cleanedCount += touchSparkles.length + tapHaloRipples.length;
+      cleanedCount += touchSparkles.length + tapHaloRipples.length + heartBurstParticles.length;
       touchSparkles = [];
       tapHaloRipples = [];
+      heartBurstParticles = [];
       expandedMsgKeys.clear();
 
       if (typeof caches !== 'undefined' && caches.keys) {
@@ -4451,7 +4811,11 @@
       }
     }
 
-    function computeCasesSignature(list) {
+    function computeCasesStructureSignature(list) {
+      return list.map(c => `${c.code || ''}|${c.name || ''}|${c.isWanted ? 1 : 0}|${Array.isArray(c.tags) ? c.tags.join(',') : ''}|${(c.img || '').length}`).join('||');
+    }
+
+    function computeCasesFullSignature(list) {
       return list.map(c => `${c.code || ''}|${c.name || ''}|${c.likes || 0}|${c.isWanted ? 1 : 0}|${Array.isArray(c.tags) ? c.tags.join(',') : ''}|${(c.img || '').length}`).join('||');
     }
 
@@ -4459,47 +4823,72 @@
       return list.map(f => `${f.name || ''}|${f.msg || ''}|${f.fullDateNote || ''}|${Array.isArray(f.replies) ? f.replies.length : 0}`).join('||');
     }
 
+    function updateLikeBadgesInDom(idx, likesCount) {
+      const isLiked = !!localStorage.getItem('cali_liked_' + (dossiers[idx] && dossiers[idx].code) + '_' + (dossiers[idx] && dossiers[idx].name));
+      document.querySelectorAll(`.stamp-like-btn[data-like-idx="${idx}"]`).forEach(btn => {
+        btn.classList.toggle('liked', isLiked);
+        const span = btn.querySelector('span');
+        if (span) span.innerText = String(likesCount || 0);
+      });
+      document.querySelectorAll(`.winter-heart-vote-btn[data-rank-like-idx="${idx}"]`).forEach(btn => {
+        btn.classList.toggle('liked', isLiked);
+        const spans = btn.querySelectorAll('span');
+        if (spans[0]) spans[0].innerText = isLiked ? '♥' : '♡';
+        if (spans[1]) spans[1].innerText = String(likesCount || 0);
+      });
+    }
+
     function applyVaultData(vault) {
       if (!vault || typeof vault !== 'object') return;
       const nextCases = vault.cases ? (Array.isArray(vault.cases) ? vault.cases : Object.values(vault.cases)) : [];
       const nextFeedbacks = vault.feedbacks ? (Array.isArray(vault.feedbacks) ? vault.feedbacks : Object.values(vault.feedbacks)) : [];
 
-      const nextCasesSig = computeCasesSignature(nextCases);
+      const nextStructSig = computeCasesStructureSignature(nextCases);
+      const nextFullSig = computeCasesFullSignature(nextCases);
       const nextFeedbacksSig = computeFeedbacksSignature(nextFeedbacks);
-      const casesChanged = nextCasesSig !== lastCasesSignature;
+
+      const casesStructureChanged = nextStructSig !== lastCasesStructureSignature;
+      const casesFullChanged = nextFullSig !== lastCasesFullSignature;
       const feedbacksChanged = nextFeedbacksSig !== lastFeedbacksSignature;
 
       dossiers = nextCases;
       feedbacks = nextFeedbacks;
-      lastCasesSignature = nextCasesSig;
+      lastCasesStructureSignature = nextStructSig;
+      lastCasesFullSignature = nextFullSig;
       lastFeedbacksSignature = nextFeedbacksSig;
 
       if (vault.registeredIdentities && typeof vault.registeredIdentities === 'object') {
         registeredIdentities = { ...registeredIdentities, ...vault.registeredIdentities };
-        safeSetStorage('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
+        deferStorageWrite('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
       }
       if (vault.discordLinks && typeof vault.discordLinks === 'object') {
         discordLinks = {
           serverDiscord: vault.discordLinks.serverDiscord || discordLinks.serverDiscord,
           discordTed: vault.discordLinks.discordTed || discordLinks.discordTed
         };
-        safeSetStorage('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
+        deferStorageWrite('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
         applyDiscordLinksToUI();
       }
       if (typeof vault.customBackground === 'string') {
         applyWebBackgroundToUI(vault.customBackground);
       }
-      safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
-      safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+      deferStorageWrite(MASTER_KEY, JSON.stringify(dossiers));
+      deferStorageWrite('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
       applySearchFilter(false);
 
       const boardEl = document.getElementById('board-main');
       if (boardEl && boardEl.style.display === 'block') {
-        if (casesChanged) renderCurrentView();
+        if (casesStructureChanged) {
+          renderCurrentView();
+        } else if (casesFullChanged) {
+          dossiers.forEach((c, idx) => updateLikeBadgesInDom(idx, c.likes || 0));
+        }
         if (feedbacksChanged) renderFeedbacks();
       }
       const rankModalEl = document.getElementById('husband-rank-modal');
-      if (rankModalEl && rankModalEl.style.display === 'flex' && casesChanged) renderHusbandRanking();
+      if (rankModalEl && rankModalEl.style.display === 'flex' && casesFullChanged) {
+        renderHusbandRanking();
+      }
       syncIdentityUI();
     }
 
@@ -4531,7 +4920,22 @@
         sseInstance.addEventListener('put', (e) => {
           try {
             const streamData = safeParseJSON(e.data, null);
-            if (streamData && streamData.path === '/' && streamData.data) {
+            if (!streamData || !streamData.path) return;
+
+            // Cập nhật riêng nhánh /cases/{idx}/likes mà không dựng lại toàn bộ tường thẻ
+            const likeMatch = streamData.path.match(/^\/cases\/(\d+)\/likes$/);
+            if (likeMatch) {
+              const cIdx = Number(likeMatch[1]);
+              if (dossiers[cIdx] && typeof streamData.data === 'number') {
+                dossiers[cIdx].likes = streamData.data;
+                lastCasesFullSignature = computeCasesFullSignature(dossiers);
+                updateLikeBadgesInDom(cIdx, streamData.data);
+                deferStorageWrite(MASTER_KEY, JSON.stringify(dossiers));
+              }
+              return;
+            }
+
+            if (streamData.path === '/' && streamData.data) {
               applyVaultData(streamData.data);
             }
           } catch(err){}
@@ -4540,8 +4944,51 @@
       } catch(e){}
     }
 
+    async function pushLikesToFirebase(idx, likesValue) {
+      lastCasesFullSignature = computeCasesFullSignature(dossiers);
+      try {
+        await fetch(`${FIREBASE_DB_URL}/california_vault/cases/${idx}/likes.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Number(likesValue || 0))
+        });
+      } catch (err) {}
+    }
+
+    async function pushFeedbacksToFirebase() {
+      lastFeedbacksSignature = computeFeedbacksSignature(feedbacks);
+      try {
+        await fetch(`${FIREBASE_DB_URL}/california_vault/feedbacks.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(feedbacks)
+        });
+      } catch (err) {}
+    }
+
+    async function pushDiscordLinksToFirebase() {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/california_vault/discordLinks.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(discordLinks)
+        });
+      } catch (err) {}
+    }
+
+    async function pushBackgroundToFirebase() {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/california_vault/customBackground.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(customWebBackground)
+        });
+      } catch (err) {}
+    }
+
     async function pushMasterVaultToFirebase() {
-      lastCasesSignature = computeCasesSignature(dossiers);
+      lastCasesStructureSignature = computeCasesStructureSignature(dossiers);
+      lastCasesFullSignature = computeCasesFullSignature(dossiers);
       lastFeedbacksSignature = computeFeedbacksSignature(feedbacks);
       try {
         const payload = {
@@ -4560,7 +5007,7 @@
       } catch (err) {}
     }
 
-    /* ================= MÀN HÌNH LOADING: ĐỢI WEB & DỮ LIỆU SẴN SÀNG -> 100% -> TAN BIẾN CHO BẤM 18+ ================= */
+    /* ================= MÀN HÌNH LOADING ================= */
     const snowPreloader = document.getElementById('snow-preloader');
     const snowProgressFill = document.getElementById('snow-progress-fill');
     const snowLoaderPercent = document.getElementById('snow-loader-percent');
@@ -4632,7 +5079,7 @@
 
     runSnowBootLoader();
 
-    /* ================= 4. CHUYỂN CẢNH CHỐNG LAG KHI ẤN ĐỒNG Ý, ĐÓNG DẤU & CUỘN LÁ THƯ ================= */
+    /* ================= 4. CHUYỂN CẢNH CỔNG 18+, THƯ & CON DẤU ================= */
     const gate18 = document.getElementById('gate-18');
     const btnPassGate = document.getElementById('btn-pass-gate');
     const letterScreen = document.getElementById('letter-screen');
@@ -4648,6 +5095,7 @@
         isSceneTransitioning = true;
 
         stopGateBlizzardImmediate();
+        stopCharWallLoop();
         if (masterAnimId) {
           cancelAnimationFrame(masterAnimId);
           masterAnimId = null;
@@ -4709,6 +5157,7 @@
           requestAnimationFrame(() => {
             if (letterScreen) letterScreen.classList.add('letter-exiting');
             if (boardMain) boardMain.classList.add('board-revealed');
+            resizeCharWallCanvas();
           });
 
           setTimeout(() => {
@@ -4767,14 +5216,29 @@
       });
     }
 
-    /* ================= 6. VẼ BẢNG HỒ SƠ NHÂN VẬT MỀM MẠI, TRONG MỜ & LUNG LINH ================= */
+    /* ================= 6. VẼ BẢNG HỒ SƠ NHÂN VẬT (KHÔNG XÓA CANVAS GIÓ TUYẾT NỀN) ================= */
     const casesWall = document.getElementById('cases-wall');
+
+    function clearCardNodesExceptWallCanvas() {
+      if (!casesWall) return;
+      const children = Array.from(casesWall.children);
+      for (let i = 0; i < children.length; i++) {
+        if (children[i].id !== 'char-wall-blizzard-canvas') {
+          casesWall.removeChild(children[i]);
+        }
+      }
+    }
 
     function renderCasesWall(itemsToRender, globalOffset) {
       if (!casesWall) return;
-      casesWall.innerHTML = "";
+      clearCardNodesExceptWallCanvas();
+
       if (itemsToRender.length === 0) {
-        casesWall.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 40px 0; text-shadow: 0 2px 8px rgba(0,0,0,0.75);">[ CHƯA CÓ HỒ SƠ NÀO ĐƯỢC LƯU TRỮ TRÊN FIREBASE ]</div>`;
+        const emptyNode = document.createElement('div');
+        emptyNode.style.cssText = "grid-column: 1 / -1; text-align: center; color: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 40px 0; text-shadow: 0 2px 8px rgba(0,0,0,0.75);";
+        emptyNode.innerText = "[ CHƯA CÓ HỒ SƠ NÀO ĐƯỢC LƯU TRỮ TRÊN FIREBASE ]";
+        casesWall.appendChild(emptyNode);
+        requestAnimationFrame(resizeCharWallCanvas);
         return;
       }
 
@@ -4810,10 +5274,10 @@
             <div class="polaroid-title">${escapeHtml(item.name)}</div>
             <div class="polaroid-meta">
               <span>MÃ: ${escapeHtml(item.code)}</span>
-              <div class="stamp-like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLikeChar(${actualIdx}, event)">
+              <button type="button" class="stamp-like-btn ${isLiked ? 'liked' : ''}" data-like-idx="${actualIdx}" onclick="toggleLikeChar(${actualIdx}, event)">
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 <span>${item.likes || 0}</span>
-              </div>
+              </button>
             </div>
 
             <div class="polaroid-tags-strip">${tagsHtml}</div>
@@ -4838,9 +5302,13 @@
       });
 
       casesWall.appendChild(fragment);
+      requestAnimationFrame(() => {
+        resizeCharWallCanvas();
+        ensureCharWallLoop();
+      });
     }
 
-    /* ================= HUSBAND(RANK) GIỮ NGUYÊN BẢNG & HIỆU ỨNG RIÊNG HẠNG 1, 2, 3 ================= */
+    /* ================= HUSBAND(RANK) ================= */
     const husbandRankModal = document.getElementById('husband-rank-modal');
     const navBtnHusbandRank = document.getElementById('nav-btn-husband-rank');
     const btnCloseHusbandRank = document.getElementById('btn-close-husband-rank');
@@ -4882,8 +5350,8 @@
               <div class="winter-rank-name">${escapeHtml(entry.item.name)}</div>
               <div class="winter-rank-sub">MÃ: ${escapeHtml(entry.item.code)} • ${escapeHtml(tagSummary)}</div>
             </div>
-            <button type="button" class="winter-heart-vote-btn ${isLiked ? 'liked' : ''}" onclick="toggleLikeChar(${entry.idx}, event)" title="Bầu chọn cho nhân vật">
-              <span>${isLiked ? '♥' : '♡'}</span>
+            <button type="button" class="winter-heart-vote-btn ${isLiked ? 'liked' : ''}" data-rank-like-idx="${entry.idx}" onclick="toggleLikeChar(${entry.idx}, event)" title="Bầu chọn cho nhân vật">
+              <span class="winter-heart-icon">${isLiked ? '♥' : '♡'}</span>
               <span>${entry.likes}</span>
             </button>
           </div>
@@ -4897,6 +5365,7 @@
       if (husbandRankModal) husbandRankModal.style.display = 'none';
       stopRankVortex();
       inspectDossier(target);
+      ensureMasterLoop();
     };
 
     let rankClosingLock = false;
@@ -4910,6 +5379,7 @@
       playMechClickSound();
       if (husbandRankModal) husbandRankModal.style.display = 'none';
       stopRankVortex();
+      ensureMasterLoop();
       setTimeout(() => { rankClosingLock = false; }, 120);
     }
 
@@ -4951,24 +5421,77 @@
       await pushMasterVaultToFirebase();
     };
 
+    function triggerHeartElasticAnimation(btnEl, isRankBtn = false) {
+      if (!btnEl) return;
+      btnEl.classList.remove('heart-popping');
+      const targetAnimEl = isRankBtn ? btnEl.querySelector('.winter-heart-icon') : btnEl.querySelector('svg');
+      if (targetAnimEl) void targetAnimEl.offsetWidth;
+      btnEl.classList.add('heart-popping');
+      setTimeout(() => {
+        btnEl.classList.remove('heart-popping');
+      }, 440);
+    }
+
+    /* ================= FIX NÚT TIM: ZERO RE-RENDER + ĐÀN HỒI + VĂNG TUYẾT + PUT NHÁNH LIKES ================= */
     window.toggleLikeChar = function(idx, event) {
-      event.stopPropagation();
+      if (event) event.stopPropagation();
       playMechClickSound();
       const item = dossiers[idx];
       if (!item) return;
+
       const key = 'cali_liked_' + item.code + '_' + item.name;
-      if (!localStorage.getItem(key)) {
-        item.likes = (item.likes || 0) + 1;
+      const nowLiked = !localStorage.getItem(key);
+
+      if (nowLiked) {
+        item.likes = (Number(item.likes) || 0) + 1;
         safeSetStorage(key, 'true');
-        if (event && event.clientX) spawnTouchSparkle(event.clientX, event.clientY, 5);
       } else {
-        item.likes = Math.max(0, (item.likes || 1) - 1);
+        item.likes = Math.max(0, (Number(item.likes) || 1) - 1);
         localStorage.removeItem(key);
       }
-      safeSetStorage(MASTER_KEY, JSON.stringify(dossiers));
-      renderCurrentView();
-      if (husbandRankModal && husbandRankModal.style.display === 'flex') renderHusbandRanking();
-      pushMasterVaultToFirebase();
+
+      // 1. Cập nhật DOM tại chỗ (tuyệt đối không chạm casesWall.innerHTML)
+      const clickedBtn = (event && event.currentTarget && event.currentTarget.closest)
+        ? (event.currentTarget.closest('.stamp-like-btn, .winter-heart-vote-btn') || event.currentTarget)
+        : null;
+
+      document.querySelectorAll(`.stamp-like-btn[data-like-idx="${idx}"]`).forEach(btn => {
+        btn.classList.toggle('liked', nowLiked);
+        const span = btn.querySelector('span');
+        if (span) span.innerText = String(item.likes);
+        if (btn === clickedBtn || (!clickedBtn && nowLiked)) {
+          triggerHeartElasticAnimation(btn, false);
+        }
+      });
+
+      document.querySelectorAll(`.winter-heart-vote-btn[data-rank-like-idx="${idx}"]`).forEach(btn => {
+        btn.classList.toggle('liked', nowLiked);
+        const spans = btn.querySelectorAll('span');
+        if (spans[0]) spans[0].innerText = nowLiked ? '♥' : '♡';
+        if (spans[1]) spans[1].innerText = String(item.likes);
+        if (btn === clickedBtn || (!clickedBtn && nowLiked)) {
+          triggerHeartElasticAnimation(btn, true);
+        }
+      });
+
+      // 2. Văng 14 hạt bông tuyết 6 cánh + hạt sáng tại đúng tọa độ nút tim
+      let burstX = latestSpotX;
+      let burstY = latestSpotY;
+      if (clickedBtn && clickedBtn.getBoundingClientRect) {
+        const rect = clickedBtn.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          burstX = rect.left + rect.width * 0.5;
+          burstY = rect.top + rect.height * 0.5;
+        }
+      } else if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+        burstX = event.clientX;
+        burstY = event.clientY;
+      }
+      spawnHeartBurstAtCoords(burstX, burstY);
+
+      // 3. Hoãn ghi localStorage ra sau khung hình hiện tại & PUT đúng nhánh /cases/${idx}/likes.json
+      deferStorageWrite(MASTER_KEY, JSON.stringify(dossiers));
+      pushLikesToFirebase(idx, item.likes);
     };
 
     const caseSearchInput = document.getElementById('case-search-input');
@@ -5010,6 +5533,7 @@
       btnCloseInspect.addEventListener('click', () => {
         playMechClickSound();
         if (inspectModal) inspectModal.style.display = 'none';
+        ensureMasterLoop();
       });
     }
 
@@ -5059,6 +5583,7 @@
       btnClosePlot.addEventListener('click', () => {
         playMechClickSound();
         if (plotDossierModal) plotDossierModal.style.display = 'none';
+        ensureMasterLoop();
       });
     }
 
@@ -5244,6 +5769,11 @@
       return `${dd}/${mm}/${yyyy} • ${timeStr}`;
     }
 
+    function isCustodianName(name, isAdmin) {
+      const lower = String(name || "").toLowerCase().trim();
+      return !!isAdmin || lower === 'ted' || lower === 'đặc vụ ted';
+    }
+
     function renderFeedbacks() {
       if (!feedbackChatList) return;
       if (feedbacks.length === 0) {
@@ -5260,6 +5790,7 @@
         const replies = Array.isArray(f.replies) ? f.replies : [];
         const mainDateNote = formatCommentDateNote(f);
         const mainBodyHtml = formatTruncatedCommentHtml(f.msg, `m_${idx}`);
+        const mainIsCustodian = isCustodianName(f.name, f.isAdmin);
 
         const repliesHtml = replies.length > 0 ? `
           <div class="comment-replies-list">
@@ -5267,14 +5798,15 @@
               const rAvt = getAvatarForAuthor(r.name);
               const rDateNote = formatCommentDateNote(r);
               const replyBodyHtml = formatTruncatedCommentHtml(r.msg, `r_${idx}_${rIdx}`);
+              const rIsCustodian = isCustodianName(r.name, r.isAdmin);
               return `
                 <div class="comment-reply-item">
                   <img src="${rAvt}" class="discord-avatar-img sm" alt="${escapeHtml(r.name)}">
                   <div class="discord-msg-content">
                     <div class="discord-author-line">
                       <div class="author-name-tag">
-                        <span class="author-name">${escapeHtml(r.name)}</span>
-                        ${r.isAdmin ? `<span class="author-badge">CUSTODIAN</span>` : ''}
+                        <span class="author-name ${rIsCustodian ? 'custodian-name' : ''}">${escapeHtml(r.name)}</span>
+                        ${rIsCustodian ? `<span class="author-badge">CUSTODIAN</span>` : ''}
                       </div>
                       <div style="display:flex; align-items:center;">
                         <span class="msg-date-note">${escapeHtml(rDateNote)}</span>
@@ -5303,8 +5835,8 @@
               <div class="discord-msg-content">
                 <div class="discord-author-line">
                   <div class="author-name-tag">
-                    <span class="author-name">${escapeHtml(f.name)}</span>
-                    ${f.isAdmin ? `<span class="author-badge">CUSTODIAN</span>` : ''}
+                    <span class="author-name ${mainIsCustodian ? 'custodian-name' : ''}">${escapeHtml(f.name)}</span>
+                    ${mainIsCustodian ? `<span class="author-badge">CUSTODIAN</span>` : ''}
                   </div>
                   <div style="display:flex; align-items:center;">
                     <span class="msg-date-note">${escapeHtml(mainDateNote)}</span>
@@ -5396,10 +5928,11 @@
         });
 
         activeReplyIdx = null;
-        safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+        deferStorageWrite('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
         renderFeedbacks();
         playMechClickSound();
-        await pushMasterVaultToFirebase();
+        if (clientIpAddress === "unknown-ip") fetchClientIp();
+        await pushFeedbacksToFirebase();
       } finally {
         isSendingReply = false;
         if (sendEl) sendEl.disabled = false;
@@ -5414,10 +5947,10 @@
       if (confirm("Đặc vụ Ted muốn xoá vĩnh viễn câu trả lời này?")) {
         if (feedbacks[msgIdx] && Array.isArray(feedbacks[msgIdx].replies)) {
           feedbacks[msgIdx].replies.splice(replyIdx, 1);
-          safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+          deferStorageWrite('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
           renderFeedbacks();
           playMechClickSound();
-          pushMasterVaultToFirebase();
+          pushFeedbacksToFirebase();
         }
       }
     };
@@ -5429,10 +5962,10 @@
       }
       if (confirm("Đặc vụ Ted muốn xoá vĩnh viễn phản hồi này?")) {
         feedbacks.splice(idx, 1);
-        safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+        deferStorageWrite('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
         renderFeedbacks();
         playMechClickSound();
-        pushMasterVaultToFirebase();
+        pushFeedbacksToFirebase();
       }
     };
 
@@ -5463,6 +5996,7 @@
       btnCloseFeedback.addEventListener('click', () => {
         playMechClickSound();
         if (feedbackModal) feedbackModal.style.display = 'none';
+        ensureMasterLoop();
       });
     }
 
@@ -5475,7 +6009,6 @@
         const inputName = nameEl ? nameEl.value.trim() : "";
         const msg = msgEl ? msgEl.value.trim() : "";
 
-        await fetchClientIp();
         let idRec = getLockedIdentityRecord();
 
         if (!idRec) {
@@ -5507,7 +6040,7 @@
             const ipKey = "ip_" + sanitizeKey(clientIpAddress);
             registeredIdentities[ipKey] = identityObj;
           }
-          safeSetStorage('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
+          deferStorageWrite('TED_REGISTERED_IDENTITIES', JSON.stringify(registeredIdentities));
           syncIdentityUI();
         }
 
@@ -5547,12 +6080,14 @@
           };
 
           feedbacks.push(newFb);
-          safeSetStorage('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
+          deferStorageWrite('TED_PERMANENT_FEEDBACKS', JSON.stringify(feedbacks));
           renderFeedbacks();
           if (feedbackModal) feedbackModal.style.display = 'none';
           if (msgEl) msgEl.value = "";
           playMechClickSound();
-          await pushMasterVaultToFirebase();
+          ensureMasterLoop();
+          if (clientIpAddress === "unknown-ip") fetchClientIp();
+          await pushFeedbacksToFirebase();
         } finally {
           isSendingFeedback = false;
           btnSendFeedback.disabled = false;
@@ -5560,7 +6095,7 @@
       });
     }
 
-    /* ================= 11. CÔNG TẮC ĐỘC QUYỀN GIỮA ĐÈN TRẦN & ĐÈN UV ================= */
+    /* ================= 11. CÔNG TẮC ĐÈN TRẦN, ĐÈN UV & TED ================= */
     const authOverlay = document.getElementById('auth-overlay');
     const btnOpenTerminal = document.getElementById('btn-open-terminal');
     const btnCloseAuth = document.getElementById('btn-close-auth');
@@ -5612,6 +6147,7 @@
       btnCloseAuth.addEventListener('click', () => {
         playMechClickSound();
         if (authOverlay) authOverlay.style.display = 'none';
+        ensureMasterLoop();
       });
     }
 
@@ -5640,6 +6176,7 @@
           }
           renderCurrentView();
           renderFeedbacks();
+          ensureMasterLoop();
         } else {
           if (authAlertBox) {
             authAlertBox.style.display = 'block';
@@ -5666,7 +6203,7 @@
         compressImageHighRes(bgFileInput.files[0], async function(newBgBase64) {
           try {
             applyWebBackgroundToUI(newBgBase64);
-            await pushMasterVaultToFirebase();
+            await pushBackgroundToFirebase();
             playStampImpactSound();
             alert("ĐÃ GHI ĐÈ & LƯU BACKGROUND MỚI LÊN FIREBASE!");
             bgFileInput.value = "";
@@ -5698,7 +6235,7 @@
           safeSetStorage('TED_DISCORD_LINKS', JSON.stringify(discordLinks));
           applyDiscordLinksToUI();
           playStampImpactSound();
-          await pushMasterVaultToFirebase();
+          await pushDiscordLinksToFirebase();
           alert("ĐÃ CẬP NHẬT LINK SEVER DISCORD & DISCORD TED LÊN FIREBASE!");
         } finally {
           isSavingDiscordLinks = false;
@@ -5735,6 +6272,7 @@
       btnCloseEdit.addEventListener('click', () => {
         playMechClickSound();
         if (editModal) editModal.style.display = 'none';
+        ensureMasterLoop();
       });
     }
 
@@ -5781,6 +6319,7 @@
             renderCurrentView();
             if (editModal) editModal.style.display = 'none';
             playStampImpactSound();
+            ensureMasterLoop();
             await pushMasterVaultToFirebase();
             alert("ĐÃ CẬP NHẬT HỒ SƠ VÀO FIREBASE VĨNH VIỄN!");
           } finally {
@@ -5905,14 +6444,19 @@
         closeHusbandRankModal(e);
       } else if (plotDossierModal && plotDossierModal.style.display === 'flex') {
         plotDossierModal.style.display = 'none';
+        ensureMasterLoop();
       } else if (editModal && editModal.style.display === 'flex') {
         editModal.style.display = 'none';
+        ensureMasterLoop();
       } else if (feedbackModal && feedbackModal.style.display === 'flex') {
         feedbackModal.style.display = 'none';
+        ensureMasterLoop();
       } else if (inspectModal && inspectModal.style.display === 'flex') {
         inspectModal.style.display = 'none';
+        ensureMasterLoop();
       } else if (authOverlay && authOverlay.style.display === 'flex') {
         authOverlay.style.display = 'none';
+        ensureMasterLoop();
       }
     });
   </script>
