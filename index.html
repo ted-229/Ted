@@ -58,19 +58,20 @@
       touch-action: pan-y;
     }
 
-    /* ================= MÀN HÌNH LOADING HOA TUYẾT XINH TRƯỚC 18+ ================= */
+    /* ================= MÀN HÌNH LOADING HOA TUYẾT CHỜ WEB SẴN SÀNG ================= */
     #snow-preloader {
       position: fixed;
       inset: 0;
-      z-index: 300;
+      z-index: 450;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 22px;
       background:
-        radial-gradient(circle at 50% 24%, rgba(220, 246, 255, 0.24) 0%, rgba(255, 165, 206, 0.16) 46%, rgba(12, 10, 24, 0.78) 100%);
-      transition: opacity 0.45s var(--ease-luxury), transform 0.45s var(--ease-luxury);
+        radial-gradient(circle at 50% 24%, rgba(220, 246, 255, 0.24) 0%, rgba(255, 165, 206, 0.16) 46%, rgba(12, 10, 24, 0.82) 100%);
+      transition: opacity 0.42s var(--ease-luxury), transform 0.42s var(--ease-luxury);
       contain: layout style paint;
+      pointer-events: auto;
     }
 
     #snow-preloader.preloader-done {
@@ -89,10 +90,10 @@
       background:
         radial-gradient(circle at 50% 0%, rgba(235, 250, 255, 0.32), transparent 64%),
         radial-gradient(circle at 80% 90%, rgba(255, 165, 208, 0.22), transparent 70%),
-        linear-gradient(160deg, rgba(220, 242, 255, 0.22), rgba(255, 200, 226, 0.14), rgba(18, 16, 34, 0.56));
-      border: 1.2px solid rgba(255, 248, 252, 0.72);
+        linear-gradient(160deg, rgba(220, 242, 255, 0.24), rgba(255, 200, 226, 0.16), rgba(18, 16, 34, 0.68));
+      border: 1.2px solid rgba(255, 248, 252, 0.76);
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.38),
+        0 18px 42px rgba(0, 0, 0, 0.42),
         0 0 30px rgba(210, 244, 255, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
@@ -144,7 +145,7 @@
       letter-spacing: 1.4px;
       color: #fff2f8;
       margin-bottom: 4px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.6), 0 0 12px rgba(255, 185, 218, 0.65);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.65), 0 0 12px rgba(255, 185, 218, 0.65);
     }
 
     .snow-loader-title {
@@ -154,7 +155,7 @@
       letter-spacing: 1px;
       color: #ffffff;
       margin-bottom: 6px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65), 0 0 18px rgba(215, 244, 255, 0.5);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 0 18px rgba(215, 244, 255, 0.5);
     }
 
     .snow-loader-status {
@@ -164,7 +165,7 @@
       color: #eaf7ff;
       margin-bottom: 14px;
       min-height: 16px;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.75);
     }
 
     .snow-progress-track {
@@ -183,7 +184,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #cceeff 0%, #fff4fa 52%, #ff9ec6 100%);
       box-shadow: 0 0 14px rgba(220, 246, 255, 0.85);
-      transition: width 0.2s var(--ease-luxury);
+      transition: width 0.16s var(--ease-luxury);
     }
 
     .snow-loader-percent {
@@ -193,7 +194,7 @@
       font-weight: 700;
       color: #ffe2ef;
       letter-spacing: 1.5px;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.75);
     }
 
     /* Nền cố định tách lớp GPU riêng */
@@ -1459,7 +1460,7 @@
     .btn-card-order:hover { background: #dff3ff; color: #0b101d; }
     .btn-card-del { background: rgba(160, 20, 52, 0.78); border-color: rgba(255, 165, 195, 0.55); }
 
-    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) GIỮ NGUYÊN NỀN & CÓ HIỆU ỨNG RIÊNG HẠNG 1, 2, 3 ================= */
+    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) GIỮ NGUYÊN BẢNG & HIỆU ỨNG RIÊNG HẠNG 1, 2, 3 ================= */
     #husband-rank-modal {
       position: fixed;
       inset: 0;
@@ -1646,7 +1647,7 @@
       100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 34px rgba(255, 228, 145, 0.72), 0 0 22px rgba(255, 185, 224, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
     }
 
-    /* Hiệu ứng riêng trong khung HẠNG 2: Ánh bạc sương băng & ngọc lam */
+    /* Hiệu ứng riêng trong khung HẠNG 2 */
     .winter-rank-card.rank-crown-2 {
       border: 1.5px solid #d4f3ff;
       background:
@@ -1671,7 +1672,7 @@
       pointer-events: none;
     }
 
-    /* Hiệu ứng riêng trong khung HẠNG 3: Ánh hồng sương đông & tím băng */
+    /* Hiệu ứng riêng trong khung HẠNG 3 */
     .winter-rank-card.rank-crown-3 {
       border: 1.5px solid #ffcce4;
       background:
@@ -1995,7 +1996,6 @@
       border-radius: 999px;
     }
 
-    /* Ngày tháng năm không bo khung, mix màu xanh băng & hồng sương mềm mại */
     .msg-date-note {
       display: inline;
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -2529,7 +2529,7 @@
 </head>
 <body>
 
-  <!-- MÀN HÌNH LOADING HOA TUYẾT XINH TRƯỚC MÀN 18+ -->
+  <!-- MÀN HÌNH LOADING HOA TUYẾT CHỜ WEB SẴN SÀNG TRƯỚC KHI BẤM ĐỒNG Ý -->
   <div id="snow-preloader">
     <div class="snow-loader-card">
       <div class="snow-loader-ring">
@@ -2537,7 +2537,7 @@
       </div>
       <div class="snow-loader-eyebrow">✦ Winter Frost Archive ✦</div>
       <div class="snow-loader-title">Đang dệt bông tuyết</div>
-      <div class="snow-loader-status" id="snow-loader-status">Đang nạp ảnh &amp; sương băng...</div>
+      <div class="snow-loader-status" id="snow-loader-status">Đang chuẩn bị dữ liệu &amp; giao diện...</div>
       <div class="snow-progress-track">
         <div class="snow-progress-fill" id="snow-progress-fill"></div>
       </div>
@@ -2573,7 +2573,7 @@
   <!-- CANVAS HỢP NHẤT: GIÓ LỐC TUYẾT + SAO BĂNG + TINH LINH BAY + VỆT SÁNG & GỢN SÁNG BAY -->
   <canvas id="ambient-master-canvas"></canvas>
 
-  <!-- ================= NÚT ĐÈN, NHẠC, TED, XÓA CACHE TRONG MỜ MỀM MẠI ================= -->
+  <!-- ================= NÚT ĐÈN, NHẠC, TED, XÓA CACHE: TRONG MỜ MỀM MẠI ================= -->
   <div class="top-switchboard">
     <div class="tactical-btn" id="btn-clean-cache" title="Xoá bộ nhớ cache tạm & làm nhẹ trang">
       <span>clean cache</span>
@@ -3932,13 +3932,21 @@
     }
 
     async function syncFromFirebase() {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 1400) : null;
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/california_vault.json`);
+        const res = await fetch(
+          `${FIREBASE_DB_URL}/california_vault.json`,
+          controller ? { signal: controller.signal } : undefined
+        );
         if (res.ok) {
           const vault = await res.json();
           applyVaultData(vault);
         }
-      } catch (err) {}
+      } catch (err) {
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
     let sseInstance = null;
@@ -3956,6 +3964,7 @@
             }
           } catch(err){}
         });
+        sseInstance.onerror = () => {};
       } catch(e){}
     }
 
@@ -3977,7 +3986,7 @@
       } catch (err) {}
     }
 
-    /* ================= MÀN HÌNH LOADING HOA TUYẾT ================= */
+    /* ================= MÀN HÌNH LOADING: ĐỢI WEB & DỮ LIỆU SẴN SÀNG -> 100% -> TAN BIẾN CHO BẤM 18+ ================= */
     const snowPreloader = document.getElementById('snow-preloader');
     const snowProgressFill = document.getElementById('snow-progress-fill');
     const snowLoaderPercent = document.getElementById('snow-loader-percent');
@@ -3990,54 +3999,46 @@
       if (statusText && snowLoaderStatus) snowLoaderStatus.innerText = statusText;
     }
 
-    function preloadSingleImage(src) {
-      return new Promise((resolve) => {
-        if (!src) return resolve();
-        const img = new Image();
-        img.decoding = 'async';
-        img.onload = () => resolve();
-        img.onerror = () => resolve();
-        img.src = src;
-      });
+    function waitDomAndFontsReady() {
+      const domReady = document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise((res) => window.addEventListener('load', res, { once: true }));
+      const fontsReady = (document.fonts && document.fonts.ready)
+        ? document.fonts.ready.catch(() => {})
+        : Promise.resolve();
+      return Promise.race([
+        Promise.all([domReady, fontsReady]),
+        new Promise((res) => setTimeout(res, 900))
+      ]);
     }
 
     async function runSnowBootLoader() {
-      setPreloaderProgress(15, "Đang gom sương tuyết & ảnh cổng...");
-      const bootImages = [
-        customWebBackground || '971ee68bc729f0a3eafda236ea0abd87.jpg',
-        'file_000000000fa0821183912277a9d4f3b9.png',
-        'file_00000000dbe482119b00b2a07378d76b.png',
-        '3db528aa495fc9bb744225717959df4397e2032afbaf3a16464bc99387664be6 (1).png',
-        'file_000000002b6c8209aa657cc551e48687.png'
-      ];
+      setPreloaderProgress(22, "Đang khởi tạo giao diện & bộ nhớ...");
+      await waitDomAndFontsReady();
 
-      let loadedCount = 0;
-      await Promise.all(bootImages.map(async (src) => {
-        await preloadSingleImage(src);
-        loadedCount++;
-        setPreloaderProgress(15 + (loadedCount / bootImages.length) * 42, "Đang tải lớp băng tuyết...");
-      }));
-
-      setPreloaderProgress(68, "Đang đồng bộ kho lưu trữ...");
+      setPreloaderProgress(58, "Đang đồng bộ dữ liệu Firebase...");
       await Promise.race([
         syncFromFirebase(),
-        new Promise((r) => setTimeout(r, 1100))
+        new Promise((res) => setTimeout(res, 1100))
       ]);
 
-      setPreloaderProgress(100, "Sẵn sàng bước vào cổng 18+");
+      setPreloaderProgress(86, "Đang tối ưu độ mượt cho trang...");
       initFirebaseStream();
+      await new Promise((res) => setTimeout(res, 110));
+
+      setPreloaderProgress(100, "Web đã sẵn sàng — mở cổng 18+");
+
+      await new Promise((res) => setTimeout(res, 140));
+      if (snowPreloader) snowPreloader.classList.add('preloader-done');
 
       setTimeout(() => {
-        if (snowPreloader) snowPreloader.classList.add('preloader-done');
-        setTimeout(() => {
-          isPreloadingBoot = false;
-          if (snowPreloader) {
-            snowPreloader.style.display = 'none';
-            snowPreloader.remove();
-          }
-          ensureMasterLoop();
-        }, 420);
-      }, 120);
+        isPreloadingBoot = false;
+        if (snowPreloader) {
+          snowPreloader.style.display = 'none';
+          snowPreloader.remove();
+        }
+        ensureMasterLoop();
+      }, 420);
     }
 
     runSnowBootLoader();
@@ -4052,7 +4053,7 @@
 
     btnPassGate.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (gateOpened) return;
+      if (isPreloadingBoot || gateOpened) return;
       gateOpened = true;
       isSceneTransitioning = true;
 
@@ -4508,8 +4509,13 @@
     let clientIpAddress = localStorage.getItem("TED_CLIENT_IP") || "unknown-ip";
 
     async function fetchClientIp() {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 1400) : null;
       try {
-        const res = await fetch("https://api.ipify.org?format=json");
+        const res = await fetch(
+          "https://api.ipify.org?format=json",
+          controller ? { signal: controller.signal } : undefined
+        );
         if (res.ok) {
           const data = await res.json();
           if (data && data.ip) {
@@ -4517,7 +4523,10 @@
             localStorage.setItem("TED_CLIENT_IP", clientIpAddress);
           }
         }
-      } catch (e) {}
+      } catch (e) {
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
       syncIdentityUI();
     }
     setTimeout(fetchClientIp, 1800);
