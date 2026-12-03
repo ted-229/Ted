@@ -345,7 +345,7 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* ================= NÚT ĐÈN, NHẠC, TED, XÓA CACHE: TRONG MỜ MỀM MẠI, KHÔNG ĐEN ĐẶC ================= */
+    /* ================= NÚT ĐÈN, NHẠC, TED, XÓA CACHE: TRONG MỜ MỀM MẠI ================= */
     .top-switchboard {
       position: fixed;
       top: 9px;
@@ -405,7 +405,7 @@
       box-shadow: 0 0 8px rgba(225, 246, 255, 0.95);
     }
 
-    /* ================= 1. RÈM CẢNH BÁO 18+ (CHỈ GIỮ BÃO TUYẾT NHẸ & NÚT ĐỒNG Ý MƯỢT, KHÔNG KHỰNG) ================= */
+    /* ================= 1. RÈM CẢNH BÁO 18+ (MƯỢT, KHÔNG KHỰNG) ================= */
     #gate-18 {
       position: fixed;
       inset: 0;
@@ -495,7 +495,7 @@
       transform: translate3d(-50%, -50%, 0) scale(0.94);
     }
 
-    /* ================= 2. BỨC THƯ HOÀNG GIA BĂNG GIÁ (CUỘN & ĐÓNG DẤU MƯỢT, KHÔNG RUNG LAG) ================= */
+    /* ================= 2. BỨC THƯ HOÀNG GIA BĂNG GIÁ (CUỘN & ĐÓNG DẤU MƯỢT) ================= */
     #letter-screen {
       position: fixed;
       inset: 0;
@@ -730,9 +730,9 @@
       font-style: italic;
       font-size: 1.08rem;
       letter-spacing: 2.4px;
-      color: #ffffff;
+      color: #d9f3ff;
       margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 16px rgba(220, 246, 255, 0.85), 0 0 14px rgba(255, 165, 208, 0.65);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78), 0 0 16px rgba(200, 242, 255, 0.85), 0 0 14px rgba(255, 165, 208, 0.65);
     }
 
     .brand-headline {
@@ -740,20 +740,20 @@
       font-weight: 700;
       font-size: clamp(2rem, 4.8vw, 2.9rem);
       letter-spacing: 1.5px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 52%, #ffd4e6 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #c8eeff 52%, #ffc6e0 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 5px;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 20px rgba(215, 244, 255, 0.55));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 20px rgba(215, 244, 255, 0.55));
     }
 
     .brand-sub {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.69rem;
-      color: #f2f8ff;
+      color: #ffd8e8;
       letter-spacing: 1.5px;
       margin-bottom: 14px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78);
     }
 
     /* ================= 4. KHUNG 3 NÚT ĐIỀU HƯỚNG: TRONG MỜ SƯƠNG TUYẾT & BO TRÒN MỀM ================= */
@@ -817,9 +817,9 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 8px;
       letter-spacing: 1.8px;
-      color: rgba(255, 250, 253, 0.95);
+      color: #bfeaff;
       text-align: center;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
     }
 
     .card-decoration {
@@ -865,9 +865,9 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 7.5px;
       letter-spacing: 1.5px;
-      color: rgba(242, 250, 255, 0.92);
+      color: #ffc4de;
       margin-bottom: 2px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
     }
 
     .card-content h3 {
@@ -877,7 +877,7 @@
       letter-spacing: 0.7px;
       line-height: 1.25;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 16px rgba(255, 185, 218, 0.75);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78), 0 0 16px rgba(205, 244, 255, 0.72);
     }
 
     .card-enter {
@@ -887,14 +887,14 @@
       gap: 5px;
       padding: 5px 11px;
       border-top: 1px solid rgba(255, 248, 252, 0.42);
-      color: #fff2f8;
+      color: #d8f3ff;
       font-family: 'JetBrains Mono', monospace;
       font-size: 8px;
       letter-spacing: 1px;
       margin-top: 5px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
     }
-    .card-enter b { font-size: 10.5px; font-weight: 700; }
+    .card-enter b { font-size: 10.5px; font-weight: 700; color: #ffe0ee; }
 
     .archive-card:hover, .archive-card.active {
       transform: translate3d(0, -3px, 0);
@@ -938,7 +938,7 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.45);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .search-input-field::placeholder { color: #eef7ff; }
+    .search-input-field::placeholder { color: #d6f1ff; }
     .search-input-field:focus {
       border-color: #ffffff;
       box-shadow: 0 0 22px rgba(255, 165, 208, 0.45), 0 0 16px rgba(215, 246, 255, 0.35);
@@ -949,7 +949,7 @@
       top: 50%;
       transform: translateY(-50%);
       font-size: 0.9rem;
-      color: #ffd0e4;
+      color: #ffc2de;
       pointer-events: none;
     }
 
@@ -966,7 +966,7 @@
     .page-nav-btn {
       background: linear-gradient(135deg, rgba(225, 244, 255, 0.2), rgba(255, 205, 230, 0.14), rgba(24, 20, 44, 0.46));
       border: 1.2px solid rgba(255, 248, 252, 0.68);
-      color: #ffffff;
+      color: #dff5ff;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
       padding: 6px 15px;
@@ -979,6 +979,7 @@
     .page-nav-btn:hover:not(:disabled) {
       transform: translate3d(0, -1px, 0);
       border-color: #ffffff;
+      color: #ffffff;
     }
     .page-nav-btn:active:not(:disabled) { transform: scale(0.95); }
     .page-nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
@@ -989,9 +990,9 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       font-weight: 700;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.75);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.78);
     }
-    .page-indicator-text span { color: #ffb8d6; }
+    .page-indicator-text span { color: #ffb8d8; }
 
     /* ================= KHUNG PAGE HƠI MỜ ẢO NHƯNG RÕ ẢNH & BO MỀM ================= */
     .ted-page-intro-card {
@@ -1041,7 +1042,6 @@
       opacity: 0.82;
     }
 
-    /* Lớp sương mờ ảo nhẹ để giữ rõ ảnh mà chữ vẫn đọc rõ */
     .ted-page-intro-card::before {
       content: "";
       position: absolute;
@@ -1070,11 +1070,11 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.6rem;
       letter-spacing: 2px;
-      color: #ffffff;
+      color: #c8eeff;
       text-transform: uppercase;
       margin-top: 8px;
       margin-bottom: 5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 12px rgba(215, 246, 255, 0.65);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88), 0 0 12px rgba(215, 246, 255, 0.65);
     }
 
     .intro-title {
@@ -1092,7 +1092,7 @@
       font-weight: 600;
       font-size: 1.06rem;
       line-height: 1.52;
-      color: #ffffff;
+      color: #ffe2ef;
       margin-bottom: 16px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88), 0 0 14px rgba(220, 246, 255, 0.55);
     }
@@ -1142,7 +1142,6 @@
       align-items: stretch;
     }
 
-    /* Trang trí sương tuyết & vầng sáng lung linh phía sau các khung nhân vật */
     .conspiracy-board-wall::before {
       content: "";
       position: absolute;
@@ -1197,7 +1196,6 @@
       overflow: hidden;
       isolation: isolate;
 
-      /* Trong mờ mùa đông sương tuyết, không bám nền đen đặc */
       background:
         radial-gradient(circle at 50% 0%, rgba(235, 250, 255, 0.34), transparent 58%),
         radial-gradient(circle at 88% 95%, rgba(255, 185, 222, 0.22), transparent 64%),
@@ -1216,7 +1214,6 @@
       touch-action: manipulation;
     }
 
-    /* Viền sương tuyết mềm mại bên trong từng khung char */
     .char-frost-card::before {
       content: "";
       position: absolute;
@@ -1227,7 +1224,6 @@
       z-index: 1;
     }
 
-    /* Sao tuyết lung linh ở góc khung char */
     .char-frost-card::after {
       content: "❄";
       position: absolute;
@@ -1318,25 +1314,25 @@
     .polaroid-title {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.24rem;
+      font-size: 1.26rem;
       line-height: 1.22;
       color: #ffffff;
       margin-bottom: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78), 0 0 14px rgba(220, 246, 255, 0.45);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82), 0 0 14px rgba(215, 246, 255, 0.55);
     }
 
     .polaroid-meta {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
-      color: #ffd6e8;
+      color: #c8eeff;
       letter-spacing: 0.5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.82);
     }
 
     .polaroid-tags-strip {
@@ -1358,13 +1354,13 @@
       border-radius: 999px;
       background: rgba(255, 248, 252, 0.16);
       border: 1px solid rgba(255, 248, 252, 0.44);
-      color: #ffffff;
+      color: #ffe2ef;
       letter-spacing: 0.3px;
       max-width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.72);
     }
 
     .stamp-like-btn {
@@ -1376,7 +1372,7 @@
       background: rgba(255, 248, 252, 0.16);
       border: 1px solid rgba(255, 248, 252, 0.44);
       cursor: pointer;
-      color: #ffffff;
+      color: #ffd6e8;
       font-size: 0.66rem;
       font-family: 'JetBrains Mono', monospace;
       transition: transform 0.16s var(--ease-luxury), color 0.16s ease, border-color 0.16s ease;
@@ -1408,7 +1404,7 @@
       padding: 6px 6px;
       text-decoration: none;
       border-radius: 999px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.72);
       transition: transform 0.16s var(--ease-luxury), background 0.16s, color 0.16s;
       cursor: pointer;
       touch-action: manipulation;
@@ -1416,17 +1412,17 @@
     .link-tag:hover { transform: translate3d(0, -1px, 0); background: #fff; color: #120c1c; text-shadow: none; }
     .link-tag:active { transform: scale(0.95); }
     .link-tag.plot-btn {
-      border-color: rgba(220, 246, 255, 0.85);
-      color: #ffffff;
-      background: rgba(205, 238, 255, 0.22);
+      border-color: rgba(210, 246, 255, 0.88);
+      color: #d8f3ff;
+      background: rgba(190, 235, 255, 0.22);
     }
     .link-tag.plot-btn:hover {
       background: #e8f7ff;
       color: #111624;
     }
     .link-tag.ggai {
-      border-color: rgba(255, 180, 215, 0.85);
-      color: #fff2f8;
+      border-color: rgba(255, 185, 220, 0.88);
+      color: #ffe2ef;
       background: rgba(255, 130, 180, 0.25);
     }
     .link-tag.ggai:hover {
@@ -1463,7 +1459,7 @@
     .btn-card-order:hover { background: #dff3ff; color: #0b101d; }
     .btn-card-del { background: rgba(160, 20, 52, 0.78); border-color: rgba(255, 165, 195, 0.55); }
 
-    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) PHA LÊ MÙA ĐÔNG TRONG MỜ ================= */
+    /* ================= BẢNG XẾP HẠNG HUSBAND(RANK) GIỮ NGUYÊN NỀN & CÓ HIỆU ỨNG RIÊNG HẠNG 1, 2, 3 ================= */
     #husband-rank-modal {
       position: fixed;
       inset: 0;
@@ -1588,25 +1584,27 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-size: 0.96rem;
-      color: #f4fbff;
+      color: #e6f6ff;
     }
 
     .winter-rank-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
     }
 
     .winter-rank-card {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 28px;
       background: linear-gradient(135deg, rgba(215, 244, 255, 0.16), rgba(24, 34, 62, 0.65));
       border: 1.2px solid rgba(245, 252, 255, 0.68);
       cursor: pointer;
-      transition: transform 0.18s var(--ease-luxury), border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s var(--ease-luxury), border-color 0.18s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
     }
 
@@ -1615,9 +1613,87 @@
       border-color: #ffffff;
     }
 
+    /* Hiệu ứng lộng lẫy riêng cho HẠNG 1 */
     .winter-rank-card.rank-crown-1 {
-      border-color: #ffffff;
-      background: linear-gradient(135deg, rgba(225, 248, 255, 0.28), rgba(255, 195, 224, 0.2), rgba(38, 56, 92, 0.72));
+      border: 1.8px solid #fff3b8;
+      background:
+        radial-gradient(circle at 18% 50%, rgba(255, 232, 148, 0.34), transparent 55%),
+        radial-gradient(circle at 82% 20%, rgba(210, 248, 255, 0.28), transparent 55%),
+        linear-gradient(135deg, rgba(255, 224, 130, 0.22), rgba(255, 165, 210, 0.18), rgba(32, 44, 82, 0.78));
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.38),
+        0 0 28px rgba(255, 224, 130, 0.52),
+        0 0 18px rgba(195, 244, 255, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      animation: rankOneAuraPulse 2.8s ease-in-out infinite alternate;
+    }
+
+    .winter-rank-card.rank-crown-1::before {
+      content: "✦ SOVEREIGN FROST • I ✦";
+      position: absolute;
+      top: 4px;
+      right: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 1.5px;
+      color: #fff2b2;
+      text-shadow: 0 0 10px rgba(255, 218, 110, 0.9);
+      pointer-events: none;
+    }
+
+    @keyframes rankOneAuraPulse {
+      0% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), 0 0 22px rgba(255, 224, 130, 0.45), 0 0 14px rgba(195, 244, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+      100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 34px rgba(255, 228, 145, 0.72), 0 0 22px rgba(255, 185, 224, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+    }
+
+    /* Hiệu ứng riêng trong khung HẠNG 2: Ánh bạc sương băng & ngọc lam */
+    .winter-rank-card.rank-crown-2 {
+      border: 1.5px solid #d4f3ff;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(175, 236, 255, 0.28), transparent 58%),
+        linear-gradient(135deg, rgba(185, 238, 255, 0.2), rgba(24, 38, 68, 0.74));
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.32),
+        0 0 20px rgba(165, 235, 255, 0.42),
+        inset 0 1px 0 rgba(235, 252, 255, 0.75);
+    }
+
+    .winter-rank-card.rank-crown-2::before {
+      content: "✧ SILVER FROST • II ✧";
+      position: absolute;
+      top: 4px;
+      right: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 1.4px;
+      color: #c8f0ff;
+      text-shadow: 0 0 8px rgba(165, 235, 255, 0.85);
+      pointer-events: none;
+    }
+
+    /* Hiệu ứng riêng trong khung HẠNG 3: Ánh hồng sương đông & tím băng */
+    .winter-rank-card.rank-crown-3 {
+      border: 1.5px solid #ffcce4;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255, 175, 215, 0.28), transparent 58%),
+        linear-gradient(135deg, rgba(255, 180, 218, 0.2), rgba(38, 24, 58, 0.74));
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.32),
+        0 0 20px rgba(255, 165, 210, 0.4),
+        inset 0 1px 0 rgba(255, 235, 246, 0.72);
+    }
+
+    .winter-rank-card.rank-crown-3::before {
+      content: "❄ ROSE CRYSTAL • III ❄";
+      position: absolute;
+      top: 4px;
+      right: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 1.4px;
+      color: #ffd2e8;
+      text-shadow: 0 0 8px rgba(255, 165, 210, 0.85);
+      pointer-events: none;
     }
 
     .winter-pos-pill {
@@ -1636,6 +1712,25 @@
       border: 1.2px solid rgba(245, 252, 255, 0.85);
     }
 
+    .winter-rank-card.rank-crown-1 .winter-pos-pill {
+      background: linear-gradient(145deg, rgba(255, 232, 145, 0.65), rgba(255, 175, 210, 0.45));
+      border-color: #fff6c9;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 222, 120, 0.8);
+    }
+
+    .winter-rank-card.rank-crown-2 .winter-pos-pill {
+      background: linear-gradient(145deg, rgba(165, 236, 255, 0.55), rgba(120, 195, 245, 0.38));
+      border-color: #e2f8ff;
+      box-shadow: 0 0 14px rgba(155, 232, 255, 0.65);
+    }
+
+    .winter-rank-card.rank-crown-3 .winter-pos-pill {
+      background: linear-gradient(145deg, rgba(255, 165, 210, 0.55), rgba(215, 130, 195, 0.38));
+      border-color: #ffe2f0;
+      box-shadow: 0 0 14px rgba(255, 155, 205, 0.65);
+    }
+
     .winter-rank-avatar {
       width: 56px;
       height: 68px;
@@ -1647,6 +1742,21 @@
       background: rgba(20, 28, 48, 0.55);
     }
 
+    .winter-rank-card.rank-crown-1 .winter-rank-avatar {
+      border-color: #fff2b2;
+      box-shadow: 0 0 16px rgba(255, 224, 130, 0.65);
+    }
+
+    .winter-rank-card.rank-crown-2 .winter-rank-avatar {
+      border-color: #d4f3ff;
+      box-shadow: 0 0 14px rgba(165, 235, 255, 0.55);
+    }
+
+    .winter-rank-card.rank-crown-3 .winter-rank-avatar {
+      border-color: #ffcce4;
+      box-shadow: 0 0 14px rgba(255, 165, 210, 0.55);
+    }
+
     .winter-rank-meta {
       flex: 1;
       min-width: 0;
@@ -1655,17 +1765,33 @@
     .winter-rank-name {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.36rem;
+      font-size: 1.38rem;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .winter-rank-card.rank-crown-1 .winter-rank-name {
+      color: #fff7cf;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 14px rgba(255, 224, 130, 0.75);
+    }
+
+    .winter-rank-card.rank-crown-2 .winter-rank-name {
+      color: #dff6ff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 12px rgba(165, 235, 255, 0.65);
+    }
+
+    .winter-rank-card.rank-crown-3 .winter-rank-name {
+      color: #ffe4f1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 12px rgba(255, 165, 210, 0.65);
     }
 
     .winter-rank-sub {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.64rem;
-      color: #f0faff;
+      color: #e6f6ff;
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -1694,7 +1820,7 @@
       border-color: #ffffff;
     }
 
-    /* ================= DIỄN ĐÀN PHẢN HỒI TRONG MỜ & BO MỀM ================= */
+    /* ================= DIỄN ĐÀN PHẢN HỒI TRONG MỜ, TEXT MIX MÀU RÕ & NGÀY THÁNG KHÔNG BO KHUNG ================= */
     .forum-winter-salon {
       width: min(100%, 640px);
       margin: 24px auto 0;
@@ -1740,14 +1866,14 @@
     .forum-heading {
       font-family: 'Cormorant Garamond', 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.34rem;
+      font-size: 1.36rem;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       letter-spacing: 0.6px;
       display: flex;
       align-items: center;
       gap: 6px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78), 0 0 14px rgba(255, 185, 218, 0.55);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 16px rgba(205, 244, 255, 0.72);
     }
 
     .soft-name-note {
@@ -1757,10 +1883,11 @@
       border-radius: 999px;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       letter-spacing: 0.4px;
-      color: #ffffff;
+      color: #d6f3ff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.82);
       background: linear-gradient(135deg, rgba(255, 248, 252, 0.18), rgba(215, 246, 255, 0.14));
       border: 1px solid rgba(255, 248, 252, 0.48);
       position: relative;
@@ -1768,7 +1895,7 @@
     }
 
     .btn-open-feedback-modal {
-      background: linear-gradient(135deg, rgba(255, 130, 180, 0.62), rgba(205, 50, 95, 0.68));
+      background: linear-gradient(135deg, rgba(255, 130, 180, 0.65), rgba(205, 50, 95, 0.72));
       border: 1.2px solid rgba(255, 245, 250, 0.88);
       color: #fff;
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -1786,8 +1913,8 @@
     .discord-messages-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 290px;
+      gap: 9px;
+      max-height: 310px;
       overflow-y: auto;
       padding-right: 3px;
       position: relative;
@@ -1800,21 +1927,22 @@
     .forum-empty-note {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.98rem;
-      color: #ffffff;
+      font-size: 1rem;
+      color: #e4f6ff;
       text-align: center;
       padding: 12px;
       line-height: 1.5;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.78);
     }
 
     .forum-post-card {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: linear-gradient(145deg, rgba(220, 242, 255, 0.14), rgba(255, 205, 230, 0.1), rgba(24, 20, 44, 0.46));
+      background: linear-gradient(145deg, rgba(220, 242, 255, 0.15), rgba(255, 205, 230, 0.1), rgba(24, 20, 44, 0.48));
       padding: 10px 13px;
       border-radius: 24px;
-      border: 1.1px solid rgba(255, 248, 252, 0.48);
+      border: 1.1px solid rgba(255, 248, 252, 0.5);
     }
 
     .discord-message-item {
@@ -1851,47 +1979,66 @@
     .author-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 700;
-      font-size: 1rem;
-      color: #fff;
+      font-size: 1.04rem;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 10px rgba(210, 246, 255, 0.55);
     }
     .author-badge {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background: rgba(255, 145, 190, 0.34);
       border: 1px solid rgba(255, 240, 248, 0.72);
-      color: #ffffff;
+      color: #ffe6f2;
       padding: 1px 9px;
       border-radius: 999px;
     }
 
+    /* Ngày tháng năm không bo khung, mix màu xanh băng & hồng sương mềm mại */
     .msg-date-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      display: inline;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: #ffffff;
-      background: rgba(215, 246, 255, 0.18);
-      border: 1px solid rgba(245, 252, 255, 0.45);
-      padding: 1px 9px;
-      border-radius: 999px;
+      color: #cdeeff;
+      background: none;
+      border: none;
+      padding: 0;
       letter-spacing: 0.3px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 8px rgba(255, 185, 222, 0.45);
     }
 
     .msg-body-text {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 0.98rem;
-      line-height: 1.46;
+      font-size: 1.02rem;
+      line-height: 1.48;
       color: #ffffff;
       word-break: break-word;
       padding: 7px 12px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(220, 242, 255, 0.14), rgba(28, 22, 48, 0.42));
-      border: 1px solid rgba(255, 248, 252, 0.32);
+      background: linear-gradient(135deg, rgba(220, 242, 255, 0.16), rgba(255, 210, 232, 0.08), rgba(24, 18, 42, 0.45));
+      border: 1px solid rgba(255, 248, 252, 0.36);
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.78);
+    }
+
+    .btn-expand-msg {
+      display: inline-block;
+      margin-top: 4px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffd2e8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      touch-action: manipulation;
     }
 
     .comment-actions-row {
@@ -1904,14 +2051,15 @@
     .btn-reply-comment {
       background: rgba(255, 248, 252, 0.16);
       border: 1px solid rgba(245, 252, 255, 0.48);
-      color: #ffffff;
+      color: #d8f3ff;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       padding: 2px 11px;
       border-radius: 999px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.72);
       touch-action: manipulation;
     }
 
@@ -3008,7 +3156,7 @@
     window.addEventListener('scroll', () => {
       isScrollingFast = true;
       clearTimeout(scrollStopTimer);
-      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 90);
+      scrollStopTimer = setTimeout(() => { isScrollingFast = false; }, 80);
     }, { passive: true });
 
     function resizeAmbientCanvases() {
@@ -3019,7 +3167,7 @@
     window.addEventListener('resize', resizeAmbientCanvases, { passive: true });
     resizeAmbientCanvases();
 
-    const AMBIENT_COUNT = IS_MOBILE ? 22 : 42;
+    const AMBIENT_COUNT = IS_MOBILE ? 20 : 38;
     for (let i = 0; i < AMBIENT_COUNT; i++) {
       const depth = Math.random();
       ambientParticles.push({
@@ -3050,20 +3198,20 @@
 
     function spawnFrostHaloRipple(x, y) {
       if (isScrollingFast || isSceneTransitioning || isPreloadingBoot) return;
-      if (tapHaloRipples.length >= 5) tapHaloRipples.shift();
+      if (tapHaloRipples.length >= 4) tapHaloRipples.shift();
       tapHaloRipples.push({
         x,
         y,
         r: 6,
-        maxR: IS_MOBILE ? 42 : 58,
+        maxR: IS_MOBILE ? 40 : 54,
         life: 0,
-        maxLife: 20
+        maxLife: 18
       });
     }
 
     function spawnTouchSparkle(x, y, burstCount = 1) {
       if (isScrollingFast || isSceneTransitioning || isPreloadingBoot) return;
-      const maxCap = IS_MOBILE ? 18 : 30;
+      const maxCap = IS_MOBILE ? 16 : 26;
       for (let k = 0; k < burstCount; k++) {
         if (touchSparkles.length >= maxCap) touchSparkles.shift();
         const angle = Math.random() * Math.PI * 2;
@@ -3075,7 +3223,7 @@
           vy: Math.sin(angle) * speed - 0.35,
           size: (burstCount > 1 ? 14 : 11) + Math.random() * 8,
           life: 0,
-          maxLife: 20 + Math.floor(Math.random() * 10)
+          maxLife: 18 + Math.floor(Math.random() * 8)
         });
       }
     }
@@ -3115,17 +3263,20 @@
       const h = masterCanvas.height;
       masterCtx.clearRect(0, 0, w, h);
 
+      if (isScrollingFast) {
+        masterAnimId = requestAnimationFrame(drawMasterAmbientLoop);
+        return;
+      }
+
       ambientWind += 0.015;
       const breeze = 1 + Math.sin(ambientWind) * 0.65;
       const swirlX = w * 0.5;
       const swirlY = h * 0.48;
 
-      if (!isScrollingFast) {
-        starSpawnCooldown--;
-        if (starSpawnCooldown <= 0 && shootingStars.length < 2) {
-          spawnDreamyShootingStar();
-          starSpawnCooldown = IS_MOBILE ? (180 + Math.floor(Math.random() * 140)) : (135 + Math.floor(Math.random() * 120));
-        }
+      starSpawnCooldown--;
+      if (starSpawnCooldown <= 0 && shootingStars.length < 2) {
+        spawnDreamyShootingStar();
+        starSpawnCooldown = IS_MOBILE ? (180 + Math.floor(Math.random() * 140)) : (135 + Math.floor(Math.random() * 120));
       }
 
       for (let i = shootingStars.length - 1; i >= 0; i--) {
@@ -3187,22 +3338,20 @@
         masterCtx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
       }
 
-      if (!isScrollingFast) {
-        for (let i = 0; i < snowSpirits.length; i++) {
-          const sp = snowSpirits[i];
-          sp.phase += sp.phaseSpeed;
-          sp.x += sp.vx * breeze + Math.sin(sp.phase) * 0.62;
-          sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.34;
-          if (sp.y < -sp.size) {
-            sp.y = h + sp.size;
-            sp.x = Math.random() * w;
-          }
-          if (sp.x < -sp.size) sp.x = w + sp.size;
-          if (sp.x > w + sp.size) sp.x = -sp.size;
-
-          masterCtx.globalAlpha = 0.55 + 0.4 * Math.sin(sp.phase * 2.1);
-          masterCtx.drawImage(SPIRIT_SPRITE, sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
+      for (let i = 0; i < snowSpirits.length; i++) {
+        const sp = snowSpirits[i];
+        sp.phase += sp.phaseSpeed;
+        sp.x += sp.vx * breeze + Math.sin(sp.phase) * 0.62;
+        sp.y += sp.vy + Math.cos(sp.phase * 0.7) * 0.34;
+        if (sp.y < -sp.size) {
+          sp.y = h + sp.size;
+          sp.x = Math.random() * w;
         }
+        if (sp.x < -sp.size) sp.x = w + sp.size;
+        if (sp.x > w + sp.size) sp.x = -sp.size;
+
+        masterCtx.globalAlpha = 0.55 + 0.4 * Math.sin(sp.phase * 2.1);
+        masterCtx.drawImage(SPIRIT_SPRITE, sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
       }
 
       for (let i = tapHaloRipples.length - 1; i >= 0; i--) {
@@ -3627,7 +3776,7 @@
       whiteNoise.start();
     }
 
-    /* ================= 3. ĐỒNG BỘ HOÀN TOÀN FIREBASE & CƠ CHẾ XÓA CACHE RÁC ================= */
+    /* ================= 3. ĐỒNG BỘ HOÀN TOÀN FIREBASE & XÓA CACHE HOẠT ĐỘNG THẬT ================= */
     const FIREBASE_DB_URL = "https://ften2-bdaff-default-rtdb.asia-southeast1.firebasedatabase.app";
     const MASTER_KEY = "TED_PERMANENT_IMMORTAL_VAULT";
     const BG_STORAGE_KEY = "TED_CUSTOM_WEB_BG";
@@ -3652,8 +3801,16 @@
           const k = localStorage.key(i);
           if (!k) continue;
           const isProtected = PROTECTED_STORAGE_KEYS.has(k) || k.startsWith("cali_liked_");
-          const isJunk = k.includes("tmp_") || k.includes("cache_") || k.includes("draft_") || k.startsWith("test_");
-          if (!isProtected && isJunk) {
+          const lowerK = k.toLowerCase();
+          const isStaleOrTemp =
+            !isProtected &&
+            (lowerK.includes("tmp") ||
+              lowerK.includes("cache") ||
+              lowerK.includes("draft") ||
+              lowerK.includes("temp") ||
+              lowerK.includes("stale") ||
+              lowerK.startsWith("test_"));
+          if (isStaleOrTemp) {
             keysToRemove.push(k);
           }
         }
@@ -3664,34 +3821,39 @@
       } catch (e) {}
 
       try {
+        const sCount = sessionStorage.length;
         sessionStorage.clear();
+        cleanedCount += sCount;
       } catch (e) {}
 
+      cleanedCount += touchSparkles.length + tapHaloRipples.length;
       touchSparkles = [];
       tapHaloRipples = [];
+      expandedMsgKeys.clear();
 
       if (typeof caches !== 'undefined' && caches.keys) {
         caches.keys().then(names => {
           names.forEach(name => {
-            if (name.includes("temp") || name.includes("stale") || name.includes("workbox-precache")) {
-              caches.delete(name);
-            }
+            caches.delete(name).then((ok) => {
+              if (ok) cleanedCount++;
+            }).catch(() => {});
           });
         }).catch(() => {});
       }
 
       if (showFeedback) {
         playFrostChimeSound();
+        syncFromFirebase();
         const btnClean = document.getElementById('btn-clean-cache');
         if (btnClean) {
           const span = btnClean.querySelector('span');
           const orig = span ? span.innerText : "clean cache";
-          if (span) span.innerText = cleanedCount > 0 ? `cleaned (${cleanedCount})` : "cache clear";
+          if (span) span.innerText = cleanedCount > 0 ? `cleaned (${cleanedCount})` : "cache purged";
           btnClean.classList.add('active');
           setTimeout(() => {
             if (span) span.innerText = orig;
             btnClean.classList.remove('active');
-          }, 1200);
+          }, 1300);
         }
       }
     }
@@ -4077,7 +4239,7 @@
       casesWall.appendChild(fragment);
     }
 
-    /* ================= HUSBAND(RANK) PHA LÊ MÙA ĐÔNG TUYẾT ================= */
+    /* ================= HUSBAND(RANK) GIỮ NGUYÊN BẢNG & HIỆU ỨNG RIÊNG HẠNG 1, 2, 3 ================= */
     const husbandRankModal = document.getElementById('husband-rank-modal');
     const navBtnHusbandRank = document.getElementById('nav-btn-husband-rank');
     const btnCloseHusbandRank = document.getElementById('btn-close-husband-rank');
@@ -4106,8 +4268,12 @@
           ? entry.item.tags.slice(0, 3).map(t => `#${t}`).join(' ')
           : "CRYSTAL FROST";
 
+        const rankEffectClass = rankNum === 1
+          ? 'rank-crown-1'
+          : (rankNum === 2 ? 'rank-crown-2' : (rankNum === 3 ? 'rank-crown-3' : ''));
+
         return `
-          <div class="winter-rank-card ${rankNum === 1 ? 'rank-crown-1' : ''}" onclick="openRankedCharacter(${entry.idx})">
+          <div class="winter-rank-card ${rankEffectClass}" onclick="openRankedCharacter(${entry.idx})">
             <div class="winter-pos-pill">${posLabel}</div>
             <img src="${entry.item.img}" alt="${escapeHtml(entry.item.name)}" class="winter-rank-avatar" loading="lazy" decoding="async">
             <div class="winter-rank-meta">
@@ -4278,7 +4444,7 @@
 
     function renderRedThreads() {}
 
-    /* ================= 10. DIỄN ĐÀN, AVT COQUETTE & TẠO TÊN 1 LẦN/MÁY & IP ================= */
+    /* ================= 10. DIỄN ĐÀN, AVT COQUETTE, GIỚI HẠN TỪ & XEM THÊM ================= */
     const feedbackModal = document.getElementById('feedback-modal');
     const btnTriggerFeedback = document.getElementById('btn-trigger-feedback');
     const btnCloseFeedback = document.getElementById('btn-close-feedback');
@@ -4289,6 +4455,35 @@
     const DEVICE_ID_KEY = "TED_CLIENT_DEVICE_ID";
     const LOCAL_NAME_KEY = "TED_CLIENT_LOCKED_NAME";
     const LOCAL_AVT_KEY = "TED_CLIENT_LOCKED_AVATAR";
+    const MAX_COMMENT_WORDS = 38;
+    const expandedMsgKeys = new Set();
+
+    function formatTruncatedCommentHtml(text, expandKey) {
+      const raw = String(text || "");
+      const words = raw.trim().split(/\s+/).filter(Boolean);
+      if (words.length <= MAX_COMMENT_WORDS) {
+        return `<div class="msg-body-text">${escapeHtml(raw)}</div>`;
+      }
+      const isExpanded = expandedMsgKeys.has(expandKey);
+      const shownText = isExpanded ? raw : (words.slice(0, MAX_COMMENT_WORDS).join(' ') + '...');
+      const btnLabel = isExpanded ? 'Thu gọn' : 'Xem thêm';
+      return `
+        <div class="msg-body-text">
+          <span>${escapeHtml(shownText)}</span>
+          <div><button type="button" class="btn-expand-msg" onclick="toggleExpandComment('${expandKey}')">${btnLabel}</button></div>
+        </div>
+      `;
+    }
+
+    window.toggleExpandComment = function(expandKey) {
+      playMechClickSound();
+      if (expandedMsgKeys.has(expandKey)) {
+        expandedMsgKeys.delete(expandKey);
+      } else {
+        expandedMsgKeys.add(expandKey);
+      }
+      renderFeedbacks();
+    };
 
     const COQUETTE_CUTE_AVATARS = [
       "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ffe6f0'/><stop offset='100%' stop-color='%23f7a8c6'/></linearGradient></defs><circle cx='24' cy='24' r='22' fill='url(%23g1)' stroke='%23fff' stroke-width='2'/><path d='M22 18 C16 11, 8 13, 9 19 C10 24, 18 24, 22 20 Z' fill='%23ff5c8a' stroke='%23fff' stroke-width='1'/><path d='M26 18 C32 11, 40 13, 39 19 C38 24, 30 24, 26 20 Z' fill='%23ff5c8a' stroke='%23fff' stroke-width='1'/><circle cx='24' cy='19.5' r='2.5' fill='%23fff0f6'/><path d='M24 37 C24 37 15 31 15 26.5 C15 24 17.5 22.5 20 22.5 C21.8 22.5 23 23.4 24 24.6 C25 23.4 26.2 22.5 28 22.5 C30.5 22.5 33 24 33 26.5 C33 31 24 37 24 37 Z' fill='%23ff477e' stroke='%23fff' stroke-width='1.2'/></svg>",
@@ -4436,12 +4631,14 @@
         const mainAvt = getAvatarForAuthor(f.name);
         const replies = Array.isArray(f.replies) ? f.replies : [];
         const mainDateNote = formatCommentDateNote(f);
+        const mainBodyHtml = formatTruncatedCommentHtml(f.msg, `m_${idx}`);
 
         const repliesHtml = replies.length > 0 ? `
           <div class="comment-replies-list">
             ${replies.map((r, rIdx) => {
               const rAvt = getAvatarForAuthor(r.name);
               const rDateNote = formatCommentDateNote(r);
+              const replyBodyHtml = formatTruncatedCommentHtml(r.msg, `r_${idx}_${rIdx}`);
               return `
                 <div class="comment-reply-item">
                   <img src="${rAvt}" class="discord-avatar-img sm" alt="${escapeHtml(r.name)}">
@@ -4456,7 +4653,7 @@
                         <button class="btn-del-feedback" onclick="deleteReplyItem(${idx}, ${rIdx})">XOÁ</button>
                       </div>
                     </div>
-                    <div class="msg-body-text">${escapeHtml(r.msg)}</div>
+                    ${replyBodyHtml}
                   </div>
                 </div>
               `;
@@ -4486,7 +4683,7 @@
                     <button class="btn-del-feedback" onclick="deleteFeedbackItem(${idx})">XOÁ</button>
                   </div>
                 </div>
-                <div class="msg-body-text">${escapeHtml(f.msg)}</div>
+                ${mainBodyHtml}
                 <div class="comment-actions-row">
                   <button type="button" class="btn-reply-comment" onclick="toggleReplyComposer(${idx})">Trả lời (${replies.length})</button>
                 </div>
